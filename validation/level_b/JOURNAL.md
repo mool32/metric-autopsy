@@ -681,3 +681,21 @@ follow it (J1's default for records without a full text; 12.3: a claim that fail
 7. **The controls** stay as their rule chose them: N2 kept (its "unknown" cells reported); the one positive pair.
 8. **The journal's open points** stay as they are: J7's three records not asked at NCBI, J20's bioRxiv preprints not
    pursued (both excluded), J15's samples listed, not checked.
+
+## J34 — 2026-11-29: the runs — every dataset complete; the controls' negative claims failed technically; their second attempt
+
+**The run** (label `level-b-runs`, workflow run 46298967039 at a595f9e: `plan_runs.md` at 3b0b9ed, the code at 859a507,
+a595f9e pinning CI's runner only; `results/level-b-runs` at 0c0c206, its 118 files as its SHA256SUMS): one attempt.
+Every dataset's job finished: **10 datasets, 43 rows of a claim on a dataset** (the 30 claims; R02175's six on three
+datasets, R01795:2 on two), none failed. The engine each job imported reports 0.4.0.dev0, installed from a worktree
+of 5a89f98 (the same SHA256 of its modules in every log).
+
+**The controls: a technical failure.** Kang et al.'s claim ran; N1–N3's 78 claims failed at (d) before the engine
+read them: `runs.unique_names` made the Census's duplicated gene names unique by "-1", "-2" without skipping the
+names its list already holds (it holds SNORD115 twice and SNORD115-1, and SNORD116-1 and -2), and the engine refused
+the duplicate names. A fault of the runner, not a rule. Fixed (the first suffix that is no name yet, as AnnData does;
+tested on the Census's case); no dataset's names collided (none raised), so theirs are what the fixed rule gives.
+
+**The second attempt**, the controls only (`runs2.txt`; the label `level-b-runs-2`, to `results/level-b-runs-2`; the
+workflow takes a second attempt's list), after the fix's dry run. Kang et al.'s claim runs again with it (its numbers
+keyed: compared with the first).

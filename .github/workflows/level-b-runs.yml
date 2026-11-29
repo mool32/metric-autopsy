@@ -8,7 +8,8 @@
 # files fetched as S5 fetched them, an R object exported by R first; the files' SHA256 compared with S5's and recorded),
 # and the controls in one job (S6's extractions, the artifact of workflow run 42866887133, each checked against its
 # SHA256); (a), (b) and (d) per claim; the results to the new branch results/level-b-runs with SHA256SUMS. A second
-# start finds the branch and stops; a second run only after a technical failure, recorded in JOURNAL.md.
+# start finds the branch and stops; a second run only after a technical failure, recorded in JOURNAL.md: by the label
+# "level-b-runs-<n>", the datasets (and "controls") named in validation/level_b/runs<n>.txt, to results/level-b-runs-<n>.
 name: Level B's runs
 
 on:
@@ -52,30 +53,50 @@ jobs:
           diff /tmp/runs_claims.json validation/level_b/runs_claims.json
 
   plan:
-    if: github.event.action == 'labeled' && github.event.label.name == 'level-b-runs'
+    if: github.event.action == 'labeled' && (github.event.label.name == 'level-b-runs' || startsWith(github.event.label.name, 'level-b-runs-'))
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
       datasets: ${{ steps.ds.outputs.datasets }}
+      controls: ${{ steps.ds.outputs.controls }}
+      n: ${{ steps.n.outputs.n }}
+      branch: ${{ steps.n.outputs.branch }}
     steps:
       - name: One run, one attempt; the branch must not exist
+        id: n
         run: |
           test "$GITHUB_RUN_ATTEMPT" = 1 || { echo "this step runs once: this is attempt $GITHUB_RUN_ATTEMPT"; exit 1; }
-          if git ls-remote --exit-code "https://github.com/${{ github.repository }}.git" refs/heads/results/level-b-runs > /dev/null; then
-            echo "results/level-b-runs exists: the runs have run"; exit 1
+          label="${{ github.event.label.name }}"; n="${label#level-b-runs}"; n="${n#-}"
+          case "$n" in *[!0-9]*) echo "the label must be level-b-runs or level-b-runs-<n>"; exit 1;; esac
+          branch="results/level-b-runs${n:+-$n}"
+          if git ls-remote --exit-code "https://github.com/${{ github.repository }}.git" "refs/heads/$branch" > /dev/null; then
+            echo "$branch exists: this run has run"; exit 1
           fi
+          echo "n=$n" >> "$GITHUB_OUTPUT"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-      - name: The datasets of the claims run
+      - name: The datasets (and the controls) of the run
         id: ds
         run: |
-          ds=$(python3 -I -c "import json; t = json.load(open('validation/level_b/runs_claims.json')); print(json.dumps(sorted({d for c in t['claims'] for d in c['datasets']})))")
+          n="${{ steps.n.outputs.n }}"
+          if [ -z "$n" ]; then
+            ds=$(python3 -I -c "import json; t = json.load(open('validation/level_b/runs_claims.json')); print(json.dumps(sorted({d for c in t['claims'] for d in c['datasets']})))")
+            ctl=true
+          else
+            f="validation/level_b/runs$n.txt"
+            test -s "$f"
+            ds=$(python3 -I -c "import json, sys; l = [x.strip() for x in open(sys.argv[1]) if x.strip()]; print(json.dumps([x for x in l if x != 'controls']))" "$f")
+            if grep -qx controls "$f"; then ctl=true; else ctl=false; fi
+          fi
           echo "datasets=$ds" >> "$GITHUB_OUTPUT"
-          echo "$ds"
+          echo "controls=$ctl" >> "$GITHUB_OUTPUT"
+          echo "datasets $ds; controls $ctl"
 
   data:
     needs: plan
+    if: needs.plan.outputs.datasets != '[]'
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     strategy:
@@ -132,6 +153,7 @@ jobs:
 
   controls:
     needs: plan
+    if: needs.plan.outputs.controls == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     permissions:
@@ -189,11 +211,12 @@ jobs:
           pattern: level-b-runs-*
           merge-multiple: true
           path: pub
-      - name: To results/level-b-runs, with SHA256SUMS (a second start finds the branch and stops)
+      - name: To results/level-b-runs (or -<n>), with SHA256SUMS (a second start finds the branch and stops)
         run: |
+          branch="${{ needs.plan.outputs.branch }}"
           remote="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          if git ls-remote --exit-code "$remote" refs/heads/results/level-b-runs > /dev/null; then
-            echo "results/level-b-runs exists: nothing is pushed"; exit 1
+          if git ls-remote --exit-code "$remote" "refs/heads/$branch" > /dev/null; then
+            echo "$branch exists: nothing is pushed"; exit 1
           fi
           mkdir -p pub
           cp repo/validation/level_b/runs_claims.json pub/
@@ -201,16 +224,16 @@ jobs:
           plan=$(git -C repo rev-parse HEAD:validation/level_b/plan_runs.md)
           cd pub
           {
-            echo "# Level B: the runs on the engine of 5a89f98"
+            echo "# Level B: the runs on the engine of 5a89f98 ($branch)"
             echo
             echo "- Workflow run ${{ github.run_id }} of .github/workflows/level-b-runs.yml at the pull request's head ${{ github.event.pull_request.head.sha }}; validation/level_b/runs.py (blob $blob); the plan validation/level_b/plan_runs.md (blob $plan), committed before the run; the engine installed from a worktree of $ENGINE_COMMIT. The data jobs: ${{ needs.data.result }}; the controls: ${{ needs.controls.result }}."
             echo "- Per dataset: results.json ((a), (b) and (d) per claim), engine/ (each claim's full engine report), run.log, files_check.txt (the files' SHA256 against S5's), fetch/ (files.tsv), engine_tree.txt; controls/ the same for S6's controls. A dataset without results.json failed (its log says where)."
           } > README.md
           find . -type f ! -name SHA256SUMS | LC_ALL=C sort | xargs sha256sum > SHA256SUMS
-          git init -q -b results/level-b-runs
+          git init -q -b "$branch"
           git config user.name "metric-autopsy validation"
           git config user.email "validation@users.noreply.github.com"
           git add -A
-          git commit -qm "Level B: the runs on the engine of 5a89f98 (workflow run ${{ github.run_id }})"
-          for i in 1 2 3 4 5; do git push "$remote" HEAD:refs/heads/results/level-b-runs && break; sleep $((i * 10)); done
-          test "$(git ls-remote "$remote" refs/heads/results/level-b-runs | cut -f1)" = "$(git rev-parse HEAD)"
+          git commit -qm "Level B: the runs on the engine of 5a89f98, $branch (workflow run ${{ github.run_id }})"
+          for i in 1 2 3 4 5; do git push "$remote" "HEAD:refs/heads/$branch" && break; sleep $((i * 10)); done
+          test "$(git ls-remote "$remote" "refs/heads/$branch" | cut -f1)" = "$(git rev-parse HEAD)"

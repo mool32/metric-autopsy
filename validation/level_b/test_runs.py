@@ -51,6 +51,9 @@ def test_the_compute_bound_is_keyed_and_bounded():
 def test_names_symbols_and_strata():
     names, dup = runs.unique_names(["A", "B", "A", "", "", "A"])
     assert names == ["A", "B", "A-1", "", "-1", "A-2"] and dup == {"A": 3, "": 2}
+    # a name the list already holds is skipped (the Census's genes hold SNORD115 twice and SNORD115-1: J34)
+    names, dup = runs.unique_names(["SNORD115", "SNORD115-1", "SNORD115", "SNORD115-2", "SNORD115"])
+    assert names == ["SNORD115", "SNORD115-1", "SNORD115-3", "SNORD115-2", "SNORD115-4"] and len(set(names)) == 5
     table = dict(WARS1=dict(prev_symbol=["IFI53", "WARS"]), CCN1=dict(prev_symbol=["IGFBP10", "CYR61"]))
     genes, done = runs.renamed(["WARS1", "CCN1", "STAT1"], ["WARS", "STAT1", "CYR61", "IGFBP10"], table)
     assert genes == ["WARS", "CCN1", "STAT1"] and done == {"WARS1": "WARS"}  # CCN1: two previous symbols present

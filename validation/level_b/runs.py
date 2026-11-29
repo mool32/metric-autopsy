@@ -111,17 +111,23 @@ def cap_cells(obs: pd.DataFrame, name: str, cap: int = CAP) -> np.ndarray:
 
 
 def unique_names(genes: list) -> tuple[list, dict]:
-    """Gene names made unique as AnnData's `var_names_make_unique` does (a later duplicate gets "-1", "-2", ...), and
-    the duplicated names with their count."""
-    seen, out, dup = {}, [], {}
+    """Gene names made unique as AnnData's `var_names_make_unique` does: a later duplicate gets the first of "-1",
+    "-2", ... that is no name already (the list itself may hold "SNORD115-1": J34); and the duplicated names with their
+    count."""
+    taken = {str(g) for g in genes}
+    seen, last, out, dup = set(), {}, [], {}
     for g in genes:
         g = str(g)
         if g in seen:
-            seen[g] += 1
-            dup[g] = seen[g] + 1
-            out.append(f"{g}-{seen[g]}")
+            k = last.get(g, 0) + 1
+            while f"{g}-{k}" in taken:
+                k += 1
+            last[g] = k
+            taken.add(f"{g}-{k}")
+            out.append(f"{g}-{k}")
+            dup[g] = dup.get(g, 1) + 1
         else:
-            seen[g] = 0
+            seen.add(g)
             out.append(g)
     return out, dup
 
