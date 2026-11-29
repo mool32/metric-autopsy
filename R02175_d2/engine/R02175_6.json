@@ -1,0 +1,519 @@
+{
+ "schema": "metric-autopsy/report/v1",
+ "metric": "set_norm_pearson",
+ "verdict": "UNIDENTIFIABLE \u2014 the metric gives no value (not measured) on 6 of the 10 replicates, which leaves 0 replicate(s) per group, fewer than 3: the comparison cannot be made on these data (the unmeasured are listed)",
+ "cause": "unmeasured",
+ "fields": {
+  "metric_validity": {
+   "status": "UNTESTED",
+   "reason": "no nuisance bias, but no demonstrated response to signal (supply a positive control pair or an injected signal). Level shift (reported, not failed): extra_dropout +235% of the effect scale.",
+   "flags": [
+    "LEVEL_SHIFT"
+   ],
+   "detail": {
+    "gate0": "PASS",
+    "level_shifts": {
+     "extra_dropout": 2.347365672267306
+    },
+    "gate5": null,
+    "gate4": "SKIP",
+    "bias_handling": {},
+    "unsized_bias": [],
+    "failed_gate": null
+   }
+  },
+  "design_adequacy": {
+   "status": "ADEQUATE",
+   "reason": "QC parity PASS; correction none; nested replicates {'Healthy': 4, 'T2D': 6}",
+   "flags": [
+    "SESOI_NOT_TRANSLATED"
+   ],
+   "detail": {
+    "qc": "PASS",
+    "correction": "none",
+    "tier": "permutation",
+    "replication": {
+     "kind": "nested",
+     "counts": {
+      "Healthy": 4,
+      "T2D": 6
+     },
+     "n_eff": 4
+    },
+    "power": null,
+    "attenuation": {},
+    "equalization": null,
+    "notes": [
+     "non-count input; QC balanced, no correction applied",
+     "the SESOI 0.1 is on the construct's scale and was not translated into the metric's units (GATE 4 could not measure the claim's statistic): the design's floor is the margin of absence; supply a coupling or module probe, or declare the SESOI on the metric's scale (sesoi_scale='observed')"
+    ],
+    "composite_units": null,
+    "sesoi": {
+     "value": null,
+     "source": "not translated",
+     "label": null,
+     "not_translated": true,
+     "note": "the SESOI 0.1 is on the construct's scale and was not translated into the metric's units (GATE 4 could not measure the claim's statistic): the design's floor is the margin of absence; supply a coupling or module probe, or declare the SESOI on the metric's scale (sesoi_scale='observed')"
+    }
+   }
+  },
+  "effect": {
+   "status": "NOT_ESTIMABLE",
+   "reason": "the metric gives no value (not measured) on 6 of the 10 replicates, which leaves 0 replicate(s) per group, fewer than 3: the comparison cannot be made on these data (the unmeasured are listed)",
+   "flags": [],
+   "detail": {
+    "cell_level_raw": 0.009426298007514877,
+    "cell_level_corrected": 0.009426298007514877,
+    "correction": "none",
+    "estimand": "composition",
+    "sesoi": null,
+    "alpha": 0.05,
+    "unmeasured": [
+     {
+      "replicate": "HP1525401",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "HP1525901",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "HP1602301",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "HP1605601",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "HP1711001",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "HP1714601",
+      "raw": null,
+      "corrected": null
+     }
+    ],
+    "unmeasured_insufficient": true,
+    "effect": null,
+    "raw_effect": null
+   }
+  },
+  "replication": {
+   "status": "NOT_RUN",
+   "reason": "no independent dataset supplied",
+   "flags": [],
+   "detail": {}
+  }
+ },
+ "gates": [
+  {
+   "gate": 0,
+   "name": "Mathematical independence",
+   "status": "PASS",
+   "message": "no bias; level shift extra_dropout +235% of the effect scale (no structure to classify it; the effect field equalizes depth between groups) \u2014 reported, not failed",
+   "detail": {
+    "baseline": 0.08924356612296876,
+    "baseline_sd": 0.0024434008219832498,
+    "null_center": 0.08811455752325245,
+    "null_sd": 0.0006880007033372485,
+    "signal": 0.0011290085997163052,
+    "has_signal": false,
+    "immaterial_signal": false,
+    "scale": 0.009426298007514877,
+    "scale_source": "effect",
+    "effect_scale": 0.009426298007514877,
+    "responses": {
+     "extra_dropout": {
+      "mean_perturbed": 0.11137053448237089,
+      "shift": 0.02212696835940213,
+      "z": 44.56882603617265,
+      "shift_std": 2.347365672267306,
+      "rel_change": 2.347365672267306,
+      "classification": "level_shift",
+      "confounded": false
+     },
+     "depth_downsample": {
+      "mean_perturbed": 0.08981428646715853,
+      "shift": 0.0005707203441897707,
+      "z": 1.8092736717626428,
+      "shift_std": 0.06054554436267327,
+      "rel_change": 0.06054554436267327,
+      "note": "approximate: input is not raw counts (per-cell scaling used)",
+      "classification": "none",
+      "confounded": false
+     },
+     "library_scale": {
+      "mean_perturbed": 0.08981428646715853,
+      "shift": 0.0005707203441897707,
+      "z": 1.8092736717626428,
+      "shift_std": 0.06054554436267327,
+      "rel_change": 0.06054554436267327,
+      "classification": "none",
+      "confounded": false
+     },
+     "gene_subsample": {
+      "skipped": true,
+      "rel_change": 0.0,
+      "z": 0.0,
+      "shift_std": 0.0,
+      "classification": "none",
+      "confounded": false
+     }
+    },
+    "attenuation": {},
+    "level_shifts": {
+     "extra_dropout": 2.347365672267306
+    },
+    "tol": 0.25,
+    "z_thresh": 4.0,
+    "null_construction": "depth bins",
+    "sesoi": null,
+    "bias_tolerance": 0.5,
+    "bias_tolerance_abs": null,
+    "corrected": [],
+    "bias_handling": {}
+   }
+  },
+  {
+   "gate": 1,
+   "name": "QC parity",
+   "status": "PASS",
+   "message": "no confident QC imbalance in 1 assessable strata (worst point ratio 1.11x; alpha 0.05 Bonferroni)",
+   "detail": {
+    "table": [
+     {
+      "stratum": "pooled",
+      "n_a": 1059,
+      "n_b": 1726,
+      "median_n_genes_a": 6834.0,
+      "median_n_genes_b": 7592.0,
+      "n_genes_ratio": 1.1109160081943226,
+      "overlap": 0.8076867556838687,
+      "assessable": true,
+      "ratio_breach": false,
+      "overlap_breach": false,
+      "flagged": false,
+      "log_ratio_ci": [
+       -0.12152533193446619,
+       -0.08884448329458788
+      ],
+      "ratio_ci": [
+       0.8855686198984827,
+       0.9149878584075626
+      ],
+      "overlap_upper": 0.8539754882289995
+     }
+    ],
+    "n_compared": 1,
+    "n_assessable": 1,
+    "worst_ratio": 1.1109160081943226,
+    "flagged": [],
+    "thresh": 1.5,
+    "overlap_min": 0.2,
+    "alpha": 0.05,
+    "alpha_per_stratum": 0.05,
+    "min_cells": 10
+   }
+  },
+  {
+   "gate": 2,
+   "name": "Estimand-dependent correction",
+   "status": "PASS",
+   "message": "none: the metric gives no value (not measured) on 6 of the 10 replicates, which leaves 0 replicate(s) per group, fewer than 3: the comparison cannot be made on these data (the unmeasured are listed)",
+   "detail": {
+    "cell_level_raw": 0.009426298007514877,
+    "cell_level_corrected": 0.009426298007514877,
+    "correction": "none",
+    "estimand": "composition",
+    "sesoi": null,
+    "alpha": 0.05,
+    "unmeasured": [
+     {
+      "replicate": "HP1525401",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "HP1525901",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "HP1602301",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "HP1605601",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "HP1711001",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "HP1714601",
+      "raw": null,
+      "corrected": null
+     }
+    ],
+    "unmeasured_insufficient": true,
+    "effect": null,
+    "raw_effect": null
+   }
+  },
+  {
+   "gate": 4,
+   "name": "Construct response (injected signal)",
+   "status": "SKIP",
+   "message": "signal could not be injected: the injection needs raw counts (non-negative integers)",
+   "detail": {}
+  }
+ ],
+ "prereg": {
+  "judgment_pending": true,
+  "alpha": 0.05,
+  "power": 0.8,
+  "min_replicates": 3,
+  "signal_direction": "increase",
+  "spikein_prefix": "ERCC-",
+  "positive_control_dose": 2.0,
+  "bias_tolerance": 0.5,
+  "estimand": "composition",
+  "direction": "decrease",
+  "sesoi": 0.1,
+  "claim": "R02175:6",
+  "dataset": "R02175_d2",
+  "plan": "validation/level_b/plan_runs.md"
+ },
+ "params": {
+  "metric": "set_norm_pearson",
+  "group_col": "group",
+  "groups": [
+   "Healthy",
+   "T2D"
+  ],
+  "within": [],
+  "gene_pair": null,
+  "pair_metric": null,
+  "gene_metric": "set_norm_pearson",
+  "pos_pair": null,
+  "neg_pair": null,
+  "replicate_col": "donor",
+  "signal_test": "coupling_set(111 genes, couple=all, strength=1)",
+  "data2": false,
+  "include_matrix_perturbations": null,
+  "stop_on_first_fail": true,
+  "seed": 0,
+  "n_perm": 1000,
+  "composition": [],
+  "specificity": true,
+  "specificity_pool": null,
+  "claim": {
+   "metric": "set_norm_pearson",
+   "genes": [
+    "AGPAT2",
+    "CAPN2",
+    "MARCKS",
+    "CDH1",
+    "CD82",
+    "TMED6",
+    "USH1C",
+    "LLGL2",
+    "ACTN1",
+    "SLC9A3R1",
+    "CARHSP1",
+    "ARHGEF10L",
+    "ABHD15",
+    "TMEM176A",
+    "TMEM176B",
+    "EPS8L2",
+    "NCOA6",
+    "PXK",
+    "ADCK3",
+    "IGFBP7",
+    "KIAA2018",
+    "MLLT10",
+    "SETD2",
+    "WASL",
+    "SLC4A2",
+    "VEZT",
+    "GNB2",
+    "DPP8",
+    "PPHLN1",
+    "IFT46",
+    "ARAF",
+    "WDR55",
+    "GADD45G",
+    "UBE2J2",
+    "AAAS",
+    "TRMT6",
+    "MAX",
+    "PLOD1",
+    "PFKL",
+    "GNL3",
+    "MAPKAPK5",
+    "APCDD1L-AS1",
+    "DHRS3",
+    "PLA2G16",
+    "TUBGCP4",
+    "PREP",
+    "C9orf64",
+    "CDC73",
+    "SRPK2",
+    "TIMM22",
+    "SYT4",
+    "C9orf156",
+    "PHF23",
+    "FNDC3A",
+    "ODF2L",
+    "PTMS",
+    "OBSL1",
+    "DMKN",
+    "TXLNA",
+    "USP8",
+    "ZNF346",
+    "AP1M2",
+    "HCFC1R1",
+    "ECHS1",
+    "GLOD4",
+    "TIMM50",
+    "BBX",
+    "CREBL2",
+    "PCYOX1",
+    "DPY30",
+    "PRMT6",
+    "RNASEH2C",
+    "HIST1H4C",
+    "RAP1GAP2",
+    "PDK3",
+    "NKX2-2",
+    "RAP1GAP",
+    "NFYC",
+    "COA5",
+    "DCTN6",
+    "NIPSNAP1",
+    "IPO9",
+    "AP1S1",
+    "SLC25A39",
+    "TUBA1B",
+    "TUBA1A",
+    "NDUFAF3",
+    "LDLRAP1",
+    "SLC35F6",
+    "SCOC",
+    "CNOT7",
+    "CHURC1",
+    "HAT1",
+    "MRPS11",
+    "LYRM5",
+    "C5orf24",
+    "ACO2",
+    "PSMA3",
+    "CBX3",
+    "COMMD8",
+    "EEF1E1",
+    "BLVRA",
+    "RAB6A",
+    "DAP3",
+    "TIMMDC1",
+    "MED29",
+    "PUF60",
+    "MRPL15",
+    "HAX1",
+    "GOT2",
+    "NIPSNAP3A"
+   ],
+   "groups": [
+    "Healthy",
+    "T2D"
+   ],
+   "direction": "decrease"
+  }
+ },
+ "provenance": {
+  "schema": "metric-autopsy/report/v1",
+  "timestamp_utc": "2026-11-29T23:16:27+00:00",
+  "environment": {
+   "metric_autopsy": "0.4.0.dev0",
+   "python": "3.13.16",
+   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+   "numpy": "2.5.3",
+   "pandas": "2.3.3",
+   "scipy": "1.18.1",
+   "anndata": "0.13.4"
+  },
+  "data_sha256": "364136db1ae6f0b0e33cb3491a2690bb962a6a7e28a6a1c3666879e4cf2bd323",
+  "data_shape": [
+   2785,
+   22281
+  ],
+  "data2_sha256": null,
+  "prereg_sha256": "1e8a0bf8aa44fdea5260485e156a4d517c35fdc7b4a3bfc74dd81224ea189411",
+  "claim_id": "07f48ca46941518b4da4ebb95f51398fca0a832d5e7d897742c9a9c65eb8e5ae",
+  "log": null
+ },
+ "composition": {},
+ "reference": {},
+ "specificity": {
+  "applicable": true,
+  "error": "the metric on a unit's reduced data (None) differs from the metric on its cells (None): it reads more than its genes and the cells' totals",
+  "tie": {
+   "full": null,
+   "reduced": null
+  }
+ },
+ "technical": {
+  "groups": [
+   "Healthy",
+   "T2D"
+  ],
+  "design": "nested",
+  "source": "data",
+  "alpha": 0.05,
+  "rows": [
+   {
+    "cells": "all cells",
+    "covariate": "counts per cell",
+    "stratum": "all",
+    "first": 672622.3548040735,
+    "second": 647489.4958403938,
+    "difference": 25132.85896367964,
+    "p": 0.3,
+    "method": "exact",
+    "n_relabelings": 210,
+    "replicates": {
+     "Healthy": 4,
+     "T2D": 6
+    }
+   },
+   {
+    "cells": "all cells",
+    "covariate": "genes per cell",
+    "stratum": "all",
+    "first": 6780.75,
+    "second": 7530.333333333333,
+    "difference": -749.583333333333,
+    "p": 0.18571428571428572,
+    "method": "exact",
+    "n_relabelings": 210,
+    "replicates": {
+     "Healthy": 4,
+     "T2D": 6
+    }
+   }
+  ],
+  "differs": []
+ },
+ "capture": {},
+ "differences": "Healthy - T2D"
+}
