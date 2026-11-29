@@ -650,3 +650,34 @@ eight (listed with its shares).
 
 **The runs on the engine of 5a89f98 wait for the owner's approval of the list** (J1); their plan (`real_claims.md`,
 "The runs") is written after it.
+
+## J33 — 2026-11-29: the owner approves the list «по рекомендациям»; the recommendations written out before the runs
+
+The owner (2026-11-29): «Список утверждаю по рекомендациям, запускай прогоны». The list's part 8 named the decisions
+without recommending; the report of 2026-11-11 put them as questions, leaning to the first option of each. Written
+out here, before the runs' plan (`plan_runs.md`), they are what the approval covers; where the protocol decides, they
+follow it (J1's default for records without a full text; 12.3: a claim that fails a check is still run).
+1. **The list** approved: 8 papers, 34 claims.
+2. **Amendment 1's 42 records at the full texts** (7 decided differently or unclear, 35 without a full text): excluded
+   (J1's default; a paper is kept where both passes keep it).
+3. **The claims one pass lists alone:** R00653's claims 1 and 3, and 2 and 4, hold the same genes (J28): one claim
+   each, listed by both passes, run as 1 and 2 (3 and 4 not run apart). The six others (R01795:4–7, R02175:5–6) run,
+   reported as listed by one pass.
+4. **S4:** the passes stand despite J31's deviation (the harness's task list held no decision and no code);
+   R00189:1's 159 unread records and the sets' empty search stay as the list states them.
+5. **The data:**
+   - R02175 runs on its three datasets: E-MTAB-5061 (the authors' beta cells, counts raw) is its claims' primary
+     dataset; GSE153855 (every cell: the beta cells not identifiable) and GSE214517 (RPKM: it fails the check of
+     origin) are run and reported apart (12.3).
+   - R01795: a set's symbol absent from the object is replaced by its previous HGNC symbol where exactly one of them
+     is in the object (`runs_plan/renamed_symbols.json`, from HGNC's records fetched on 2026-11-29, their SHA256
+     beside); otherwise the set is not measured as listed. Claim 2's primary dataset is the B cells (R01795_b; both
+     passes name them), the CD4+ T cells reported apart.
+   - R00765's two claims are not run (claim 1: no genes listed; claim 2: no public counts): counted under 12.3 (ii).
+   - R01962 runs on the cells the paper's stated filter gives (10 patients, not the paper's 8: J19); the Wilk
+     object's 2020 samples (6 and 6, not 7 and 6: J27); R00189's 10 pairs (samples 189 and 190 left out: J15).
+6. **The sets** run with `set_norm_pearson` as the engine defines it (NaN where a pair is not measured: then the
+   claim is not measured, and counted so).
+7. **The controls** stay as their rule chose them: N2 kept (its "unknown" cells reported); the one positive pair.
+8. **The journal's open points** stay as they are: J7's three records not asked at NCBI, J20's bioRxiv preprints not
+   pursued (both excluded), J15's samples listed, not checked.
