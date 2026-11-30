@@ -710,3 +710,28 @@ runs on; its branch, `results/level-b-runs-2`, is superseded whatever it holds. 
 results:** the controls' results are the third attempt's (label `level-b-runs-3`, to `results/level-b-runs-3`), with
 one job per control (N1, N2, N3, K1) and the results written after every claim (`runs.py`, both subcommands; tested).
 The datasets' results stand (`results/level-b-runs` at 0c0c206).
+
+## J36 — 2026-11-30: the runs' report
+
+**Its inputs** (`runs_report/report.md`, `report.json`, `report.log`; `runs_report.py`): the ten datasets of
+`results/level-b-runs` (0c0c206) and the controls of `results/level-b-runs-3` (1a6017a: workflow run 46326868449 at
+fffb939; N1, N2 and N3 26 claims each, K1 one; none failed; K1's numbers identical to the first run's). The second
+attempt (workflow run 46326009869) is superseded (J35). Every number below is the report's.
+
+**The claims, on their primary datasets.** (b), the test over donors, supports **none of the 30 claims run**: it
+cannot run on 24 (the metric not measured on enough donors: fewer than 20 cells carrying both genes in a donor, or a
+set's pair unmeasured) and does not support 6; with R00765's two claims and R00653's two duplicates not run, 12.3's
+count is 34 of 34. (a), the test over cells, finds the claimed change on 7 of them (R01225:1–4, R01962:1–2,
+R02693:2) where (b) does not support it. (d), the engine: UNIDENTIFIABLE 22, INCONCLUSIVE 6, NOT SUPPORTED 2 (R00653's
+sets: GATE 0, extra dropout biases the metric); no SUPPORTED. The check of origin (S5): R02175's six fail on one of
+their three datasets (GSE214517, RPKM).
+
+**The first question:** (d) changes (b)'s call on more than half of the claims of 1 paper of 7 (R02693: on 2 claims
+(b) claims an absence at the engine's margin, the engine refuses an absence whose probe's response is untested);
+share 0.14. With 7 papers, fewer than the 20 the rule needs: reported, not judged.
+
+**The controls.** On the 78 negative claims (the same donors in two technologies) (b) claims an effect on 20, (d) on
+8, all 8 also (b)'s: the engine removes 12 false conclusions and adds none (r = 0.154). On the positive control's one
+claim both find the opposite of the expected direction (the ISG20–IFI6 correlation falls with stimulation): the
+premise of that positive does not hold for this pair, so l = r₁ = 0 and π\*_real = 1.000 is degenerate (any π). π is
+not estimable: no independent verdict (S4).

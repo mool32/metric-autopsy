@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -86,7 +87,20 @@ def report(results: Path, claims: Path, list_json: Path | None = None) -> dict:
         origin = dict(every=L["origin_fails"]["every"], some=L["origin_fails"]["some"],
                       source_not_named=L["source_not_named"]["every"], genes_missing=L["genes_missing"]["every"])
     exch = controls_exchange(ctl)
-    return dict(plan="validation/level_b/plan_runs.md", claims=claims_out, not_run=table["not_run"],
+    tally = lambda xs: dict(sorted(Counter(xs).items()))  # noqa: E731
+    run_ok = [x for x in claims_out if not x.get("error")]
+    neg = [r for r in ctl if not r.get("error") and r.get("truth") == "null"]
+    summary = dict(claims_run=len(claims_out),
+                   d_verdicts=tally(str((x["d"] or {}).get("verdict", "-")).split(" — ")[0] for x in run_ok),
+                   a_calls=tally((x["a"] or {}).get("call", "-") for x in run_ok),
+                   b_calls=tally((x["b"] or {}).get("call", "-") for x in run_ok),
+                   b_conclusions=tally(x["b_conclusion"] for x in run_ok),
+                   a_effect_b_not=[x["claim"] for x in run_ok if (x["a"] or {}).get("call") == "effect"
+                                   and x["b_conclusion"] != "supports"],
+                   negatives_effect_b=sum(r["b"]["call"] in ("effect", "against") for r in neg),
+                   negatives_effect_d=sum(r["d"]["call"] in ("effect", "against") for r in neg),
+                   negatives=len(neg))
+    return dict(plan="validation/level_b/plan_runs.md", summary=summary, claims=claims_out, not_run=table["not_run"],
                 count_b=count_b, count_origin=origin,
                 first_question=dict(papers=n_papers, changed=n_changed,
                                     share=(n_changed / n_papers) if n_papers else None, threshold=THRESHOLD,
@@ -142,6 +156,17 @@ def markdown(R: dict) -> str:
                        f"{num(a.get('est'))}, {num(a.get('p'))} | {b.get('call', '-')}, {num(b.get('est'))}, "
                        f"{b.get('measured', '-')}/{n_rep}, {b.get('tier', '-')} | {str(d.get('verdict', '-')).split(' — ')[0]} "
                        f"({d.get('cause', '-')}), {num(d.get('effective_sesoi_raw'))} | {r.get('flag') or '-'} |")
+    sm = R.get("summary") or {}
+    if sm:
+        out += ["", "## In numbers", "",
+                f"- claims run {sm['claims_run']}; (d) {', '.join(f'{k} {v}' for k, v in sm['d_verdicts'].items())}",
+                f"- (a) over cells: {', '.join(f'{k} {v}' for k, v in sm['a_calls'].items())}; (b) over donors: "
+                + ", ".join(f"{k} {v}" for k, v in sm["b_calls"].items())
+                + f" ({', '.join(f'{k} {v}' for k, v in sm['b_conclusions'].items())})",
+                f"- (a) finds the claimed change where (b) does not support it: {len(sm['a_effect_b_not'])} claims "
+                f"({', '.join(sm['a_effect_b_not']) or 'none'})",
+                f"- the negative controls: an effect claimed by (b) on {sm['negatives_effect_b']} of {sm['negatives']}, "
+                f"by (d) on {sm['negatives_effect_d']}"]
     cb = R["count_b"]
     out += ["", "## 12.3's two counts", "",
             f"- **The test over donors does not support the claim or cannot run:** {cb['claims']} of {cb['of']} "
