@@ -1,0 +1,3480 @@
+{
+ "schema": "metric-autopsy/report/v1",
+ "metric": "norm_pearson",
+ "verdict": "INCONCLUSIVE \u2014 effect -0.0801 [-0.1535, -0.00673] at equal depth, p=0.0469 (exact permutation), but the raw difference -0.09171 is not detected at the replicate level in that direction (p=0.0625): a correction can only remove a conclusion, never create one [underpowered relative to the SESOI]",
+ "cause": "detected_only_after_correction",
+ "fields": {
+  "metric_validity": {
+   "status": "UNTESTED",
+   "reason": "'depth_downsample' biases the metric (null moves, 0.1322); the declared correction removes it between groups \u2014 reported, not failed, but no demonstrated response to signal (GATE 4: response to coupling(ACTN1, CD82, strength=0.332745) not established: coupling(ACTN1, CD82, strength=0.332745) injected into B (3.766 probed counts per cell against 2.322 in A), its values move by +0.01004 against the sham (95% CI [-0.00424, +0.02432] over 7 replicates, on the replicates, 50 injections per unit, expected increase); the replicate-level difference B - A moves by +0.01004; the probe is a change of 0.1 on the construct's scale (correlation of the pair's log expected expression), so the SESOI in the metric's units is s_m = +0.01004; the interval includes 0 \u2014 untested, not invalid).",
+   "flags": [
+    "DEPTH_BIAS_CORRECTED"
+   ],
+   "detail": {
+    "gate0": "WARN",
+    "level_shifts": {},
+    "gate5": null,
+    "gate4": "WARN",
+    "bias_handling": {
+     "depth_downsample": "corrected"
+    },
+    "unsized_bias": [],
+    "failed_gate": null
+   }
+  },
+  "design_adequacy": {
+   "status": "ADEQUATE",
+   "reason": "QC parity PASS; correction depth_thinning; paired replicates {'pairs': 7}; MDE 0.1005 vs the SESOI in the metric's units 0.01004 (s_m, GATE 4's response to a change of 0.1 on the construct's scale, 95% CI [-0.00424, +0.02432] over the replicates); the design's floor 0.1316: the SESOI lies below it, so this design cannot show the absence of a change that matters",
+   "flags": [
+    "UNDERPOWERED",
+    "SESOI_BELOW_FLOOR"
+   ],
+   "detail": {
+    "qc": "PASS",
+    "correction": "depth_thinning",
+    "tier": "permutation",
+    "replication": {
+     "kind": "paired",
+     "counts": {
+      "pairs": 7
+     },
+     "n_eff": 7
+    },
+    "power": {
+     "mde": 0.10052886107898289,
+     "power": 0.8,
+     "sesoi": 0.010039354518180037,
+     "lambda_": 1.0,
+     "effective_sesoi": 0.010039354518180037,
+     "attenuation": {
+      "model": "observed scale (pre-registered sesoi_scale): no attenuation applied"
+     },
+     "floor": 0.13163782423034523,
+     "floor_power": 0.95,
+     "sesoi_source": "declared",
+     "sesoi_label": "s_m, GATE 4's response to a change of 0.1 on the construct's scale, 95% CI [-0.00424, +0.02432] over the replicates"
+    },
+    "attenuation": {},
+    "equalization": {
+     "strata": [
+      {
+       "stratum": {
+        "sex_label": "female"
+       },
+       "thinned_group": "B",
+       "n_thinned": 2000,
+       "mean_before": 13066.3265,
+       "mean_after": 12550.665,
+       "mean_other": 12550.665,
+       "depth_ratio": 0.9605350822972318,
+       "ks_after": 0.0595
+      },
+      {
+       "stratum": {
+        "sex_label": "male"
+       },
+       "thinned_group": "B",
+       "n_thinned": 800,
+       "mean_before": 13753.87875,
+       "mean_after": 8724.355,
+       "mean_other": 8724.355,
+       "depth_ratio": 0.6343196096592024,
+       "ks_after": 0.09749999999999999
+      }
+     ],
+     "depth_ratio": 0.6343196096592024,
+     "capture_check": {
+      "raw": {
+       "B": {
+        "depth": 13262.77,
+        "genes": 2993.8442857142863,
+        "unit": "replicates"
+       },
+       "A": {
+        "depth": 11457.433571428572,
+        "genes": 2519.0496428571428,
+        "unit": "replicates"
+       },
+       "relative_difference": {
+        "depth": 0.15756900682133557,
+        "genes": 0.18848165386634652
+       }
+      },
+      "equalized": {
+       "B": {
+        "depth": 11457.785,
+        "genes": 2747.8860714285715,
+        "unit": "replicates"
+       },
+       "A": {
+        "depth": 11457.433571428572,
+        "genes": 2519.0496428571428,
+        "unit": "replicates"
+       },
+       "relative_difference": {
+        "depth": 3.0672538421150364e-05,
+        "genes": 0.0908423655803301
+       }
+      }
+     }
+    },
+    "notes": [],
+    "composite_units": null,
+    "sesoi": {
+     "value": 0.010039354518180037,
+     "source": "s_m",
+     "ci": [
+      -0.004240296990470519,
+      0.024319006026830594
+     ],
+     "construct": 0.1,
+     "label": "s_m, GATE 4's response to a change of 0.1 on the construct's scale, 95% CI [-0.00424, +0.02432] over the replicates"
+    }
+   }
+  },
+  "effect": {
+   "status": "INCONCLUSIVE",
+   "reason": "effect -0.0801 [-0.1535, -0.00673] at equal depth, p=0.0469 (exact permutation), but the raw difference -0.09171 is not detected at the replicate level in that direction (p=0.0625): a correction can only remove a conclusion, never create one",
+   "flags": [],
+   "detail": {
+    "cell_level_raw": -0.09949473149050175,
+    "cell_level_corrected": -0.107089691924473,
+    "correction": "depth_thinning",
+    "estimand": "composition",
+    "sesoi": 0.010039354518180037,
+    "alpha": 0.05,
+    "unmeasured": [],
+    "effect": -0.08010080758686625,
+    "raw_effect": -0.09171154552614598,
+    "se": 0.02998520766363992,
+    "df": 6.0,
+    "t_method": "paired",
+    "ci": [
+     -0.15347196757807,
+     -0.006729647595662497
+    ],
+    "ci_level": 0.95,
+    "ci_2alpha": [
+     -0.13836747182600773,
+     -0.021834143347724773
+    ],
+    "p_t": 0.0369602531631128,
+    "p_perm": 0.046875,
+    "perm_method": "exact",
+    "perm_n": 128,
+    "perm_mc_se": 0.0,
+    "min_attainable_p": 0.015625,
+    "test": "exact permutation over replicates (n=128)",
+    "tier": "permutation",
+    "n_replicates": {
+     "pairs": 7
+    },
+    "design_kind": "paired",
+    "raw_detected": false,
+    "p_raw": 0.0625,
+    "replicate_values": [
+     {
+      "replicate": "F41",
+      "raw": -0.047378168722386205,
+      "corrected": -0.05733588413210655,
+      "stratum": [
+       "female"
+      ],
+      "group": "paired"
+     },
+     {
+      "replicate": "F29",
+      "raw": -0.0832143966954631,
+      "corrected": -0.08339232110458314,
+      "stratum": [
+       "female"
+      ],
+      "group": "paired"
+     },
+     {
+      "replicate": "F30",
+      "raw": -0.1626976682179435,
+      "corrected": -0.08993897713381252,
+      "stratum": [
+       "male"
+      ],
+      "group": "paired"
+     },
+     {
+      "replicate": "F38",
+      "raw": -0.2396470485655846,
+      "corrected": -0.20775207924535435,
+      "stratum": [
+       "male"
+      ],
+      "group": "paired"
+     },
+     {
+      "replicate": "F34",
+      "raw": 0.03255576736848709,
+      "corrected": 0.025265407172439046,
+      "stratum": [
+       "female"
+      ],
+      "group": "paired"
+     },
+     {
+      "replicate": "F32",
+      "raw": -0.142846711501312,
+      "corrected": -0.1432739993918386,
+      "stratum": [
+       "female"
+      ],
+      "group": "paired"
+     },
+     {
+      "replicate": "F45",
+      "raw": 0.0012474076511804766,
+      "corrected": -0.004277799272807703,
+      "stratum": [
+       "female"
+      ],
+      "group": "paired"
+     }
+    ],
+    "estimate_over": "the replicates",
+    "retained": 0.8733993863840226,
+    "effective_sesoi": 0.010039354518180037,
+    "sesoi_source": "declared",
+    "floor": 0.13163782423034523,
+    "tost_equivalent": false,
+    "explained_by_depth": false,
+    "reversed_by_correction": false,
+    "detected_only_after_correction": true,
+    "tost_equivalent_raw": false,
+    "effective_sesoi_raw": 0.010039354518180037,
+    "ci_2alpha_raw": [
+     -0.16245081272043838,
+     -0.02097227833185357
+    ]
+   }
+  },
+  "replication": {
+   "status": "NOT_RUN",
+   "reason": "no independent dataset supplied",
+   "flags": [],
+   "detail": {}
+  }
+ },
+ "gates": [
+  {
+   "gate": 0,
+   "name": "Mathematical independence",
+   "status": "WARN",
+   "message": "'depth_downsample' biases the metric (null moves, 0.1322); the declared correction removes it between groups \u2014 reported, not failed",
+   "detail": {
+    "baseline": 0.2736937119983805,
+    "baseline_sd": 0.021577399498849407,
+    "null_center": 0.1383614070104354,
+    "null_sd": 0.025534321431447012,
+    "signal": 0.1353323049879451,
+    "has_signal": true,
+    "immaterial_signal": false,
+    "scale": 0.1353323049879451,
+    "scale_source": "signal above null",
+    "effect_scale": 0.09949473149050175,
+    "responses": {
+     "extra_dropout": {
+      "mean_perturbed": 0.2791089360009141,
+      "shift": 0.005415224002533581,
+      "z": 1.2406081225528849,
+      "shift_std": 0.04001427451498701,
+      "rel_change": 0.04001427451498701,
+      "classification": "none",
+      "confounded": false
+     },
+     "depth_downsample": {
+      "mean_perturbed": 0.34214706138962653,
+      "shift": 0.06845334939124603,
+      "z": 12.420330744208886,
+      "shift_std": 0.5058167700412965,
+      "rel_change": 0.5058167700412965,
+      "null_perturbed": 0.270574453353895,
+      "null_shift": 0.13221304634345962,
+      "null_shift_std": 0.9769511156647829,
+      "null_shift_z": 5.585155082560586,
+      "signal": 0.1353323049879451,
+      "signal_perturbed": 0.07157260803573151,
+      "null_construction": "depth-matched",
+      "signal_change": -0.47113434562348633,
+      "bias_kind": "null moves",
+      "bias_size": 0.13221304634345962,
+      "bias_se": 0.023672224743819442,
+      "bias_ci_low": 0.08581548584557352,
+      "handling": "corrected",
+      "classification": "bias",
+      "confounded": false
+     },
+     "library_scale": {
+      "mean_perturbed": 0.27209225263050796,
+      "shift": -0.0016014593678725375,
+      "z": 0.5749001831039865,
+      "shift_std": -0.011833533523390366,
+      "rel_change": 0.011833533523390366,
+      "classification": "none",
+      "confounded": false
+     }
+    },
+    "attenuation": {},
+    "level_shifts": {},
+    "tol": 0.25,
+    "z_thresh": 4.0,
+    "null_construction": "depth-matched",
+    "sesoi": 0.010039354518180037,
+    "bias_tolerance": 0.5,
+    "bias_tolerance_abs": 0.005019677259090019,
+    "corrected": [
+     "depth_downsample"
+    ],
+    "bias_handling": {
+     "depth_downsample": "corrected"
+    }
+   }
+  },
+  {
+   "gate": 1,
+   "name": "QC parity",
+   "status": "PASS",
+   "message": "no confident QC imbalance in 2 assessable strata (worst point ratio 1.42x; alpha 0.05 Bonferroni)",
+   "detail": {
+    "table": [
+     {
+      "stratum": {
+       "sex_label": "female"
+      },
+      "n_a": 2000,
+      "n_b": 2000,
+      "median_n_genes_a": 3023.0,
+      "median_n_genes_b": 2685.0,
+      "n_genes_ratio": 1.1258845437616387,
+      "overlap": 1.0,
+      "assessable": true,
+      "ratio_breach": false,
+      "overlap_breach": false,
+      "flagged": false,
+      "log_ratio_ci": [
+       0.08451125778467879,
+       0.15262671788830778
+      ],
+      "ratio_ci": [
+       1.0881850947165344,
+       1.1648900651516096
+      ],
+      "overlap_upper": 1.0
+     },
+     {
+      "stratum": {
+       "sex_label": "male"
+      },
+      "n_a": 800,
+      "n_b": 800,
+      "median_n_genes_a": 3028.5,
+      "median_n_genes_b": 2135.0,
+      "n_genes_ratio": 1.4185011709601874,
+      "overlap": 0.9997155454416158,
+      "assessable": true,
+      "ratio_breach": false,
+      "overlap_breach": false,
+      "flagged": false,
+      "log_ratio_ci": [
+       0.3088103866825046,
+       0.39039121483404793
+      ],
+      "ratio_ci": [
+       1.361804129822425,
+       1.4775587237188048
+      ],
+      "overlap_upper": 1.0
+     }
+    ],
+    "n_compared": 2,
+    "n_assessable": 2,
+    "worst_ratio": 1.4185011709601874,
+    "flagged": [],
+    "thresh": 1.5,
+    "overlap_min": 0.2,
+    "alpha": 0.05,
+    "alpha_per_stratum": 0.025,
+    "min_cells": 10
+   }
+  },
+  {
+   "gate": 2,
+   "name": "Estimand-dependent correction",
+   "status": "WARN",
+   "message": "depth_thinning: raw -0.09171 -> corrected -0.0801 \u2014 only the corrected effect is detected: a correction can only remove a conclusion, never create one",
+   "detail": {
+    "cell_level_raw": -0.09949473149050175,
+    "cell_level_corrected": -0.107089691924473,
+    "correction": "depth_thinning",
+    "estimand": "composition",
+    "sesoi": 0.010039354518180037,
+    "alpha": 0.05,
+    "unmeasured": [],
+    "effect": -0.08010080758686625,
+    "raw_effect": -0.09171154552614598,
+    "se": 0.02998520766363992,
+    "df": 6.0,
+    "t_method": "paired",
+    "ci": [
+     -0.15347196757807,
+     -0.006729647595662497
+    ],
+    "ci_level": 0.95,
+    "ci_2alpha": [
+     -0.13836747182600773,
+     -0.021834143347724773
+    ],
+    "p_t": 0.0369602531631128,
+    "p_perm": 0.046875,
+    "perm_method": "exact",
+    "perm_n": 128,
+    "perm_mc_se": 0.0,
+    "min_attainable_p": 0.015625,
+    "test": "exact permutation over replicates (n=128)",
+    "tier": "permutation",
+    "n_replicates": {
+     "pairs": 7
+    },
+    "design_kind": "paired",
+    "raw_detected": false,
+    "p_raw": 0.0625,
+    "replicate_values": [
+     {
+      "replicate": "F41",
+      "raw": -0.047378168722386205,
+      "corrected": -0.05733588413210655,
+      "stratum": [
+       "female"
+      ],
+      "group": "paired"
+     },
+     {
+      "replicate": "F29",
+      "raw": -0.0832143966954631,
+      "corrected": -0.08339232110458314,
+      "stratum": [
+       "female"
+      ],
+      "group": "paired"
+     },
+     {
+      "replicate": "F30",
+      "raw": -0.1626976682179435,
+      "corrected": -0.08993897713381252,
+      "stratum": [
+       "male"
+      ],
+      "group": "paired"
+     },
+     {
+      "replicate": "F38",
+      "raw": -0.2396470485655846,
+      "corrected": -0.20775207924535435,
+      "stratum": [
+       "male"
+      ],
+      "group": "paired"
+     },
+     {
+      "replicate": "F34",
+      "raw": 0.03255576736848709,
+      "corrected": 0.025265407172439046,
+      "stratum": [
+       "female"
+      ],
+      "group": "paired"
+     },
+     {
+      "replicate": "F32",
+      "raw": -0.142846711501312,
+      "corrected": -0.1432739993918386,
+      "stratum": [
+       "female"
+      ],
+      "group": "paired"
+     },
+     {
+      "replicate": "F45",
+      "raw": 0.0012474076511804766,
+      "corrected": -0.004277799272807703,
+      "stratum": [
+       "female"
+      ],
+      "group": "paired"
+     }
+    ],
+    "estimate_over": "the replicates",
+    "retained": 0.8733993863840226,
+    "effective_sesoi": 0.010039354518180037,
+    "sesoi_source": "declared",
+    "floor": 0.13163782423034523,
+    "tost_equivalent": false,
+    "explained_by_depth": false,
+    "reversed_by_correction": false,
+    "detected_only_after_correction": true,
+    "tost_equivalent_raw": false,
+    "effective_sesoi_raw": 0.010039354518180037,
+    "ci_2alpha_raw": [
+     -0.16245081272043838,
+     -0.02097227833185357
+    ]
+   }
+  },
+  {
+   "gate": 3,
+   "name": "Raw visibility",
+   "status": "JUDGMENT",
+   "message": "zero-fractions comparable (0.51 vs 0.62) \u2014 inspect the scatter for real coupling",
+   "detail": {
+    "group_a": {
+     "n": 2800,
+     "zero_frac": 0.5128571428571429
+    },
+    "group_b": {
+     "n": 2800,
+     "zero_frac": 0.6246428571428572
+    },
+    "dropout_gap": 0.11178571428571427,
+    "scatter": "omitted"
+   }
+  },
+  {
+   "gate": 4,
+   "name": "Construct response (injected signal)",
+   "status": "WARN",
+   "message": "response to coupling(ACTN1, CD82, strength=0.332745) not established: coupling(ACTN1, CD82, strength=0.332745) injected into B (3.766 probed counts per cell against 2.322 in A), its values move by +0.01004 against the sham (95% CI [-0.00424, +0.02432] over 7 replicates, on the replicates, 50 injections per unit, expected increase); the replicate-level difference B - A moves by +0.01004; the probe is a change of 0.1 on the construct's scale (correlation of the pair's log expected expression), so the SESOI in the metric's units is s_m = +0.01004; the interval includes 0 \u2014 untested, not invalid",
+   "detail": {
+    "injection": "coupling(ACTN1, CD82, strength=0.332745)",
+    "declared_injection": "coupling(ACTN1, CD82, strength=1)",
+    "direction": "increase",
+    "base": 0.2720922526305079,
+    "reference": "sham",
+    "alpha": 0.05,
+    "all_cells": {
+     "mean_response": 0.015376105155989242,
+     "sd_response": 0.03321506141785844,
+     "n_rep": 200,
+     "ci": [
+      0.010744650651991906,
+      0.020007559659986577
+     ],
+     "ci_level": 0.95,
+     "signed_lower": 0.010744650651991906,
+     "signed_upper": 0.020007559659986577,
+     "z": 6.546757862197832
+    },
+    "construct_change": 0.1,
+    "delta_min": null,
+    "delta_min_declared": null,
+    "mode": "claim statistic",
+    "injected_group": "B",
+    "probed_counts_per_cell": {
+     "B": 3.766071428571429,
+     "A": 2.322142857142857
+    },
+    "tie": false,
+    "replicate_responses": {
+     "F41": -0.00842701098256983,
+     "F29": 0.017201756406853386,
+     "F30": 0.020602050895197257,
+     "F38": 0.03421048273550706,
+     "F34": -0.0030513615150009714,
+     "F32": -0.0027928476290393035,
+     "F45": 0.012532411716312657
+    },
+    "statistic_change": 0.010039354518180037,
+    "statistic_ci": [
+     -0.004240296990470519,
+     0.024319006026830594
+    ],
+    "depth_loss": null,
+    "n_rep_replicate": 50,
+    "runs": null,
+    "dose": {
+     "kind": "coupling",
+     "construct_change": 0.1,
+     "scale": "correlation of the pair's log expected expression",
+     "strength": 0.3327453400603261,
+     "added_variance": 0.028043179048961975,
+     "var_a": 0.2689024500026544,
+     "var_b": 0.23679314593208065,
+     "floored": []
+    },
+    "dose_response": [
+     {
+      "construct_change": 0.05,
+      "dose": {
+       "kind": "coupling",
+       "construct_change": 0.05,
+       "scale": "correlation of the pair's log expected expression",
+       "strength": 0.22975990675071373,
+       "added_variance": 0.013282268284368771,
+       "var_a": 0.2689024500026544,
+       "var_b": 0.23679314593208065,
+       "floored": []
+      },
+      "response": 0.012243687066165021,
+      "ci": [
+       -0.013127840554852662,
+       0.03761521468718271
+      ],
+      "n_rep": 20
+     },
+     {
+      "construct_change": 0.1,
+      "dose": {
+       "kind": "coupling",
+       "construct_change": 0.1,
+       "scale": "correlation of the pair's log expected expression",
+       "strength": 0.3327453400603261,
+       "added_variance": 0.028043179048961975,
+       "var_a": 0.2689024500026544,
+       "var_b": 0.23679314593208065,
+       "floored": []
+      },
+      "response": 0.010039354518180037,
+      "ci": [
+       -0.004240296990470519,
+       0.024319006026830594
+      ],
+      "n_rep": 50
+     },
+     {
+      "construct_change": 0.2,
+      "dose": {
+       "kind": "coupling",
+       "construct_change": 0.2,
+       "scale": "correlation of the pair's log expected expression",
+       "strength": 0.49567567081610464,
+       "added_variance": 0.06310991113601136,
+       "var_a": 0.2689024500026544,
+       "var_b": 0.23679314593208065,
+       "floored": []
+      },
+      "response": 0.0474502675585272,
+      "ci": [
+       0.015107017984469548,
+       0.07979351713258485
+      ],
+      "n_rep": 20
+     }
+    ],
+    "units": {
+     "n": 7,
+     "types": [
+      "all cells"
+     ],
+     "domain": false
+    },
+    "mean_response": 0.010039354518180037,
+    "se": 0.0058357850128392275,
+    "df": 6.0,
+    "n_rep": 7,
+    "ci": [
+     -0.004240296990470519,
+     0.024319006026830594
+    ],
+    "ci_level": 0.95,
+    "signed_lower": -0.004240296990470519,
+    "signed_upper": 0.024319006026830594,
+    "z": 1.720309177958509,
+    "sesoi_metric": 0.010039354518180037,
+    "sesoi_metric_ci": [
+     -0.004240296990470519,
+     0.024319006026830594
+    ],
+    "outcome": "UNTESTED"
+   }
+  }
+ ],
+ "prereg": {
+  "judgment_pending": true,
+  "alpha": 0.05,
+  "power": 0.8,
+  "min_replicates": 3,
+  "signal_direction": "increase",
+  "spikein_prefix": "ERCC-",
+  "positive_control_dose": 2.0,
+  "bias_tolerance": 0.5,
+  "estimand": "composition",
+  "direction": "increase",
+  "sesoi": 0.1,
+  "claim": "N3:N3p14",
+  "dataset": "N3",
+  "plan": "validation/level_b/plan_runs.md"
+ },
+ "params": {
+  "metric": "norm_pearson",
+  "group_col": "group",
+  "groups": [
+   "B",
+   "A"
+  ],
+  "within": [
+   "sex_label"
+  ],
+  "gene_pair": [
+   "ACTN1",
+   "CD82"
+  ],
+  "pair_metric": "norm_pearson",
+  "gene_metric": null,
+  "pos_pair": null,
+  "neg_pair": null,
+  "replicate_col": "donor",
+  "signal_test": "coupling(ACTN1, CD82, strength=1)",
+  "data2": false,
+  "include_matrix_perturbations": null,
+  "stop_on_first_fail": true,
+  "seed": 0,
+  "n_perm": 1000,
+  "composition": [],
+  "specificity": true,
+  "specificity_pool": null,
+  "claim": {
+   "metric": "norm_pearson",
+   "genes": [
+    "ACTN1",
+    "CD82"
+   ],
+   "groups": [
+    "A",
+    "B"
+   ],
+   "direction": "decrease"
+  }
+ },
+ "provenance": {
+  "schema": "metric-autopsy/report/v1",
+  "timestamp_utc": "2026-11-30T01:19:27+00:00",
+  "environment": {
+   "metric_autopsy": "0.4.0.dev0",
+   "python": "3.13.16",
+   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+   "numpy": "2.5.3",
+   "pandas": "2.3.3",
+   "scipy": "1.18.1",
+   "anndata": "0.13.4"
+  },
+  "data_sha256": "88382ae0e9cb1a36c249a42b8b98fd6755500567b11670fbb625aa11a1b72c77",
+  "data_shape": [
+   5600,
+   61497
+  ],
+  "data2_sha256": null,
+  "prereg_sha256": "430441e4d2c8fc1347d9c97c275873bb931c6bfa98d6815bcd9c7b9b31d87b81",
+  "claim_id": "bf0e96e8d140fe0281b3adf35e49f38c49ad0929ecd7a0dcfe50bc48864de884",
+  "log": null
+ },
+ "composition": {},
+ "reference": {
+  "measure": "norm_pearson (the engine's)",
+  "genes": [
+   "ACTN1",
+   "CD82"
+  ],
+  "groups": [
+   "B",
+   "A"
+  ],
+  "data": "uncorrected",
+  "over": "the replicates",
+  "rows": [
+   {
+    "stratum": "female",
+    "metric": {
+     "difference": -0.04792722037989875,
+     "p": 0.19634580942899738,
+     "tier": "parametric",
+     "n": {
+      "pairs": 5
+     }
+    },
+    "reference": {
+     "difference": -0.04792722037989875,
+     "p": 0.19634580942899738,
+     "tier": "parametric",
+     "n": {
+      "pairs": 5
+     }
+    }
+   },
+   {
+    "stratum": "male",
+    "metric": {
+     "difference": -0.20117235839176406,
+     "p": 0.12030229453736907,
+     "tier": "insufficient",
+     "n": {
+      "pairs": 2
+     }
+    },
+    "reference": {
+     "difference": -0.20117235839176406,
+     "p": 0.12030229453736907,
+     "tier": "insufficient",
+     "n": {
+      "pairs": 2
+     }
+    }
+   },
+   {
+    "stratum": "over the strata",
+    "metric": {
+     "difference": -0.09171154552614598,
+     "p": 0.0625,
+     "tier": "permutation",
+     "n": {
+      "pairs": 7
+     }
+    },
+    "reference": {
+     "difference": -0.09171154552614598,
+     "p": 0.0625,
+     "tier": "permutation",
+     "n": {
+      "pairs": 7
+     }
+    }
+   }
+  ]
+ },
+ "specificity": {
+  "applicable": true,
+  "statistic": "the donor-level t of the claim's estimate",
+  "data": "uncorrected",
+  "side": "in the claimed direction (increase from B to A)",
+  "groups": [
+   "B",
+   "A"
+  ],
+  "sign": -1.0,
+  "t_claim": -2.5192806461015675,
+  "t_claim_signed": 2.5192806461015675,
+  "k_requested": 1000,
+  "n_controls": 1000,
+  "in_direction": {
+   "k": 333,
+   "n": 1000,
+   "share": 0.333,
+   "share_ci": [
+    0.3038178024203262,
+    0.3631692178519188
+   ],
+   "p": 0.3336663336663337,
+   "outcome": "not specific"
+  },
+  "absolute": {
+   "k": 346,
+   "n": 1000,
+   "share": 0.346,
+   "share_ci": [
+    0.3165068766279546,
+    0.37640312634948714
+   ],
+   "p": 0.34665334665334663,
+   "outcome": "not specific"
+  },
+  "nearest": [
+   {
+    "genes": [
+     "EIF3M",
+     "GTF3C6"
+    ],
+    "t": -2.5179939742825423,
+    "t_signed": 2.5179939742825423,
+    "at_least_as_far": false
+   },
+   {
+    "genes": [
+     "DPYSL2",
+     "FGD2"
+    ],
+    "t": -2.524333916016768,
+    "t_signed": 2.524333916016768,
+    "at_least_as_far": true
+   },
+   {
+    "genes": [
+     "PSMC4",
+     "SH3BP5"
+    ],
+    "t": -2.5137100587140813,
+    "t_signed": 2.5137100587140813,
+    "at_least_as_far": false
+   },
+   {
+    "genes": [
+     "ARHGAP4",
+     "TCIRG1"
+    ],
+    "t": -2.512524435342282,
+    "t_signed": 2.512524435342282,
+    "at_least_as_far": false
+   },
+   {
+    "genes": [
+     "GOLGA4",
+     "C1QBP"
+    ],
+    "t": -2.5116736564176465,
+    "t_signed": 2.5116736564176465,
+    "at_least_as_far": false
+   },
+   {
+    "genes": [
+     "APH1A",
+     "BRD2"
+    ],
+    "t": -2.5058935811123,
+    "t_signed": 2.5058935811123,
+    "at_least_as_far": false
+   },
+   {
+    "genes": [
+     "ACADVL",
+     "UBE2L6"
+    ],
+    "t": -2.5044474257122595,
+    "t_signed": 2.5044474257122595,
+    "at_least_as_far": false
+   },
+   {
+    "genes": [
+     "HAVCR2",
+     "FGD2"
+    ],
+    "t": -2.5025701326552796,
+    "t_signed": 2.5025701326552796,
+    "at_least_as_far": false
+   },
+   {
+    "genes": [
+     "CAPNS1",
+     "PGD"
+    ],
+    "t": -2.502194759393846,
+    "t_signed": 2.502194759393846,
+    "at_least_as_far": false
+   },
+   {
+    "genes": [
+     "CORO1A",
+     "PHB1"
+    ],
+    "t": -2.538817636497281,
+    "t_signed": 2.538817636497281,
+    "at_least_as_far": true
+   }
+  ],
+  "at_least_as_far": [
+   {
+    "genes": [
+     "RAC2",
+     "TCIRG1"
+    ],
+    "t_signed": 18.70398219227217
+   },
+   {
+    "genes": [
+     "NDUFAB1",
+     "GNB1"
+    ],
+    "t_signed": 15.82859265554118
+   },
+   {
+    "genes": [
+     "IQGAP2",
+     "DECR1"
+    ],
+    "t_signed": 10.123585642876584
+   },
+   {
+    "genes": [
+     "AKR1B1",
+     "TXN2"
+    ],
+    "t_signed": 9.628667438039937
+   },
+   {
+    "genes": [
+     "ACP2",
+     "GPI"
+    ],
+    "t_signed": 9.250602133351006
+   },
+   {
+    "genes": [
+     "EZR",
+     "DECR1"
+    ],
+    "t_signed": 8.950692716010854
+   },
+   {
+    "genes": [
+     "CIAO2A",
+     "NDUFV1"
+    ],
+    "t_signed": 7.537634097734379
+   },
+   {
+    "genes": [
+     "NAAA",
+     "NDUFB6"
+    ],
+    "t_signed": 7.480981032483903
+   },
+   {
+    "genes": [
+     "PLEKHB2",
+     "APPL1"
+    ],
+    "t_signed": 7.395057239524155
+   },
+   {
+    "genes": [
+     "ACAP2",
+     "SUMO3"
+    ],
+    "t_signed": 7.383946501229501
+   },
+   {
+    "genes": [
+     "GUSB",
+     "ZNF106"
+    ],
+    "t_signed": 7.367302631993621
+   },
+   {
+    "genes": [
+     "IFNGR2",
+     "CHCHD7"
+    ],
+    "t_signed": 7.292684065850848
+   },
+   {
+    "genes": [
+     "ENG",
+     "PGD"
+    ],
+    "t_signed": 7.19299226652112
+   },
+   {
+    "genes": [
+     "NAAA",
+     "CEMIP2"
+    ],
+    "t_signed": 7.162157729288577
+   },
+   {
+    "genes": [
+     "CIAO2A",
+     "TTC3"
+    ],
+    "t_signed": 6.881165229571992
+   },
+   {
+    "genes": [
+     "RBM25",
+     "DDX21"
+    ],
+    "t_signed": 6.585313872567428
+   },
+   {
+    "genes": [
+     "AUP1",
+     "EIF4A3"
+    ],
+    "t_signed": 6.581496415436916
+   },
+   {
+    "genes": [
+     "PRKCB",
+     "PHB1"
+    ],
+    "t_signed": 6.456290896534433
+   },
+   {
+    "genes": [
+     "RAC2",
+     "GPI"
+    ],
+    "t_signed": 6.419732058393737
+   },
+   {
+    "genes": [
+     "PPP1R18",
+     "FOXO3"
+    ],
+    "t_signed": 6.255801191112465
+   },
+   {
+    "genes": [
+     "PSMC4",
+     "CNIH1"
+    ],
+    "t_signed": 6.239033972283846
+   },
+   {
+    "genes": [
+     "IFNGR2",
+     "APPL1"
+    ],
+    "t_signed": 6.115682499182756
+   },
+   {
+    "genes": [
+     "PHB2",
+     "GPI"
+    ],
+    "t_signed": 5.98525296948925
+   },
+   {
+    "genes": [
+     "ACAP2",
+     "RAB14"
+    ],
+    "t_signed": 5.791944220851017
+   },
+   {
+    "genes": [
+     "GUSB",
+     "TMC8"
+    ],
+    "t_signed": 5.7908248415506245
+   },
+   {
+    "genes": [
+     "THEMIS2",
+     "MRPL54"
+    ],
+    "t_signed": 5.768044240781055
+   },
+   {
+    "genes": [
+     "RTN3",
+     "GPI"
+    ],
+    "t_signed": 5.734474000896758
+   },
+   {
+    "genes": [
+     "CIAO2A",
+     "TMC8"
+    ],
+    "t_signed": 5.700458495251113
+   },
+   {
+    "genes": [
+     "ACAP2",
+     "TCF4"
+    ],
+    "t_signed": 5.600780935364853
+   },
+   {
+    "genes": [
+     "TGFB1",
+     "CD47"
+    ],
+    "t_signed": 5.56301335245888
+   },
+   {
+    "genes": [
+     "CIAO2A",
+     "CEMIP2"
+    ],
+    "t_signed": 5.5312117841643165
+   },
+   {
+    "genes": [
+     "KDELR1",
+     "FGD2"
+    ],
+    "t_signed": 5.523836096219414
+   },
+   {
+    "genes": [
+     "ARHGAP4",
+     "NDUFS3"
+    ],
+    "t_signed": 5.380107000342857
+   },
+   {
+    "genes": [
+     "PRKCB",
+     "APPL1"
+    ],
+    "t_signed": 5.370718913077263
+   },
+   {
+    "genes": [
+     "EIF1AX",
+     "NDUFV1"
+    ],
+    "t_signed": 5.3129014666964895
+   },
+   {
+    "genes": [
+     "IRF8",
+     "FGD2"
+    ],
+    "t_signed": 5.2643679444253815
+   },
+   {
+    "genes": [
+     "CD86",
+     "MAT2A"
+    ],
+    "t_signed": 5.230883469156365
+   },
+   {
+    "genes": [
+     "RBM25",
+     "TCIRG1"
+    ],
+    "t_signed": 5.0826011705738825
+   },
+   {
+    "genes": [
+     "SCD",
+     "GPBAR1"
+    ],
+    "t_signed": 5.009375315799977
+   },
+   {
+    "genes": [
+     "CYC1",
+     "ANKH"
+    ],
+    "t_signed": 5.002131654311665
+   },
+   {
+    "genes": [
+     "IRF8",
+     "ZNF106"
+    ],
+    "t_signed": 4.996392341847707
+   },
+   {
+    "genes": [
+     "PPP1R18",
+     "GPI"
+    ],
+    "t_signed": 4.964743228053584
+   },
+   {
+    "genes": [
+     "NAAA",
+     "PGD"
+    ],
+    "t_signed": 4.957836897041522
+   },
+   {
+    "genes": [
+     "NAAA",
+     "MRPL54"
+    ],
+    "t_signed": 4.925341831941077
+   },
+   {
+    "genes": [
+     "RBM25",
+     "PTAFR"
+    ],
+    "t_signed": 4.903691554138089
+   },
+   {
+    "genes": [
+     "ACAP2",
+     "CNIH1"
+    ],
+    "t_signed": 4.893627622927319
+   },
+   {
+    "genes": [
+     "EZR",
+     "FGD2"
+    ],
+    "t_signed": 4.879170749524865
+   },
+   {
+    "genes": [
+     "CORO1A",
+     "BAZ1A"
+    ],
+    "t_signed": 4.849259613242338
+   },
+   {
+    "genes": [
+     "ARHGAP4",
+     "RAD21"
+    ],
+    "t_signed": 4.824549709854852
+   },
+   {
+    "genes": [
+     "ARHGAP4",
+     "CSF3R"
+    ],
+    "t_signed": 4.779586940928065
+   },
+   {
+    "genes": [
+     "KTN1",
+     "DECR1"
+    ],
+    "t_signed": 4.671505933580884
+   },
+   {
+    "genes": [
+     "LY6E",
+     "ANXA7"
+    ],
+    "t_signed": 4.6466169931538985
+   },
+   {
+    "genes": [
+     "KMT2E",
+     "PSMB10"
+    ],
+    "t_signed": 4.615313020408612
+   },
+   {
+    "genes": [
+     "LPAR6",
+     "GNB1"
+    ],
+    "t_signed": 4.6031602572819565
+   },
+   {
+    "genes": [
+     "AUP1",
+     "PJA2"
+    ],
+    "t_signed": 4.556158560265973
+   },
+   {
+    "genes": [
+     "NAAA",
+     "NME4"
+    ],
+    "t_signed": 4.543192431754317
+   },
+   {
+    "genes": [
+     "SDHC",
+     "FGD2"
+    ],
+    "t_signed": 4.507005964784346
+   },
+   {
+    "genes": [
+     "SPCS3",
+     "IVNS1ABP"
+    ],
+    "t_signed": 4.409822458575347
+   },
+   {
+    "genes": [
+     "THEMIS2",
+     "NUTF2"
+    ],
+    "t_signed": 4.398036049389862
+   },
+   {
+    "genes": [
+     "ACAP2",
+     "YY1"
+    ],
+    "t_signed": 4.35992021594511
+   },
+   {
+    "genes": [
+     "NAAA",
+     "BRI3"
+    ],
+    "t_signed": 4.337762282733643
+   },
+   {
+    "genes": [
+     "ACADVL",
+     "SEMA4A"
+    ],
+    "t_signed": 4.330880239709385
+   },
+   {
+    "genes": [
+     "ENG",
+     "ANXA7"
+    ],
+    "t_signed": 4.3279389275423625
+   },
+   {
+    "genes": [
+     "IFNGR2",
+     "CCT6A"
+    ],
+    "t_signed": 4.30381558093552
+   },
+   {
+    "genes": [
+     "UQCRFS1",
+     "CD47"
+    ],
+    "t_signed": 4.289806734975068
+   },
+   {
+    "genes": [
+     "SCD",
+     "RAD21"
+    ],
+    "t_signed": 4.2512251884380685
+   },
+   {
+    "genes": [
+     "ACAP2",
+     "NDUFB6"
+    ],
+    "t_signed": 4.2493929468886105
+   },
+   {
+    "genes": [
+     "NAAA",
+     "ZNF106"
+    ],
+    "t_signed": 4.235663748181343
+   },
+   {
+    "genes": [
+     "IFNAR1",
+     "DARS1"
+    ],
+    "t_signed": 4.230226846644244
+   },
+   {
+    "genes": [
+     "ACADVL",
+     "GPI"
+    ],
+    "t_signed": 4.228271518393996
+   },
+   {
+    "genes": [
+     "SPCS3",
+     "STAT3"
+    ],
+    "t_signed": 4.175272294593788
+   },
+   {
+    "genes": [
+     "PPP1R18",
+     "PJA2"
+    ],
+    "t_signed": 4.145698475118532
+   },
+   {
+    "genes": [
+     "LPCAT1",
+     "MLF2"
+    ],
+    "t_signed": 4.140367374599562
+   },
+   {
+    "genes": [
+     "SNHG8",
+     "ATM"
+    ],
+    "t_signed": 4.135886972985873
+   },
+   {
+    "genes": [
+     "IFNAR1",
+     "PLVAP"
+    ],
+    "t_signed": 4.1258849263323905
+   },
+   {
+    "genes": [
+     "IFNGR2",
+     "TCIRG1"
+    ],
+    "t_signed": 4.121458051912802
+   },
+   {
+    "genes": [
+     "PDIA4",
+     "PIH1D1"
+    ],
+    "t_signed": 4.106592972259953
+   },
+   {
+    "genes": [
+     "RBM25",
+     "APPL1"
+    ],
+    "t_signed": 4.09575742465449
+   },
+   {
+    "genes": [
+     "ACP2",
+     "RBMS1"
+    ],
+    "t_signed": 4.083167256566277
+   },
+   {
+    "genes": [
+     "IFNGR2",
+     "DECR1"
+    ],
+    "t_signed": 4.082452057688258
+   },
+   {
+    "genes": [
+     "IFNAR1",
+     "UBE2L6"
+    ],
+    "t_signed": 4.072030322948026
+   },
+   {
+    "genes": [
+     "KDELR1",
+     "SNX10"
+    ],
+    "t_signed": 4.052636844972142
+   },
+   {
+    "genes": [
+     "KMT2E",
+     "RAD21"
+    ],
+    "t_signed": 4.045500845185263
+   },
+   {
+    "genes": [
+     "NAAA",
+     "SUMO3"
+    ],
+    "t_signed": 4.044988517017284
+   },
+   {
+    "genes": [
+     "PHB2",
+     "FUCA2"
+    ],
+    "t_signed": 4.032795757087195
+   },
+   {
+    "genes": [
+     "IRF8",
+     "PHB1"
+    ],
+    "t_signed": 4.000384053344066
+   },
+   {
+    "genes": [
+     "IRF8",
+     "KPNB1"
+    ],
+    "t_signed": 3.9879947449614392
+   },
+   {
+    "genes": [
+     "PILRA",
+     "BRI3"
+    ],
+    "t_signed": 3.9832331341928606
+   },
+   {
+    "genes": [
+     "OAZ2",
+     "EWSR1"
+    ],
+    "t_signed": 3.9818091232564266
+   },
+   {
+    "genes": [
+     "EIF3A",
+     "DECR1"
+    ],
+    "t_signed": 3.975754420540137
+   },
+   {
+    "genes": [
+     "KDELR1",
+     "TCIRG1"
+    ],
+    "t_signed": 3.9651541717958083
+   },
+   {
+    "genes": [
+     "PFKL",
+     "PGD"
+    ],
+    "t_signed": 3.9603478342013383
+   },
+   {
+    "genes": [
+     "PPP1R18",
+     "MERTK"
+    ],
+    "t_signed": 3.959102269569147
+   },
+   {
+    "genes": [
+     "TGFB1",
+     "GRK2"
+    ],
+    "t_signed": 3.9571695121545125
+   },
+   {
+    "genes": [
+     "ACADVL",
+     "CTNNA1"
+    ],
+    "t_signed": 3.941235213530899
+   },
+   {
+    "genes": [
+     "ENG",
+     "CTSH"
+    ],
+    "t_signed": 3.906232990487573
+   },
+   {
+    "genes": [
+     "PPP1R18",
+     "BRD2"
+    ],
+    "t_signed": 3.881480318186017
+   },
+   {
+    "genes": [
+     "SCD",
+     "CD47"
+    ],
+    "t_signed": 3.8799526956130115
+   },
+   {
+    "genes": [
+     "PHB2",
+     "COX7A2L"
+    ],
+    "t_signed": 3.8799202370205244
+   },
+   {
+    "genes": [
+     "CIAO2A",
+     "BRI3"
+    ],
+    "t_signed": 3.876338005782033
+   },
+   {
+    "genes": [
+     "AIG1",
+     "PGD"
+    ],
+    "t_signed": 3.876284604454363
+   },
+   {
+    "genes": [
+     "UQCRFS1",
+     "FGD2"
+    ],
+    "t_signed": 3.870832884322633
+   },
+   {
+    "genes": [
+     "SDHB",
+     "LMNA"
+    ],
+    "t_signed": 3.856578812740059
+   },
+   {
+    "genes": [
+     "ACAP2",
+     "CWC15"
+    ],
+    "t_signed": 3.8529922407069095
+   },
+   {
+    "genes": [
+     "EZR",
+     "GPI"
+    ],
+    "t_signed": 3.8509459827688883
+   },
+   {
+    "genes": [
+     "SNHG8",
+     "PTAFR"
+    ],
+    "t_signed": 3.8232900355479713
+   },
+   {
+    "genes": [
+     "WWP1",
+     "TCIRG1"
+    ],
+    "t_signed": 3.8194238289014333
+   },
+   {
+    "genes": [
+     "CYC1",
+     "CD99"
+    ],
+    "t_signed": 3.812960207353157
+   },
+   {
+    "genes": [
+     "ACP2",
+     "MERTK"
+    ],
+    "t_signed": 3.803117533650462
+   },
+   {
+    "genes": [
+     "PLEKHB2",
+     "YY1"
+    ],
+    "t_signed": 3.802879306711983
+   },
+   {
+    "genes": [
+     "CD86",
+     "SH3BP5"
+    ],
+    "t_signed": 3.7825454301323833
+   },
+   {
+    "genes": [
+     "SDHB",
+     "GPI"
+    ],
+    "t_signed": 3.7540538342327365
+   },
+   {
+    "genes": [
+     "PHB2",
+     "SH3BP5"
+    ],
+    "t_signed": 3.7273210186669394
+   },
+   {
+    "genes": [
+     "PSMB2",
+     "TMC8"
+    ],
+    "t_signed": 3.726188272754883
+   },
+   {
+    "genes": [
+     "IRF8",
+     "CTSH"
+    ],
+    "t_signed": 3.7103704067565024
+   },
+   {
+    "genes": [
+     "EIF1AX",
+     "APPL1"
+    ],
+    "t_signed": 3.6847042738041123
+   },
+   {
+    "genes": [
+     "EIF3M",
+     "PSMB10"
+    ],
+    "t_signed": 3.677293596472266
+   },
+   {
+    "genes": [
+     "ENG",
+     "GNB1"
+    ],
+    "t_signed": 3.6714299919932905
+   },
+   {
+    "genes": [
+     "SCD",
+     "FOXO3"
+    ],
+    "t_signed": 3.6691847482280524
+   },
+   {
+    "genes": [
+     "EIF1AX",
+     "BRI3"
+    ],
+    "t_signed": 3.657574955013886
+   },
+   {
+    "genes": [
+     "IQGAP2",
+     "BMP2K"
+    ],
+    "t_signed": 3.6316856059346465
+   },
+   {
+    "genes": [
+     "TUFM",
+     "TCF4"
+    ],
+    "t_signed": 3.598164852733305
+   },
+   {
+    "genes": [
+     "LPCAT1",
+     "FUCA2"
+    ],
+    "t_signed": 3.5947142354467716
+   },
+   {
+    "genes": [
+     "SCD",
+     "VPS13C"
+    ],
+    "t_signed": 3.593774328736023
+   },
+   {
+    "genes": [
+     "ATP1B3",
+     "FGD2"
+    ],
+    "t_signed": 3.593173532662262
+   },
+   {
+    "genes": [
+     "ATP1B3",
+     "PJA2"
+    ],
+    "t_signed": 3.5823777732952773
+   },
+   {
+    "genes": [
+     "UQCRC2",
+     "SEMA4A"
+    ],
+    "t_signed": 3.5766448312492183
+   },
+   {
+    "genes": [
+     "HNRNPA0",
+     "TXN2"
+    ],
+    "t_signed": 3.5761151290354842
+   },
+   {
+    "genes": [
+     "EIF3M",
+     "PSMB8"
+    ],
+    "t_signed": 3.5667490874902015
+   },
+   {
+    "genes": [
+     "SDHC",
+     "MAT2A"
+    ],
+    "t_signed": 3.564162277848635
+   },
+   {
+    "genes": [
+     "IFNGR2",
+     "ATP1A1"
+    ],
+    "t_signed": 3.5594342988397156
+   },
+   {
+    "genes": [
+     "GUSB",
+     "GNA13"
+    ],
+    "t_signed": 3.556732481656803
+   },
+   {
+    "genes": [
+     "GUSB",
+     "BRD2"
+    ],
+    "t_signed": 3.535570933800599
+   },
+   {
+    "genes": [
+     "LPCAT1",
+     "FOXO3"
+    ],
+    "t_signed": 3.5286234611341194
+   },
+   {
+    "genes": [
+     "BEX4",
+     "CSF3R"
+    ],
+    "t_signed": 3.5284396308419113
+   },
+   {
+    "genes": [
+     "ACADVL",
+     "MERTK"
+    ],
+    "t_signed": 3.5243193322603203
+   },
+   {
+    "genes": [
+     "NAAA",
+     "TCF4"
+    ],
+    "t_signed": 3.519837641924363
+   },
+   {
+    "genes": [
+     "SPCS3",
+     "PGD"
+    ],
+    "t_signed": 3.4959138257816433
+   },
+   {
+    "genes": [
+     "WWP1",
+     "PIH1D1"
+    ],
+    "t_signed": 3.4918071550073333
+   },
+   {
+    "genes": [
+     "PLEKHB2",
+     "DARS1"
+    ],
+    "t_signed": 3.490596621816664
+   },
+   {
+    "genes": [
+     "AUP1",
+     "MLF2"
+    ],
+    "t_signed": 3.460339450724851
+   },
+   {
+    "genes": [
+     "CAPNS1",
+     "ATM"
+    ],
+    "t_signed": 3.460186404921461
+   },
+   {
+    "genes": [
+     "TGFB1",
+     "GPBAR1"
+    ],
+    "t_signed": 3.4577822969419283
+   },
+   {
+    "genes": [
+     "UQCRC2",
+     "C1QBP"
+    ],
+    "t_signed": 3.4550371344942725
+   },
+   {
+    "genes": [
+     "AUP1",
+     "VPS13C"
+    ],
+    "t_signed": 3.4472929129628143
+   },
+   {
+    "genes": [
+     "WWP1",
+     "DDX21"
+    ],
+    "t_signed": 3.4425838579536285
+   },
+   {
+    "genes": [
+     "PPP1R18",
+     "ANKH"
+    ],
+    "t_signed": 3.435757929567824
+   },
+   {
+    "genes": [
+     "SPCS3",
+     "TCIRG1"
+    ],
+    "t_signed": 3.4353233579950193
+   },
+   {
+    "genes": [
+     "EIF5A",
+     "RDX"
+    ],
+    "t_signed": 3.4270931288413298
+   },
+   {
+    "genes": [
+     "C3AR1",
+     "CTNNA1"
+    ],
+    "t_signed": 3.4242728590886937
+   },
+   {
+    "genes": [
+     "SDHC",
+     "RHEB"
+    ],
+    "t_signed": 3.4174388858209968
+   },
+   {
+    "genes": [
+     "MRPL52",
+     "SLC15A3"
+    ],
+    "t_signed": 3.4060705432751046
+   },
+   {
+    "genes": [
+     "TGFB1",
+     "IVNS1ABP"
+    ],
+    "t_signed": 3.390840855353595
+   },
+   {
+    "genes": [
+     "EIF1AX",
+     "TXN2"
+    ],
+    "t_signed": 3.380023306143639
+   },
+   {
+    "genes": [
+     "CCR1",
+     "MAT2A"
+    ],
+    "t_signed": 3.3706192326084192
+   },
+   {
+    "genes": [
+     "TIMM8B",
+     "NDUFV1"
+    ],
+    "t_signed": 3.3682474284314434
+   },
+   {
+    "genes": [
+     "PLEKHB2",
+     "SFT2D2"
+    ],
+    "t_signed": 3.363057998241155
+   },
+   {
+    "genes": [
+     "C3AR1",
+     "UBE2L6"
+    ],
+    "t_signed": 3.361008551749968
+   },
+   {
+    "genes": [
+     "CCT4",
+     "FGD2"
+    ],
+    "t_signed": 3.3583497449772333
+   },
+   {
+    "genes": [
+     "PILRA",
+     "RAD21"
+    ],
+    "t_signed": 3.353012684757784
+   },
+   {
+    "genes": [
+     "AKR1B1",
+     "DDX21"
+    ],
+    "t_signed": 3.349386781398094
+   },
+   {
+    "genes": [
+     "EIF1AX",
+     "TMC8"
+    ],
+    "t_signed": 3.343494212524818
+   },
+   {
+    "genes": [
+     "THEMIS2",
+     "GNB1"
+    ],
+    "t_signed": 3.340065088500516
+   },
+   {
+    "genes": [
+     "UQCRC2",
+     "TLR4"
+    ],
+    "t_signed": 3.3291396386227516
+   },
+   {
+    "genes": [
+     "RBM25",
+     "STAT3"
+    ],
+    "t_signed": 3.321711457290346
+   },
+   {
+    "genes": [
+     "PLEKHB2",
+     "ANKH"
+    ],
+    "t_signed": 3.3181564267101264
+   },
+   {
+    "genes": [
+     "GOLGA4",
+     "ANXA7"
+    ],
+    "t_signed": 3.306293068469995
+   },
+   {
+    "genes": [
+     "C3AR1",
+     "EWSR1"
+    ],
+    "t_signed": 3.3017045702342616
+   },
+   {
+    "genes": [
+     "EZR",
+     "SNX10"
+    ],
+    "t_signed": 3.2921714256453263
+   },
+   {
+    "genes": [
+     "SPATS2L",
+     "TCIRG1"
+    ],
+    "t_signed": 3.288600031779681
+   },
+   {
+    "genes": [
+     "LSM3",
+     "SNX10"
+    ],
+    "t_signed": 3.266880876962066
+   },
+   {
+    "genes": [
+     "SRP9",
+     "STAT3"
+    ],
+    "t_signed": 3.261577586848102
+   },
+   {
+    "genes": [
+     "SSR1",
+     "TCIRG1"
+    ],
+    "t_signed": 3.2571679268563924
+   },
+   {
+    "genes": [
+     "ENG",
+     "BAZ1A"
+    ],
+    "t_signed": 3.2512199556804284
+   },
+   {
+    "genes": [
+     "SPATS2L",
+     "MERTK"
+    ],
+    "t_signed": 3.228595040637097
+   },
+   {
+    "genes": [
+     "C3AR1",
+     "LRRC25"
+    ],
+    "t_signed": 3.2264710662190033
+   },
+   {
+    "genes": [
+     "ERP44",
+     "MERTK"
+    ],
+    "t_signed": 3.2210037881357216
+   },
+   {
+    "genes": [
+     "TIMM8B",
+     "PIH1D1"
+    ],
+    "t_signed": 3.2169144877527494
+   },
+   {
+    "genes": [
+     "ANXA11",
+     "BRD2"
+    ],
+    "t_signed": 3.210017134494467
+   },
+   {
+    "genes": [
+     "SRSF5",
+     "LMNA"
+    ],
+    "t_signed": 3.192200265806153
+   },
+   {
+    "genes": [
+     "CCR1",
+     "PIH1D1"
+    ],
+    "t_signed": 3.1896024501760496
+   },
+   {
+    "genes": [
+     "SIGLEC7",
+     "PSMB10"
+    ],
+    "t_signed": 3.184835566773905
+   },
+   {
+    "genes": [
+     "ATG3",
+     "CTSH"
+    ],
+    "t_signed": 3.1793538244943953
+   },
+   {
+    "genes": [
+     "ZFYVE16",
+     "CTNNA1"
+    ],
+    "t_signed": 3.173135480309234
+   },
+   {
+    "genes": [
+     "ATG3",
+     "NUP214"
+    ],
+    "t_signed": 3.1718414944289295
+   },
+   {
+    "genes": [
+     "EIF3M",
+     "PLVAP"
+    ],
+    "t_signed": 3.171766685810293
+   },
+   {
+    "genes": [
+     "GPR65",
+     "GPI"
+    ],
+    "t_signed": 3.1679632753167395
+   },
+   {
+    "genes": [
+     "SPCS3",
+     "MAT2A"
+    ],
+    "t_signed": 3.1667097067327616
+   },
+   {
+    "genes": [
+     "PLEKHB2",
+     "VPS13C"
+    ],
+    "t_signed": 3.1648094937112274
+   },
+   {
+    "genes": [
+     "TMED2",
+     "TMC8"
+    ],
+    "t_signed": 3.163151838546117
+   },
+   {
+    "genes": [
+     "SERPINB1",
+     "CD99"
+    ],
+    "t_signed": 3.1527452011792527
+   },
+   {
+    "genes": [
+     "ATG3",
+     "SGPL1"
+    ],
+    "t_signed": 3.133640944590429
+   },
+   {
+    "genes": [
+     "PSMC4",
+     "CD47"
+    ],
+    "t_signed": 3.1326352525803665
+   },
+   {
+    "genes": [
+     "LPCAT1",
+     "BRD2"
+    ],
+    "t_signed": 3.12260313548595
+   },
+   {
+    "genes": [
+     "MARCHF1",
+     "MLF2"
+    ],
+    "t_signed": 3.122180912254136
+   },
+   {
+    "genes": [
+     "LPAR6",
+     "NDUFS3"
+    ],
+    "t_signed": 3.1162319198712445
+   },
+   {
+    "genes": [
+     "EIF5A",
+     "CCT5"
+    ],
+    "t_signed": 3.1099731835564284
+   },
+   {
+    "genes": [
+     "RAC2",
+     "BRD2"
+    ],
+    "t_signed": 3.103714346788672
+   },
+   {
+    "genes": [
+     "EIF3M",
+     "FOXO3"
+    ],
+    "t_signed": 3.100581724362561
+   },
+   {
+    "genes": [
+     "PHB2",
+     "BMP2K"
+    ],
+    "t_signed": 3.0949415964218825
+   },
+   {
+    "genes": [
+     "ACP2",
+     "PHB1"
+    ],
+    "t_signed": 3.0908813011354246
+   },
+   {
+    "genes": [
+     "SPATS2L",
+     "MAT2A"
+    ],
+    "t_signed": 3.0812443748852827
+   },
+   {
+    "genes": [
+     "KDELR1",
+     "GNA13"
+    ],
+    "t_signed": 3.0807451814293003
+   },
+   {
+    "genes": [
+     "SERPINB1",
+     "PSMB8"
+    ],
+    "t_signed": 3.0777111381805318
+   },
+   {
+    "genes": [
+     "RBM25",
+     "C1QBP"
+    ],
+    "t_signed": 3.0774535270113152
+   },
+   {
+    "genes": [
+     "IFNAR1",
+     "TXN2"
+    ],
+    "t_signed": 3.0656791575691185
+   },
+   {
+    "genes": [
+     "RAB1A",
+     "PLVAP"
+    ],
+    "t_signed": 3.0608568186663043
+   },
+   {
+    "genes": [
+     "RBM25",
+     "CSF3R"
+    ],
+    "t_signed": 3.0320793846610368
+   },
+   {
+    "genes": [
+     "SPCS3",
+     "APPL1"
+    ],
+    "t_signed": 3.0277791448960145
+   },
+   {
+    "genes": [
+     "ATG3",
+     "CEMIP2"
+    ],
+    "t_signed": 3.0231903938112596
+   },
+   {
+    "genes": [
+     "GOLGA4",
+     "COPZ1"
+    ],
+    "t_signed": 3.021645753808338
+   },
+   {
+    "genes": [
+     "ANXA11",
+     "CTNNA1"
+    ],
+    "t_signed": 3.0206219507425973
+   },
+   {
+    "genes": [
+     "SNRPB",
+     "ATM"
+    ],
+    "t_signed": 3.0196493308220234
+   },
+   {
+    "genes": [
+     "VASP",
+     "GNA13"
+    ],
+    "t_signed": 3.0186355675131478
+   },
+   {
+    "genes": [
+     "PDIA4",
+     "GNB1"
+    ],
+    "t_signed": 3.016452179893035
+   },
+   {
+    "genes": [
+     "ATG3",
+     "GPBAR1"
+    ],
+    "t_signed": 2.997984766027491
+   },
+   {
+    "genes": [
+     "LY6E",
+     "PSMB8"
+    ],
+    "t_signed": 2.9889021934028097
+   },
+   {
+    "genes": [
+     "CCT4",
+     "RBMS1"
+    ],
+    "t_signed": 2.9799041334015755
+   },
+   {
+    "genes": [
+     "SRP9",
+     "FUCA2"
+    ],
+    "t_signed": 2.9565146259363955
+   },
+   {
+    "genes": [
+     "CCR1",
+     "CCT5"
+    ],
+    "t_signed": 2.9541671836249956
+   },
+   {
+    "genes": [
+     "UBE2I",
+     "TLR4"
+    ],
+    "t_signed": 2.9540011498142142
+   },
+   {
+    "genes": [
+     "RAC2",
+     "TXN2"
+    ],
+    "t_signed": 2.9539733645413313
+   },
+   {
+    "genes": [
+     "PILRA",
+     "ATM"
+    ],
+    "t_signed": 2.9338691431360413
+   },
+   {
+    "genes": [
+     "PRKCB",
+     "TMC8"
+    ],
+    "t_signed": 2.9316457192139764
+   },
+   {
+    "genes": [
+     "LPCAT1",
+     "ANKH"
+    ],
+    "t_signed": 2.931172729132862
+   },
+   {
+    "genes": [
+     "RBM25",
+     "PJA2"
+    ],
+    "t_signed": 2.9308820142913894
+   },
+   {
+    "genes": [
+     "LPAR6",
+     "BAZ1A"
+    ],
+    "t_signed": 2.92475178795932
+   },
+   {
+    "genes": [
+     "MRPL52",
+     "EIF4A3"
+    ],
+    "t_signed": 2.923176091948182
+   },
+   {
+    "genes": [
+     "DPYSL2",
+     "TXN2"
+    ],
+    "t_signed": 2.921488770784532
+   },
+   {
+    "genes": [
+     "SPCS3",
+     "FOXO3"
+    ],
+    "t_signed": 2.9203701397931687
+   },
+   {
+    "genes": [
+     "HNRNPA0",
+     "SFT2D2"
+    ],
+    "t_signed": 2.9190003827650894
+   },
+   {
+    "genes": [
+     "HNRNPA0",
+     "MAT2A"
+    ],
+    "t_signed": 2.9184289098532195
+   },
+   {
+    "genes": [
+     "CIAO2A",
+     "FUCA2"
+    ],
+    "t_signed": 2.9178713221878163
+   },
+   {
+    "genes": [
+     "CORO1A",
+     "TCIRG1"
+    ],
+    "t_signed": 2.913090137499571
+   },
+   {
+    "genes": [
+     "KMT2E",
+     "COPZ1"
+    ],
+    "t_signed": 2.912050047824647
+   },
+   {
+    "genes": [
+     "PHB2",
+     "EWSR1"
+    ],
+    "t_signed": 2.910101029303924
+   },
+   {
+    "genes": [
+     "ARHGAP4",
+     "TLR4"
+    ],
+    "t_signed": 2.9095102262057373
+   },
+   {
+    "genes": [
+     "APH1A",
+     "VPS13C"
+    ],
+    "t_signed": 2.8995247130991926
+   },
+   {
+    "genes": [
+     "SNHG8",
+     "NUTF2"
+    ],
+    "t_signed": 2.8959434697323907
+   },
+   {
+    "genes": [
+     "SNHG8",
+     "RAB14"
+    ],
+    "t_signed": 2.887425774351254
+   },
+   {
+    "genes": [
+     "ANXA11",
+     "UBE2L6"
+    ],
+    "t_signed": 2.8843943269867602
+   },
+   {
+    "genes": [
+     "IQGAP2",
+     "BCLAF1"
+    ],
+    "t_signed": 2.8829841375198044
+   },
+   {
+    "genes": [
+     "PDIA4",
+     "PTAFR"
+    ],
+    "t_signed": 2.8802324332541054
+   },
+   {
+    "genes": [
+     "MRPL52",
+     "NDUFB6"
+    ],
+    "t_signed": 2.8800814514149633
+   },
+   {
+    "genes": [
+     "PILRA",
+     "TXN2"
+    ],
+    "t_signed": 2.879688783142423
+   },
+   {
+    "genes": [
+     "CAPNS1",
+     "APPL1"
+    ],
+    "t_signed": 2.878607432307602
+   },
+   {
+    "genes": [
+     "PFKL",
+     "TTC3"
+    ],
+    "t_signed": 2.8716282063809526
+   },
+   {
+    "genes": [
+     "LPCAT1",
+     "GPBAR1"
+    ],
+    "t_signed": 2.870977380916259
+   },
+   {
+    "genes": [
+     "ENG",
+     "SGPL1"
+    ],
+    "t_signed": 2.8555404785631024
+   },
+   {
+    "genes": [
+     "THEMIS2",
+     "NDUFB6"
+    ],
+    "t_signed": 2.8514019075716286
+   },
+   {
+    "genes": [
+     "NCF4",
+     "C1QBP"
+    ],
+    "t_signed": 2.840302439832357
+   },
+   {
+    "genes": [
+     "CCR1",
+     "GRK2"
+    ],
+    "t_signed": 2.836478456048443
+   },
+   {
+    "genes": [
+     "ENG",
+     "RHEB"
+    ],
+    "t_signed": 2.8361158222678737
+   },
+   {
+    "genes": [
+     "PDIA4",
+     "FGD2"
+    ],
+    "t_signed": 2.8275602450375517
+   },
+   {
+    "genes": [
+     "ZFYVE16",
+     "CTSH"
+    ],
+    "t_signed": 2.8263441719912374
+   },
+   {
+    "genes": [
+     "VASP",
+     "YY1"
+    ],
+    "t_signed": 2.8245712765797446
+   },
+   {
+    "genes": [
+     "EIF3A",
+     "CD47"
+    ],
+    "t_signed": 2.8172709414955865
+   },
+   {
+    "genes": [
+     "LPAR6",
+     "PSMB8"
+    ],
+    "t_signed": 2.812781462636898
+   },
+   {
+    "genes": [
+     "PFKL",
+     "PPP1CC"
+    ],
+    "t_signed": 2.8123130243008645
+   },
+   {
+    "genes": [
+     "NDUFAB1",
+     "MAT2A"
+    ],
+    "t_signed": 2.8045337115772297
+   },
+   {
+    "genes": [
+     "RAC2",
+     "ALKBH7"
+    ],
+    "t_signed": 2.7987971505744813
+   },
+   {
+    "genes": [
+     "ARHGAP4",
+     "PNRC2"
+    ],
+    "t_signed": 2.785132335392161
+   },
+   {
+    "genes": [
+     "ERP44",
+     "GPI"
+    ],
+    "t_signed": 2.7818913630805873
+   },
+   {
+    "genes": [
+     "ACADVL",
+     "TCF4"
+    ],
+    "t_signed": 2.7810518889634253
+   },
+   {
+    "genes": [
+     "ANXA11",
+     "C1QBP"
+    ],
+    "t_signed": 2.7772415268478867
+   },
+   {
+    "genes": [
+     "PRKCB",
+     "C1QBP"
+    ],
+    "t_signed": 2.766093947860531
+   },
+   {
+    "genes": [
+     "ANXA11",
+     "SFT2D2"
+    ],
+    "t_signed": 2.759019639173869
+   },
+   {
+    "genes": [
+     "ACADVL",
+     "LRRC25"
+    ],
+    "t_signed": 2.7585589885262047
+   },
+   {
+    "genes": [
+     "SMDT1",
+     "CTNNA1"
+    ],
+    "t_signed": 2.7563359020706226
+   },
+   {
+    "genes": [
+     "MRPL52",
+     "ATM"
+    ],
+    "t_signed": 2.7549634235123883
+   },
+   {
+    "genes": [
+     "PLEKHB2",
+     "SUMO3"
+    ],
+    "t_signed": 2.7530103742418732
+   },
+   {
+    "genes": [
+     "ENG",
+     "DDX21"
+    ],
+    "t_signed": 2.7488414974925517
+   },
+   {
+    "genes": [
+     "CYC1",
+     "MRPS34"
+    ],
+    "t_signed": 2.741862126223308
+   },
+   {
+    "genes": [
+     "UQCRFS1",
+     "EWSR1"
+    ],
+    "t_signed": 2.740913608809161
+   },
+   {
+    "genes": [
+     "TGFB1",
+     "TLR4"
+    ],
+    "t_signed": 2.7371534500935906
+   },
+   {
+    "genes": [
+     "SDHB",
+     "RAD21"
+    ],
+    "t_signed": 2.7282919534545087
+   },
+   {
+    "genes": [
+     "CIAO2A",
+     "COX7A2L"
+    ],
+    "t_signed": 2.7280887049053906
+   },
+   {
+    "genes": [
+     "LPCAT1",
+     "RAD21"
+    ],
+    "t_signed": 2.725188710591729
+   },
+   {
+    "genes": [
+     "PSMB2",
+     "PJA2"
+    ],
+    "t_signed": 2.7248619921351445
+   },
+   {
+    "genes": [
+     "EIF5A",
+     "BRI3"
+    ],
+    "t_signed": 2.7226401091115
+   },
+   {
+    "genes": [
+     "SCD",
+     "GRK2"
+    ],
+    "t_signed": 2.7137557533900365
+   },
+   {
+    "genes": [
+     "HNRNPA0",
+     "FUCA2"
+    ],
+    "t_signed": 2.712856335176806
+   },
+   {
+    "genes": [
+     "C3AR1",
+     "PGD"
+    ],
+    "t_signed": 2.7065316649023683
+   },
+   {
+    "genes": [
+     "ERP44",
+     "CTNNA1"
+    ],
+    "t_signed": 2.7006625303566008
+   },
+   {
+    "genes": [
+     "ZFYVE16",
+     "NDUFB6"
+    ],
+    "t_signed": 2.6963564531501527
+   },
+   {
+    "genes": [
+     "AKR1B1",
+     "COPZ1"
+    ],
+    "t_signed": 2.6923450626815577
+   },
+   {
+    "genes": [
+     "ANXA11",
+     "BRI3"
+    ],
+    "t_signed": 2.6876119442233386
+   },
+   {
+    "genes": [
+     "SRP9",
+     "COPZ1"
+    ],
+    "t_signed": 2.6795546525233833
+   },
+   {
+    "genes": [
+     "DPYSL2",
+     "PIH1D1"
+    ],
+    "t_signed": 2.673863145281515
+   },
+   {
+    "genes": [
+     "SERPINB1",
+     "YY1"
+    ],
+    "t_signed": 2.6729121245917837
+   },
+   {
+    "genes": [
+     "PDIA4",
+     "PDCD4"
+    ],
+    "t_signed": 2.6609794268825175
+   },
+   {
+    "genes": [
+     "UBE2I",
+     "FUCA2"
+    ],
+    "t_signed": 2.660065478926928
+   },
+   {
+    "genes": [
+     "RAC2",
+     "ETNK1"
+    ],
+    "t_signed": 2.6582131220077487
+   },
+   {
+    "genes": [
+     "SPATS2L",
+     "EFHD2"
+    ],
+    "t_signed": 2.656410830544964
+   },
+   {
+    "genes": [
+     "LY6E",
+     "SFT2D2"
+    ],
+    "t_signed": 2.6563691853144444
+   },
+   {
+    "genes": [
+     "PLEKHB2",
+     "TMC8"
+    ],
+    "t_signed": 2.650881426541574
+   },
+   {
+    "genes": [
+     "TRA2B",
+     "PTAFR"
+    ],
+    "t_signed": 2.649298592896958
+   },
+   {
+    "genes": [
+     "PPP1R18",
+     "CSF3R"
+    ],
+    "t_signed": 2.648515191130596
+   },
+   {
+    "genes": [
+     "THEMIS2",
+     "LMNA"
+    ],
+    "t_signed": 2.646252102610161
+   },
+   {
+    "genes": [
+     "C3AR1",
+     "PLVAP"
+    ],
+    "t_signed": 2.644396551423526
+   },
+   {
+    "genes": [
+     "AIG1",
+     "SGPL1"
+    ],
+    "t_signed": 2.643983129166311
+   },
+   {
+    "genes": [
+     "AUP1",
+     "RBMS1"
+    ],
+    "t_signed": 2.6420952965180216
+   },
+   {
+    "genes": [
+     "EIF1AX",
+     "VPS13C"
+    ],
+    "t_signed": 2.6407678995688286
+   },
+   {
+    "genes": [
+     "SRP9",
+     "VPS13C"
+    ],
+    "t_signed": 2.631727762702331
+   },
+   {
+    "genes": [
+     "RAC2",
+     "DECR1"
+    ],
+    "t_signed": 2.626119939535402
+   },
+   {
+    "genes": [
+     "PHB2",
+     "PGD"
+    ],
+    "t_signed": 2.6209327243502964
+   },
+   {
+    "genes": [
+     "PLEKHB2",
+     "PSMB10"
+    ],
+    "t_signed": 2.6097256800022577
+   },
+   {
+    "genes": [
+     "EIF3I",
+     "SFT2D2"
+    ],
+    "t_signed": 2.6092037722613433
+   },
+   {
+    "genes": [
+     "CD86",
+     "RBMX"
+    ],
+    "t_signed": 2.604843698335418
+   },
+   {
+    "genes": [
+     "NAAA",
+     "PIH1D1"
+    ],
+    "t_signed": 2.599029026160532
+   },
+   {
+    "genes": [
+     "TGFB1",
+     "SEMA4A"
+    ],
+    "t_signed": 2.593720711322181
+   },
+   {
+    "genes": [
+     "KDELR1",
+     "EWSR1"
+    ],
+    "t_signed": 2.588292886494814
+   },
+   {
+    "genes": [
+     "EZR",
+     "TTC3"
+    ],
+    "t_signed": 2.5835302969000553
+   },
+   {
+    "genes": [
+     "EIF3M",
+     "BMP2K"
+    ],
+    "t_signed": 2.5831696079129207
+   },
+   {
+    "genes": [
+     "GUSB",
+     "STAT3"
+    ],
+    "t_signed": 2.5829530119640287
+   },
+   {
+    "genes": [
+     "KTN1",
+     "BRD2"
+    ],
+    "t_signed": 2.581946724046884
+   },
+   {
+    "genes": [
+     "CD302",
+     "GNA13"
+    ],
+    "t_signed": 2.580732089708437
+   },
+   {
+    "genes": [
+     "CCR1",
+     "STAT3"
+    ],
+    "t_signed": 2.5758570305976787
+   },
+   {
+    "genes": [
+     "CORO1A",
+     "GPR137B"
+    ],
+    "t_signed": 2.5742963959171545
+   },
+   {
+    "genes": [
+     "EIF3M",
+     "PIH1D1"
+    ],
+    "t_signed": 2.5738923645666203
+   },
+   {
+    "genes": [
+     "C3AR1",
+     "MAT2A"
+    ],
+    "t_signed": 2.5689794551452545
+   },
+   {
+    "genes": [
+     "RAB1A",
+     "PNRC2"
+    ],
+    "t_signed": 2.5688298528089457
+   },
+   {
+    "genes": [
+     "IQGAP2",
+     "TCIRG1"
+    ],
+    "t_signed": 2.5683072125152773
+   },
+   {
+    "genes": [
+     "AIG1",
+     "BCLAF1"
+    ],
+    "t_signed": 2.5683057739284445
+   },
+   {
+    "genes": [
+     "RSRC2",
+     "RAB14"
+    ],
+    "t_signed": 2.5678924140615154
+   },
+   {
+    "genes": [
+     "LPCAT1",
+     "CCT5"
+    ],
+    "t_signed": 2.5645470941271937
+   },
+   {
+    "genes": [
+     "ZFYVE16",
+     "GPBAR1"
+    ],
+    "t_signed": 2.5599328825663275
+   },
+   {
+    "genes": [
+     "HAVCR2",
+     "DECR1"
+    ],
+    "t_signed": 2.558694673473898
+   },
+   {
+    "genes": [
+     "HNRNPA0",
+     "TCIRG1"
+    ],
+    "t_signed": 2.5480025935444557
+   },
+   {
+    "genes": [
+     "CCT4",
+     "CTNNA1"
+    ],
+    "t_signed": 2.5411732053163036
+   },
+   {
+    "genes": [
+     "ENG",
+     "CD47"
+    ],
+    "t_signed": 2.5406348682912787
+   },
+   {
+    "genes": [
+     "CORO1A",
+     "PHB1"
+    ],
+    "t_signed": 2.538817636497281
+   },
+   {
+    "genes": [
+     "DPYSL2",
+     "FGD2"
+    ],
+    "t_signed": 2.524333916016768
+   }
+  ],
+  "shift": {
+   "median_t": 1.9175928199378465,
+   "ci": [
+    0.5583499850537259,
+    3.2768356548219666
+   ],
+   "ci_level": 0.95,
+   "p_one_sided": 0.0078125,
+   "method": "exact",
+   "n_relabelings": 128,
+   "significant": true,
+   "warning": "the controls shift together in the claim's direction: the claim's change may be part of a change shared by many genes"
+  },
+  "pool": {
+   "genes": 61497,
+   "same_as_data": true
+  },
+  "tie": {
+   "full": 0.24846482838590456,
+   "reduced": 0.24846482838590456
+  },
+  "candidates": 21817,
+  "matched": {
+   "ACTN1": {
+    "mean": 1.7069642857142857,
+    "detection": 0.6283928571428572,
+    "mean_range": [
+     1.2635714285714286,
+     2.2330357142857142
+    ],
+    "detection_range": [
+     0.6091071428571428,
+     0.6478571428571429
+    ]
+   },
+   "CD82": {
+    "mean": 1.3371428571428572,
+    "detection": 0.55375,
+    "mean_range": [
+     0.99125,
+     1.7864285714285715
+    ],
+    "detection_range": [
+     0.54,
+     0.5723214285714285
+    ]
+   }
+  },
+  "eligible": 10000,
+  "known_pairs_excluded": 0
+ },
+ "technical": {
+  "groups": [
+   "B",
+   "A"
+  ],
+  "design": "paired",
+  "source": "data",
+  "alpha": 0.05,
+  "rows": [
+   {
+    "cells": "all cells",
+    "covariate": "counts per cell",
+    "stratum": "female",
+    "first": 12447.6,
+    "second": 11188.3,
+    "difference": 1259.3,
+    "p": 0.3125,
+    "method": "exact",
+    "n_relabelings": 32,
+    "replicates": {
+     "pairs": 5
+    }
+   },
+   {
+    "cells": "all cells",
+    "covariate": "counts per cell",
+    "stratum": "male",
+    "first": 13074.5,
+    "second": 8086.75,
+    "difference": 4987.75,
+    "p": 0.5,
+    "method": "exact",
+    "n_relabelings": 4,
+    "replicates": {
+     "pairs": 2
+    }
+   },
+   {
+    "cells": "all cells",
+    "covariate": "counts per cell",
+    "stratum": "combined",
+    "first": 12626.714285714286,
+    "second": 10302.142857142857,
+    "difference": 2324.5714285714284,
+    "p": 0.140625,
+    "method": "exact",
+    "n_relabelings": 128,
+    "replicates": {
+     "pairs": 7
+    }
+   },
+   {
+    "cells": "all cells",
+    "covariate": "genes per cell",
+    "stratum": "female",
+    "first": 3082.9,
+    "second": 2702.0,
+    "difference": 380.9,
+    "p": 0.125,
+    "method": "exact",
+    "n_relabelings": 32,
+    "replicates": {
+     "pairs": 5
+    }
+   },
+   {
+    "cells": "all cells",
+    "covariate": "genes per cell",
+    "stratum": "male",
+    "first": 3059.5,
+    "second": 2143.25,
+    "difference": 916.25,
+    "p": 0.5,
+    "method": "exact",
+    "n_relabelings": 4,
+    "replicates": {
+     "pairs": 2
+    }
+   },
+   {
+    "cells": "all cells",
+    "covariate": "genes per cell",
+    "stratum": "combined",
+    "first": 3076.214285714286,
+    "second": 2542.3571428571427,
+    "difference": 533.8571428571429,
+    "p": 0.03125,
+    "method": "exact",
+    "n_relabelings": 128,
+    "replicates": {
+     "pairs": 7
+    }
+   }
+  ],
+  "differs": [
+   {
+    "cells": "all cells",
+    "covariate": "genes per cell",
+    "stratum": "combined"
+   }
+  ]
+ },
+ "capture": {
+  "groups": [
+   "B",
+   "A"
+  ],
+  "rows": [
+   {
+    "cells": "all cells",
+    "genes_raw": 0.18848165386634652,
+    "genes_equal_depth": 0.0908423655803301,
+    "depth_raw": 0.15756900682133557,
+    "depth_equal_depth": 3.0672538421150364e-05,
+    "widened": false
+   }
+  ],
+  "widened": false
+ },
+ "differences": "B - A"
+}

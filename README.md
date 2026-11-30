@@ -1,0 +1,4 @@
+# Level B: the runs on the engine of 5a89f98 (results/level-b-runs-3)
+
+- Workflow run 46326868449 of .github/workflows/level-b-runs.yml at the pull request's head fffb93934c9b66120ed95ddf506234ee415ec635; validation/level_b/runs.py (blob 13d2d41114d325ade02eb455b1fe78a3f0b2a2f8); the plan validation/level_b/plan_runs.md (blob 80e848f7d59b06be369fc23b722c4f5f1314b102), committed before the run; the engine installed from a worktree of 5a89f989b7c5f971da6b78f06bdeb5452220ca0c. The data jobs: skipped; the controls: success.
+- Per dataset: results.json ((a), (b) and (d) per claim), engine/ (each claim's full engine report), run.log, files_check.txt (the files' SHA256 against S5's), fetch/ (files.tsv), engine_tree.txt; controls/ the same for S6's controls. A dataset without results.json failed (its log says where).
