@@ -128,6 +128,20 @@ def markdown(R: dict) -> str:
                    f"{'-' if c['changed'] is None else ('yes' if c['changed'] else 'no')} | {flags or '-'} |")
     for n in R["not_run"]:
         out.append(f"| {n['claim']} | - | - | - | not run | - | {n['why']} |")
+    out += ["", "## Every claim on every dataset, with its numbers", "",
+            "| Claim | Dataset | (a) cells: call, est, p | (b) donors: call, est, measured/replicates, tier | "
+            "(d) engine: verdict (cause), SESOI in the metric's units | flags |", "|---|---|---|---|---|---|"]
+    for c in R["claims"]:
+        rows = ([dict(dataset=c["primary"], a=c["a"], b=c["b"], d=c["d"], flag=c.get("flag"), primary=True)]
+                + [dict(o, primary=False) for o in c["others"]])
+        for r in rows:
+            a, b, d = r.get("a") or {}, r.get("b") or {}, r.get("d") or {}
+            num = lambda v: "-" if v is None else f"{v:.3g}"  # noqa: E731
+            n_rep = (b.get("measured", 0) or 0) + (b.get("unmeasured", 0) or 0)
+            out.append(f"| {c['claim']} | {r['dataset']}{' (primary)' if r['primary'] else ''} | {a.get('call', '-')}, "
+                       f"{num(a.get('est'))}, {num(a.get('p'))} | {b.get('call', '-')}, {num(b.get('est'))}, "
+                       f"{b.get('measured', '-')}/{n_rep}, {b.get('tier', '-')} | {str(d.get('verdict', '-')).split(' — ')[0]} "
+                       f"({d.get('cause', '-')}), {num(d.get('effective_sesoi_raw'))} | {r.get('flag') or '-'} |")
     cb = R["count_b"]
     out += ["", "## 12.3's two counts", "",
             f"- **The test over donors does not support the claim or cannot run:** {cb['claims']} of {cb['of']} "
