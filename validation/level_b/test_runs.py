@@ -193,3 +193,35 @@ def test_a_dataset_run_end_to_end_on_fabricated_files(tmp_path):
     assert res["cells"] == X.shape[0] and [r["claim"] for r in res["results"]] == ["TST:1", "TST:2"]
     assert all("error" not in r and r["b"]["design"] == "nested" and r["within"] == [] for r in res["results"])
     assert (tmp_path / "out" / "engine" / "TST_1.json").exists() and (tmp_path / "out" / "run.log").exists()
+
+
+def test_one_control_per_job_with_its_results_after_every_claim(tmp_path):
+    """`controls --only`: one control's claims (J35); the npz as S6 wrote them; the results written after each claim."""
+    m = pytest.importorskip("metric_autopsy")
+    if m.__version__ != runs.ENGINE_VERSION:
+        pytest.skip("another engine")
+    sys.path.insert(0, str(HERE.parent / "prereg"))
+    import panel as P
+    rng = np.random.default_rng(5)
+    X, names, obs = _dataset(rng, effect=0.0, n_cell=50, n_genes=25)
+    # the Census's shape: donors in both conditions A and B (paired), its columns
+    obs = obs.assign(donor_id=obs["donor"].str[-1], group=np.where(obs["group"] == "ctrl", "A", "B"),
+                     sex="female", unit=lambda o: o["donor"].str[-1] + " | " + o["group"])
+    data = tmp_path / "npz"
+    data.mkdir()
+    P.save_npz(data / "N1.npz", X, obs[["unit", "group", "donor_id", "sex"]].astype(str), names)
+    kobs = pd.DataFrame(dict(ind=obs["donor"].str[-1], stim=np.where(obs["group"] == "A", "ctrl", "stim")))
+    P.save_npz(data / "K1.npz", X, kobs.astype(str), names)
+    claims = dict(negative=[dict(id="N1", npz_sha256=P.sha256(data / "N1.npz"),
+                                 claims=[dict(id="N1p01", kind="pair", genes=["G0", "G1"], higher_in="A"),
+                                         dict(id="N1p02", kind="pair", genes=["G2", "G9"], higher_in="B")])],
+                  positive=[dict(npz_sha256=P.sha256(data / "K1.npz"),
+                                 claims=[dict(id="K1p1", kind="pair", genes=["G0", "G1"], higher_in="stim")])])
+    (tmp_path / "claims.json").write_text(json.dumps(claims))
+    assert runs.controls(data, tmp_path / "claims.json", tmp_path / "n1", engine=m, only="N1") == 0
+    res = json.loads((tmp_path / "n1" / "results.json").read_text())["results"]
+    assert [r["claim"] for r in res] == ["N1:N1p01", "N1:N1p02"] and all(r["truth"] == "null" and "error" not in r for r in res)
+    assert all(r["b"]["design"] == "paired" for r in res)
+    assert runs.controls(data, tmp_path / "claims.json", tmp_path / "k1", engine=m, only="K1") == 0
+    res = json.loads((tmp_path / "k1" / "results.json").read_text())["results"]
+    assert [r["claim"] for r in res] == ["K1:K1p1"] and res[0]["truth"] == "effect" and res[0]["groups"] == ["ctrl", "stim"]

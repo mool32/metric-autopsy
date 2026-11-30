@@ -699,3 +699,14 @@ tested on the Census's case); no dataset's names collided (none raised), so thei
 **The second attempt**, the controls only (`runs2.txt`; the label `level-b-runs-2`, to `results/level-b-runs-2`; the
 workflow takes a second attempt's list), after the fix's dry run. Kang et al.'s claim runs again with it (its numbers
 keyed: compared with the first).
+
+## J35 — 2026-11-30: the controls' second attempt cannot finish in its time; the third, one job per control
+
+The second attempt (label `level-b-runs-2`, workflow run 46326009869 at c4ab7c3, started at 23:56 UTC) runs all 79
+control claims in one job. The first run's datasets give the engine's time per claim (44 claims: median 801 s, the
+longest 8,336 s), and the controls hold more genes (N1 61,497), so that job cannot finish within its 330 minutes, and
+it writes its results only at its end. It could not be cancelled (this session's GitHub integration: HTTP 403) and
+runs on; its branch, `results/level-b-runs-2`, is superseded whatever it holds. **Decided now, before any of its
+results:** the controls' results are the third attempt's (label `level-b-runs-3`, to `results/level-b-runs-3`), with
+one job per control (N1, N2, N3, K1) and the results written after every claim (`runs.py`, both subcommands; tested).
+The datasets' results stand (`results/level-b-runs` at 0c0c206).

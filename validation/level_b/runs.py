@@ -444,6 +444,12 @@ def run(spec_path: Path, files: Path, claims_path: Path, out: Path, *, engine=No
     X, names, obs, left = load_dataset(spec, name, files, log)
     log(f"{len(obs)} cells after the bound of {CAP} per donor and group; {X.shape[1]} genes")
     results = []
+
+    def flush():  # after every claim: a run stopped by its time limit keeps what it did (J35)
+        (out / "results.json").write_text(json.dumps(dict(dataset=name, engine=fp, cap=CAP, cells=int(len(obs)),
+                                                          left=left, results=results), indent=1, default=str) + "\n")
+        (out / "run.log").write_text("\n".join(lines) + "\n")
+
     for c in claims:
         log(f"## {c['claim']} ({c['kind']}, {len(c['genes'])} genes, {c['direction']})")
         try:
@@ -451,9 +457,8 @@ def run(spec_path: Path, files: Path, claims_path: Path, out: Path, *, engine=No
         except Exception as e:  # a claim that cannot run is recorded and the dataset goes on
             log(f"  failed: {type(e).__name__}: {e}")
             results.append(dict(claim=c["claim"], dataset=name, error=f"{type(e).__name__}: {e}"))
-    (out / "results.json").write_text(json.dumps(dict(dataset=name, engine=fp, cap=CAP, cells=int(len(obs)),
-                                                      left=left, results=results), indent=1, default=str) + "\n")
-    (out / "run.log").write_text("\n".join(lines) + "\n")
+        flush()
+    flush()
     return 0
 
 
@@ -468,9 +473,10 @@ def load_npz(path: Path) -> tuple:
     return X, [str(g) for g in z["genes"]], obs
 
 
-def controls(data: Path, claims_json: Path, out: Path, *, engine=None) -> int:
+def controls(data: Path, claims_json: Path, out: Path, *, engine=None, only: str | None = None) -> int:
     """(b) and (d) on S6's controls (plan_runs.md, section 3): N1–N3's claims (paired by donor, conditions A and B,
-    each claim's direction its `higher_in`) and K1's (stimulated against control)."""
+    each claim's direction its `higher_in`) and K1's (stimulated against control); `only` one of them (a job each:
+    J35), the results written after every claim."""
     ctl = _json(claims_json)
     m = engine or engine_module()
     out.mkdir(parents=True, exist_ok=True)
@@ -483,6 +489,16 @@ def controls(data: Path, claims_json: Path, out: Path, *, engine=None) -> int:
     results = []
     sets = [(n["id"], data / f"{n['id']}.npz", n["npz_sha256"], n["claims"], ("A", "B")) for n in ctl["negative"]]
     sets += [("K1", data / "K1.npz", p["npz_sha256"], p["claims"], ("ctrl", "stim")) for p in ctl["positive"]]
+    if only:
+        sets = [x for x in sets if x[0] == only]
+        if not sets:
+            raise SystemExit(f"no control {only!r}")
+
+    def flush():
+        (out / "results.json").write_text(json.dumps(dict(engine=engine_fingerprint(m), results=results), indent=1,
+                                                      default=str) + "\n")
+        (out / "run.log").write_text("\n".join(lines) + "\n")
+
     for cid, path, sha, cls, gnames in sets:
         got = R.sha256(path)
         if got != sha:
@@ -513,9 +529,8 @@ def controls(data: Path, claims_json: Path, out: Path, *, engine=None) -> int:
             except Exception as e:
                 log(f"  failed: {type(e).__name__}: {e}")
                 results.append(dict(claim=claim["claim"], dataset=cid, error=f"{type(e).__name__}: {e}"))
-    (out / "results.json").write_text(json.dumps(dict(engine=engine_fingerprint(m), results=results), indent=1,
-                                                  default=str) + "\n")
-    (out / "run.log").write_text("\n".join(lines) + "\n")
+            flush()
+    flush()
     return 0
 
 
@@ -550,6 +565,7 @@ def main(argv=None) -> int:
     k.add_argument("--data", type=Path, required=True)
     k.add_argument("--claims-json", type=Path, required=True)
     k.add_argument("--out", type=Path, required=True)
+    k.add_argument("--only", help="one control (N1, N2, N3, K1)")
     a = ap.parse_args(argv)
     if a.mode == "claims":
         t = claims_table()
@@ -562,7 +578,7 @@ def main(argv=None) -> int:
         return 0
     if a.mode == "run":
         return run(a.spec, a.files, a.claims, a.out)
-    return controls(a.data, a.claims_json, a.out)
+    return controls(a.data, a.claims_json, a.out, only=a.only)
 
 
 if __name__ == "__main__":

@@ -38,7 +38,7 @@ def gather(results: Path) -> tuple[list, list]:
         f = d / "results.json"
         if not f.exists():
             continue
-        (ctl if d.name == "controls" else rows).extend(_json(f)["results"])
+        (ctl if d.name.startswith("controls") else rows).extend(_json(f)["results"])  # controls, or controls_<id> (J35)
     return rows, ctl
 
 

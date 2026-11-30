@@ -159,6 +159,10 @@ jobs:
     permissions:
       contents: read
       actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        control: [N1, N2, N3, K1]   # a job each (J35): one job for all four would pass its time limit
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -179,18 +183,19 @@ jobs:
           run-id: ${{ env.CONTROLS_RUN }}
           github-token: ${{ github.token }}
           path: ctl
-      - name: (b) and (d) on S6's controls
+      - name: (b) and (d) on S6's controls, one of them
         timeout-minutes: 330
         run: |
-          mkdir -p out/controls ctl/npz
-          git show origin/results/level-b-controls:claims.json > out/controls/claims.json
+          o=out/controls_${{ matrix.control }}
+          mkdir -p "$o" ctl/npz
+          git show origin/results/level-b-controls:claims.json > "$o/claims.json"
           find ctl -name '*.npz' -exec cp {} ctl/npz/ \;
-          ls -la ctl/npz | tee out/controls/npz.txt
-          python -I validation/level_b/runs.py controls --data ctl/npz --claims-json out/controls/claims.json --out out/controls
+          ls -la ctl/npz | tee "$o/npz.txt"
+          python -I validation/level_b/runs.py controls --data ctl/npz --claims-json "$o/claims.json" --out "$o" --only ${{ matrix.control }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: level-b-runs-controls
+          name: level-b-runs-controls-${{ matrix.control }}
           path: out
           if-no-files-found: error
 
