@@ -32,6 +32,10 @@ The engine is the tag's (`src/` unchanged since 5a89f98).
   cells in two states, their construct and dose; the truth about a metric as its population response by
   paired simulation, and D5's classes with the bound left open (Q1). `test_v2_w2.py` checks the construct
   against the engine's rules and the fits and draws against simulations of known models.
+- W3, T3's checks (`validation/prereg_v2/plan_w3.md`, before any code or run; `w3_loy.py`, `w3_tms.py`,
+  `w3_report.py`, `.github/workflows/v2-w3.yml`; the journal `validation/prereg_v2/JOURNAL.md`): loss of Y
+  in OneK1K called from DNA (GEO's final report streamed and filtered) is an anchor in CD14-positive
+  monocytes only; the Tabula Muris Senis FACS and droplet data share 11 mice (`validation/prereg_v2/w3/`).
 - Level B (`validation/plans/level_b_protocol.md`, section 12, the owner's amendment of 2026-11-10, before
   any run): claims about named sets are kept, judged with the set's probe and `set_norm_pearson`, each
   result printed with two caveats (the path is not covered by validation v1; the definition's check
