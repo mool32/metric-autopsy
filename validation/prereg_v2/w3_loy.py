@@ -53,7 +53,8 @@ REPORT_URL = ("https://ftp.ncbi.nlm.nih.gov/geo/series/GSE196nnn/GSE196829/suppl
 SERIES_URL = "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE196nnn/GSE196829/matrix/GSE196829_series_matrix.txt.gz"
 USER_AGENT = "metric-autopsy-w3/1.0"
 KEEP_PREFIXES = (b"Y:", b"21:")
-REPORT_COLUMNS = ("SNP Name", "Sample ID", "GC Score", "R", "Log R Ratio")
+REPORT_COLUMNS = ("SNP Name", "Sample ID", "GC Score", "R", "B Allele Freq", "Log R Ratio")
+SAME_INDIVIDUAL = 0.95              # a duplicate pair's genotype calls agree on at least 95% of their common SNPs
 
 
 def log_to(path: Path | None):
@@ -215,21 +216,37 @@ def read_series_matrix(path) -> pd.DataFrame:
     sample = [x.replace("Sample ID: ", "") for x in rows["!Sample_description"][0]]
     chars = rows.get("!Sample_characteristics_ch1", [])
 
-    def field(name):
+    def value(i, key):
+        """Sample i's characteristic `key`, wherever its row is ('' where the sample has none: GEO lists no
+        individual id or gender for the samples genotyped a second time)."""
         for r in chars:
-            if r and r[0].startswith(name + ": "):
-                return [x.split(": ", 1)[1] if ": " in x else "" for x in r]
-        raise ValueError(f"no characteristic {name!r} in the series matrix")
-    df = pd.DataFrame({"gsm": gsm, "sample_id": sample, "individual": field("individual id"),
-                       "gender": field("gender")})
+            x = r[i] if i < len(r) else ""
+            if x.startswith(key + ": "):
+                return x.split(": ", 1)[1]
+        return ""
+    n = len(gsm)
+    df = pd.DataFrame({"gsm": gsm, "sample_id": sample, "individual": [value(i, "individual id") for i in range(n)],
+                       "gender": [value(i, "gender") for i in range(n)]})
     if df["sample_id"].duplicated().any():
         raise ValueError("a Sample ID is listed twice")
+    if (df["individual"] == "").all():
+        raise ValueError("no sample carries an individual id")
     return df
 
 
 def primary_samples(samples: pd.DataFrame) -> pd.DataFrame:
-    """One sample per individual: the one whose Sample ID carries no suffix ('920', not '920_2'), else the first."""
+    """One sample per individual: the one whose Sample ID carries no suffix ('920', not '920_2'), else the first. A
+    sample 'X_k' that GEO lists without an individual id is taken as a second genotyping of sample X's individual
+    (`inferred_from`), its identity checked on the genotypes by `dna_call`."""
     s = samples.copy()
+    s["inferred_from"] = ""
+    by_id = s.set_index("sample_id")
+    for i in s.index[(s["individual"] == "") & s["sample_id"].str.contains("_")]:
+        base = s.at[i, "sample_id"].split("_", 1)[0]
+        if base in by_id.index and by_id.at[base, "individual"]:
+            s.at[i, "individual"] = by_id.at[base, "individual"]
+            s.at[i, "gender"] = by_id.at[base, "gender"]
+            s.at[i, "inferred_from"] = base
     s["suffixed"] = s["sample_id"].str.contains("_")
     s = s.sort_values(["individual", "suffixed", "sample_id"], kind="mergesort")
     s["primary"] = ~s.duplicated("individual", keep="first")
@@ -240,10 +257,11 @@ def read_kept_rows(path) -> pd.DataFrame:
     df = pd.read_csv(path, sep="\t", usecols=list(REPORT_COLUMNS), dtype={"SNP Name": str, "Sample ID": str},
                      na_values=["NaN", "nan", ""], compression="gzip")
     df = df.rename(columns={"SNP Name": "snp", "Sample ID": "sample_id", "GC Score": "gc", "R": "r",
-                            "Log R Ratio": "lrr"})
+                            "B Allele Freq": "baf", "Log R Ratio": "lrr"})
     chrom_pos = df["snp"].str.split(":", n=1, expand=True)
     df["chrom"] = chrom_pos[0]
-    df["pos"] = pd.to_numeric(chrom_pos[1], errors="coerce")
+    # a name is "chr:position" or "chr:position-ref-alt" (the final report names its Y SNPs the second way)
+    df["pos"] = pd.to_numeric(chrom_pos[1].str.extract(r"^(\d+)", expand=False), errors="coerce")
     return df
 
 
@@ -279,15 +297,24 @@ def dna_call(rows: pd.DataFrame, samples: pd.DataFrame) -> dict:
     prim = out[out["primary"] & out["mlrr_y"].notna() & out["gender"].isin(["Male", "Female"])]
     concord = float(np.mean(prim["male_by_dna"] == (prim["gender"] == "Male"))) if len(prim) else float("nan")
     dups = []
-    for ind, g in out.groupby("individual"):
+    calls = rows[rows["baf"].notna()].assign(call=lambda r: np.where(r["baf"] < 0.2, 0, np.where(r["baf"] > 0.8, 2, 1)))
+    for ind, g in out[out["individual"] != ""].groupby("individual"):
         if len(g) < 2:
             continue
         g = g.sort_values("primary", ascending=False)
         a, b = g.iloc[0], g.iloc[1]
+        ca = calls[calls["sample_id"] == a["sample_id"]].set_index("snp")["call"]
+        cb = calls[calls["sample_id"] == b["sample_id"]].set_index("snp")["call"]
+        common = ca.index.intersection(cb.index)
+        agree = float((ca[common] == cb[common]).mean()) if len(common) else float("nan")
+        same = bool(len(common) >= 20 and agree >= SAME_INDIVIDUAL)
+        diff = a["mlrr_y"] - b["mlrr_y"]
         dups.append(dict(individual=ind, samples=[a["sample_id"], b["sample_id"]], gender=a["gender"],
-                         mlrr_y=[a["mlrr_y"], b["mlrr_y"]],
-                         difference=float(a["mlrr_y"] - b["mlrr_y"]) if np.isfinite(a["mlrr_y"] - b["mlrr_y"]) else None))
-    male_diffs = [x["difference"] for x in dups if x["gender"] == "Male" and x["difference"] is not None]
+                         inferred_from=b.get("inferred_from", ""), common_snps=int(len(common)), agreement=agree,
+                         same_individual=same, male_by_dna=[bool(a["male_by_dna"]), bool(b["male_by_dna"])],
+                         mlrr_y=[a["mlrr_y"], b["mlrr_y"]], difference=float(diff) if np.isfinite(diff) else None))
+    male_diffs = [x["difference"] for x in dups if x["same_individual"] and all(x["male_by_dna"])
+                  and x["difference"] is not None]
     dup_sd = float(np.std(male_diffs, ddof=1) / math.sqrt(2)) if len(male_diffs) >= 3 else float("nan")
     return dict(samples=out, probes=probes.reset_index(),
                 summary=dict(n_samples=int(len(out)), n_primary=int(out["primary"].sum()), unknown_samples=unknown,
@@ -314,6 +341,8 @@ def census_extract(out_dir: Path, say=print) -> dict:
         cols = ["soma_joinid", "donor_id", "sex", "cell_type", "raw_sum", "development_stage", "is_primary_data"]
         obs = hs.obs.read(value_filter=f"dataset_id == '{DATASET}'", column_names=cols).concat().to_pandas()
         say(f"cells {len(obs)}, donors {obs['donor_id'].nunique()}, sexes {obs['sex'].value_counts().to_dict()}")
+        for col in ("donor_id", "sex", "cell_type", "development_stage"):
+            obs[col] = obs[col].astype(str)  # the Census's categoricals carry every category of every dataset
         donors = (obs.groupby("donor_id").agg(sex=("sex", "first"), n_sex=("sex", "nunique"),
                                               stage=("development_stage", "first"), cells=("soma_joinid", "size"))
                   .reset_index())
@@ -514,8 +543,10 @@ def analyse(dna: pd.DataFrame, dna_summary: dict, cells: pd.DataFrame, donors: p
 # --------------------------------------------------------------------------- #
 def synthetic_inputs(out_dir: Path, seed: int = 7, n_men: int = 40, n_women: int = 30, cells_per_type: int = 80):
     """A fabricated final report (gzip) and series matrix, and fabricated Census cells: men with planted shares
-    of cells without Y (f), women, two individuals genotyped twice; chromosome 21, MSY, PAR and X-homologous Y
-    probes; in the cells, the Y genes absent from a share f of a man's cells."""
+    of cells without Y (f), women, three individuals genotyped twice (listed, as GEO lists them, without an
+    individual id or gender); chromosome 21, MSY (named chr:pos-ref-alt, as the final report names its Y SNPs), PAR
+    and X-homologous Y probes; genotypes per individual (a duplicate's the same); in the cells, the Y genes absent
+    from a share f of a man's cells."""
     rng = np.random.default_rng(seed)
     out_dir.mkdir(parents=True, exist_ok=True)
     ind = [f"{i}_{i}" for i in range(1, n_men + n_women + 1)]
@@ -527,7 +558,7 @@ def synthetic_inputs(out_dir: Path, seed: int = 7, n_men: int = 40, n_women: int
     sample_gender = gender + [gender[0], gender[1], gender[2]]
     sample_f = list(f_true) + [f_true[0], f_true[1], f_true[2]]
     snps21 = [f"21:{10_000_000 + 1000 * k}" for k in range(120)]
-    msy = [f"Y:{3_000_000 + 50_000 * k}" for k in range(60)]
+    msy = [f"Y:{3_000_000 + 50_000 * k}-T-C" for k in range(60)]
     par = [f"Y:{1_000_000 + 10_000 * k}" for k in range(10)]
     xhom = [f"Y:{20_000_000 + 10_000 * k}" for k in range(8)]
     other = [f"1:{100 + k}" for k in range(30)]
@@ -536,10 +567,12 @@ def synthetic_inputs(out_dir: Path, seed: int = 7, n_men: int = 40, n_women: int
              f"Total SNPs\t{len(snps)}", f"Num Samples\t{len(sample_ids)}", f"Total Samples\t{len(sample_ids)}",
              "[Data]", "\t".join(("SNP Name", "Sample Group", "Sample Name", "Sample ID", "Sample Index", "GC Score",
                                    "Theta", "R", "B Allele Freq", "Log R Ratio"))]
-    for si, (sid, g, f) in enumerate(zip(sample_ids, sample_gender, sample_f)):
+    geno = {d: np.random.default_rng([seed, i]).integers(0, 3, len(snps)) for i, d in enumerate(ind)}
+    for si, (sid, g, f, d) in enumerate(zip(sample_ids, sample_gender, sample_f, sample_ind)):
         centre = rng.normal(0, 0.03)
-        for snp in snps:
+        for k, snp in enumerate(snps):
             chrom = snp.split(":")[0]
+            baf = {0: 0.02, 1: 0.5, 2: 0.98}[int(geno[d][k])] if chrom != "Y" else (0.02 if geno[d][k] < 2 else 0.98)
             if chrom == "Y" and snp in msy:
                 if g == "Male":
                     r = (1 - f) * rng.uniform(0.8, 1.2)
@@ -550,15 +583,18 @@ def synthetic_inputs(out_dir: Path, seed: int = 7, n_men: int = 40, n_women: int
                 r, lrr = rng.uniform(0.8, 1.2), centre + rng.normal(0, 0.05)
             else:
                 r, lrr = rng.uniform(0.8, 1.2), centre + rng.normal(0, 0.05)
-            lines.append(f"{snp}\t\t\t{sid}\t{si + 1}\t0.80\t0.5\t{r:.3f}\t0.5\t{lrr:.4f}")
+            lines.append(f"{snp}\t\t\t{sid}\t{si + 1}\t0.80\t0.5\t{r:.3f}\t{baf:.4f}\t{lrr:.4f}")
     with gzip.open(out_dir / "report.txt.gz", "wt") as fh:
         fh.write("\n".join(lines) + "\n")
     q = lambda xs: "\t".join(f'"{x}"' for x in xs)  # noqa: E731
     gsm = [f"GSM{9000000 + i}" for i in range(len(sample_ids))]
     series = ["!Series_title\t\"SYNTHETIC\"", f"!Sample_title\t{q('Blood sample ' + s for s in sample_ids)}",
               f"!Sample_geo_accession\t{q(gsm)}",
-              f"!Sample_characteristics_ch1\t{q('individual id: ' + s for s in sample_ind)}",
-              f"!Sample_characteristics_ch1\t{q('gender: ' + s for s in sample_gender)}",
+              # GEO's rows: an individual id and a gender for the first genotyping; tissue and disease state first
+              # for a second genotyping, which carries neither
+              f"!Sample_characteristics_ch1\t{q('individual id: ' + d if '_' not in s else 'tissue: Blood' for s, d in zip(sample_ids, sample_ind))}",
+              f"!Sample_characteristics_ch1\t{q('gender: ' + g if '_' not in s else 'disease state: none' for s, g in zip(sample_ids, sample_gender))}",
+              f"!Sample_characteristics_ch1\t{q('tissue: Blood' if '_' not in s else '' for s in sample_ids)}",
               f"!Sample_description\t{q('Sample ID: ' + s for s in sample_ids)}"]
     with gzip.open(out_dir / "series_matrix.txt.gz", "wt") as fh:
         fh.write("\n".join(series) + "\n")

@@ -92,12 +92,18 @@ def dna(fab):
 
 
 def test_the_series_matrix_and_the_primary_samples(fab):
+    """GEO lists a second genotyping ('1_2') without an individual id or gender, its characteristics in other rows:
+    each sample's are read by key, and the second genotyping is taken as sample 1's individual."""
     out, _ = fab
-    s = L.primary_samples(L.read_series_matrix(out / "inputs" / "series_matrix.txt.gz"))
-    assert set(s.columns) >= {"gsm", "sample_id", "individual", "gender", "primary"}
+    raw = L.read_series_matrix(out / "inputs" / "series_matrix.txt.gz")
+    assert raw.set_index("sample_id").loc["1_2", ["individual", "gender"]].tolist() == ["", ""]
+    assert raw.set_index("sample_id").loc["1", ["individual", "gender"]].tolist() == ["1_1", "Male"]
+    s = L.primary_samples(raw)
+    assert set(s.columns) >= {"gsm", "sample_id", "individual", "gender", "primary", "inferred_from"}
     twice = s[s["individual"] == "1_1"]
     assert sorted(twice["sample_id"]) == ["1", "1_2"]
     assert twice.loc[twice["primary"], "sample_id"].tolist() == ["1"]
+    assert twice.set_index("sample_id").loc["1_2", "inferred_from"] == "1"
 
 
 def test_the_dna_call_finds_the_planted_shares(fab, dna):
@@ -117,7 +123,7 @@ def test_the_dna_call_finds_the_planted_shares(fab, dna):
     assert sm["sex_concordance_all_primary"] == 1.0 and sm["n_duplicate_men"] == 3
     assert sm["duplicates_male_sd"] < 0.02
     kept = dna["probes"].loc[dna["probes"]["kept"], "snp"]
-    pos = kept.str.split(":").str[1].astype(int)
+    pos = kept.str.extract(r":(\d+)", expand=False).astype(int)
     assert len(kept) == 60 and (pos < 20_000_000).all()  # the X-homologous probes (present in women) are dropped
     assert sm["n_msy_probes"] == 68  # the 60 MSY and 8 X-homologous probes; the PAR's are outside the window
 
@@ -254,3 +260,24 @@ def test_the_report_reads_both_branches_and_refuses_a_changed_file(tmp_path, dna
     (loy / "README.md").write_text("changed")
     with pytest.raises(SystemExit):
         R.main(["--loy", str(loy), "--out", str(tmp_path / "w3b")])
+
+
+def test_positions_are_read_from_both_name_forms_and_a_false_duplicate_is_refused(fab):
+    out, _ = fab
+    rows = L.read_kept_rows(out / "kept_for_names.tsv.gz") if (out / "kept_for_names.tsv.gz").exists() else None
+    if rows is None:
+        L.fetch_report("file", out / "kept_for_names.tsv.gz", opener=L._file_opener(out / "inputs" / "report.txt.gz"),
+                       say=lambda *x: None)
+        rows = L.read_kept_rows(out / "kept_for_names.tsv.gz")
+    y = rows[rows["chrom"] == "Y"]
+    assert y["snp"].str.contains("-T-C").any() and y["pos"].notna().all()
+    assert set(rows.loc[rows["chrom"] == "21", "pos"].dropna().astype(int)) == {10_000_000 + 1000 * k for k in range(120)}
+    # a second genotyping whose genotypes are another individual's: not counted as the same individual
+    swapped = rows.copy()
+    s12 = swapped["sample_id"] == "1_2"
+    other = rows[rows["sample_id"] == "40"].set_index("snp")["baf"]
+    swapped.loc[s12, "baf"] = swapped.loc[s12, "snp"].map(other).to_numpy()
+    res = L.dna_call(swapped, L.read_series_matrix(out / "inputs" / "series_matrix.txt.gz"))
+    pair = next(x for x in res["summary"]["duplicates"] if "1_2" in x["samples"])
+    assert not pair["same_individual"] and pair["agreement"] < 0.95
+    assert res["summary"]["n_duplicate_men"] == 2
