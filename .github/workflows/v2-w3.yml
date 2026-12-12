@@ -9,8 +9,9 @@
 # (release 2025-11-08) in v1's selection environment, the analysis and the pass; the results with SHA256SUMS to the
 # new branch results/v2-w3-loy; the filtered rows and the cells to the run's artifact "v2-w3-loy-data" (90 days;
 # their SHA256 on the branch). Check B, once, by the label "v2-w3-tms": the Census's obs of the TMS collection
-# (metadata only), the analysis and the pass, to results/v2-w3-tms. A second start finds its branch and stops; a
-# second run only after a technical failure, recorded in validation/prereg_v2/JOURNAL.md before it.
+# (metadata only), the analysis and the pass, to results/v2-w3-tms. Only a check that ran to its end publishes; a
+# second start finds its branch and stops. A second run only after a technical failure (its branch absent),
+# recorded in validation/prereg_v2/JOURNAL.md before it, by the same label removed and added again.
 name: v2 W3
 
 on:
@@ -142,7 +143,9 @@ jobs:
 
   publish:
     needs: [loy, tms]
-    if: always() && (needs.loy.result != 'skipped' || needs.tms.result != 'skipped')
+    # only a check that ran to its end publishes: after a technical failure the branch stays absent, so that the
+    # second attempt (recorded in the journal first) runs by the same label, removed and added again
+    if: always() && (needs.loy.result == 'success' || needs.tms.result == 'success')
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
