@@ -18,12 +18,14 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import truth as T  # noqa: E402
 import w3_loy as L  # noqa: E402
+import w3_report as R  # noqa: E402
 import w3_tms as M  # noqa: E402
 
 ALLOWED = {
     "w3_loy.py": {"__future__", "argparse", "gzip", "hashlib", "io", "json", "math", "sys", "time", "zlib", "pathlib",
                   "numpy", "pandas", "comparators", "truth", "urllib.request", "cellxgene_census", "scipy"},
     "w3_tms.py": {"__future__", "argparse", "hashlib", "json", "re", "pathlib", "pandas", "cellxgene_census"},
+    "w3_report.py": {"__future__", "argparse", "hashlib", "json", "pathlib"},
 }
 
 
@@ -221,3 +223,34 @@ def test_tms_shared_mice_and_the_pass():
     none = none[~((none["assay"] == M.DROPLET) & none["donor_id"].str.startswith("24-"))]
     res = M.analyse(none, say=lambda *x: None)["outcome"]
     assert not res["passes"] and res["shared_qualifying"] == 0
+
+
+# --------------------------------------------------------------------------- #
+# w3_report: the results branches read, checked against SHA256SUMS
+# --------------------------------------------------------------------------- #
+def _branch(root, files: dict):
+    import hashlib
+    import json
+    for name, obj in files.items():
+        p = root / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(obj, default=float) if not isinstance(obj, str) else obj)
+    lines = [f"{hashlib.sha256((root / n).read_bytes()).hexdigest()}  ./{n}" for n in sorted(files)]
+    (root / "SHA256SUMS").write_text("\n".join(lines) + "\n")
+
+
+def test_the_report_reads_both_branches_and_refuses_a_changed_file(tmp_path, dna, cells):
+    ana = L.analyse(dna["samples"], dna["summary"], cells[0], cells[1], say=lambda *x: None, n_perm=200)
+    fetch = dict(bytes=1000, retries=0, data_lines=10, expected_lines=10, kept_lines=4, sha256_of_bytes="ab")
+    loy, tms = tmp_path / "loy", tmp_path / "tms"
+    _branch(loy, {"fetch.json": fetch, "dna/dna.json": dna["summary"],
+                  "analysis/outcome.json": {k: v for k, v in ana.items() if k != "men"}, "README.md": "x"})
+    t = M.analyse(M.synthetic_counts(), say=lambda *x: None)["outcome"]
+    _branch(tms, {"analysis/outcome.json": t, "README.md": "y",
+                  "census/census.json": dict(release="SYNTHETIC", datasets=2, primary_cells=10)})
+    R.main(["--loy", str(loy), "--tms", str(tms), "--out", str(tmp_path / "w3")])
+    text = (tmp_path / "w3" / "report.md").read_text()
+    assert "**Anchors:** natural killer cell" in text and "passes** (18 to 30 months, 24 months)" in text
+    (loy / "README.md").write_text("changed")
+    with pytest.raises(SystemExit):
+        R.main(["--loy", str(loy), "--out", str(tmp_path / "w3b")])
