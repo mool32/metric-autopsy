@@ -12,3 +12,15 @@ GEO's records of GSE196829 (its series matrix, one sample's record, its file lis
 report, for the columns), and Danielsson et al. 2020 (the DNA call's formula). One of these bears on check B's
 outcome and is stated in the plan: the TMS datasets' donor counts (21 under Smart-seq2, 23 under 10x, 44 together)
 leave no donor id string listed under both assays as CELLxGENE writes them.
+
+## V2 — 2026-12-12: W3's code, before its runs; four precisions of the plan
+
+`w3_loy.py`, `w3_tms.py`, `test_v2_w3.py` and `.github/workflows/v2-w3.yml`, written after `plan_w3.md` (d2cd19e) and
+before either run. Four precisions while coding, none a change of a rule:
+1. The duplicates' SD of mLRR-Y (pass (i)) is taken over the duplicated **men**, with at least three pairs: a woman's
+   mLRR-Y sits near −3 and measures no loss of Y.
+2. The filter keeps the whole lines of the rows of Y and chromosome 21; the DNA call reads their five named columns.
+3. The Census step reads every male cell of the OneK1K dataset; the analysis keeps the men matched to a genotype
+   sample (and the sex check reads every matched donor's sex from the Census's donors).
+4. The integrity of the stream: the data lines must be the header's SNPs × samples, the bytes read the
+   Content-Length; otherwise the step fails (a technical failure).
