@@ -21,7 +21,10 @@ The engine is the tag's (`src/` unchanged since 5a89f98).
   end against a `run_autopsy` report's raw replicate-level test, π\* against v1's numbers and its
   script's bootstrap, and the design effects against v1's estimators. `pyproject.toml`: pytest collects
   `validation/prereg_v2`. **Paused after this first step** by the owner's decision of 2026-11-10, until
-  the answer to the real track's first question.
+  the answer to the real track's first question; **resumed from W2** by the owner's decision of
+  2026-12-12, that question reported, not judged (level B's 7 papers, fewer than the rule's 20). W2, the
+  truth about a metric independent of GATE 4 (T1, a latent program in a model fitted to a background; T2,
+  mixtures of real cells in two states), is designed in `v2.md` section 3.3 before its code.
 - Level B (`validation/plans/level_b_protocol.md`, section 12, the owner's amendment of 2026-11-10, before
   any run): claims about named sets are kept, judged with the set's probe and `set_norm_pearson`, each
   result printed with two caveats (the path is not covered by validation v1; the definition's check

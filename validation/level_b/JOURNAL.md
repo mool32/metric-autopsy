@@ -735,3 +735,17 @@ share 0.14. With 7 papers, fewer than the 20 the rule needs: reported, not judge
 claim both find the opposite of the expected direction (the ISG20–IFI6 correlation falls with stimulation): the
 premise of that positive does not hold for this pair, so l = r₁ = 0 and π\*_real = 1.000 is degenerate (any π). π is
 not estimable: no independent verdict (S4).
+
+## J37 — 2026-12-12: the owner's decision on the report; the superseded second attempt's end
+
+**The owner (2026-12-12):** «Снимай паузу v2 с W2, тег запушу сам» — on the report of 2026-11-30, which recommended
+recording the first question as reported, not judged (1 paper of 7, share 0.14, fewer papers than the rule's 20) and
+resuming validation v2 from W2 (`validation/prereg_v2/v2.md`, its status and section 11). The new positive control
+(the report's second point: the premise of the one positive pair failed) is not decided; the tag `v0.4.0.dev0` is
+the owner's to push.
+
+**The second attempt's end** (J35: workflow run 46326009869 at c4ab7c3, superseded before any of its results): its
+step "(b) and (d) on S6's controls" stopped at its 330-minute limit on 2026-11-30 at 05:27 UTC, on N2's last claim;
+its publish job then wrote `results/level-b-runs-2` (9e74fd6, 56 files: the engine's reports of N1's 26 claims and
+N2's first 25, the lists of claims and inputs, its README and SHA256SUMS; no N3, no K1, no results file). Not used: the controls' results are the third
+attempt's (`results/level-b-runs-3` at 1a6017a). Recorded on the pull request the same day.

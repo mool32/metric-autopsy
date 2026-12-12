@@ -204,6 +204,9 @@ probability 0.133 and fails one of 0.30 with probability 0.107; with 30 papers 0
 with 10 papers 0.264 and 0.149 (`validation/exploratory/real_claims_power.log`, section 2). Below
 the threshold the gates change almost nothing on real tasks: the product reduces to a test over
 donors plus a report of the metric's sensitivity, and the track stops there.
+**Level B's answer** (`validation/level_b/runs_report/report.md`, 2026-11-30): (d) changes (b)'s
+conclusion in 1 paper of 7 (share 0.14) — **reported, not judged**, with fewer papers than the rule's 20.
+On it the owner resumed validation v2 from W2 (2026-12-12, «Снимай паузу v2 с W2»).
 
 **Second question, rightness (only above the threshold): v2's exchange on real controls** (the
 owner, 2026-10-14). On the controls, where the truth is known by construction, the quantities of
