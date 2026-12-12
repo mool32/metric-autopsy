@@ -24,7 +24,14 @@ The engine is the tag's (`src/` unchanged since 5a89f98).
   the answer to the real track's first question; **resumed from W2** by the owner's decision of
   2026-12-12, that question reported, not judged (level B's 7 papers, fewer than the rule's 20). W2, the
   truth about a metric independent of GATE 4 (T1, a latent program in a model fitted to a background; T2,
-  mixtures of real cells in two states), is designed in `v2.md` section 3.3 before its code.
+  mixtures of real cells in two states), is designed in `v2.md` section 3.3 before its code, and coded in
+  `validation/prereg_v2/truth.py` (never importing the engine): T1's Poisson-lognormal model per cell type
+  with donor effects and the background's Gaussian copula, fitted by moments with GATE 4's estimator of
+  the construct's variance; its programs (a shared Gaussian factor against a sham; a marker's fold in a
+  share of cells) and their doses at the SESOI's construct change; T2's mixtures of each donor's real
+  cells in two states, their construct and dose; the truth about a metric as its population response by
+  paired simulation, and D5's classes with the bound left open (Q1). `test_v2_w2.py` checks the construct
+  against the engine's rules and the fits and draws against simulations of known models.
 - Level B (`validation/plans/level_b_protocol.md`, section 12, the owner's amendment of 2026-11-10, before
   any run): claims about named sets are kept, judged with the set's probe and `set_norm_pearson`, each
   result printed with two caveats (the path is not covered by validation v1; the definition's check
