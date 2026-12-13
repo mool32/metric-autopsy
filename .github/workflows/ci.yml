@@ -10,7 +10,7 @@ jobs:
   # Core job: install ONLY numpy+pandas (no scipy/anndata/matplotlib) to prove the
   # dependency-light claim and exercise the bundled KS fallback.
   core-only:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest became 26.04 (2026-11), whose toolcache has no Python 3.9
     strategy:
       fail-fast: false
       matrix:
@@ -32,7 +32,7 @@ jobs:
 
   # Full job: all optional extras present (scipy exact KS, anndata, matplotlib).
   full:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest became 26.04 (2026-11), whose toolcache has no Python 3.9
     strategy:
       fail-fast: false
       matrix:

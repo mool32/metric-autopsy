@@ -1,0 +1,199 @@
+# Validation v2, W3: T3's checks — validation/prereg_v2/plan_w3.md, written before any code or run;
+# validation/prereg_v2/w3_loy.py and w3_tms.py. Nothing of the engine runs.
+#
+# On every push to the pull request: the dry run. W3's tests, then each check's whole path on fabricated inputs
+# (SYNTHETIC): nothing is fetched.
+#
+# Check A, once, by the label "v2-w3-loy": GEO GSE196829's series matrix and its final report (streamed, filtered to
+# the rows of Y and chromosome 21, never stored whole), the DNA call, OneK1K's male cells from the CELLxGENE Census
+# (release 2025-11-08) in v1's selection environment, the analysis and the pass; the results with SHA256SUMS to the
+# new branch results/v2-w3-loy; the filtered rows and the cells to the run's artifact "v2-w3-loy-data" (90 days;
+# their SHA256 on the branch). Check B, once, by the label "v2-w3-tms": the Census's obs of the TMS collection
+# (metadata only), the analysis and the pass, to results/v2-w3-tms. Only a check that ran to its end publishes; a
+# second start finds its branch and stops. A second run only after a technical failure (its branch absent),
+# recorded in validation/prereg_v2/JOURNAL.md before it, by the same label removed and added again.
+name: v2 W3
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+
+permissions:
+  contents: read
+
+env:
+  PYTHONHASHSEED: "0"
+
+jobs:
+  dry:
+    if: github.event.action != 'labeled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.13.16"
+      - name: v1's selection environment
+        run: |
+          python -m pip install -q pip==26.2.1
+          pip install -q --no-deps -r validation/prereg/requirements-select.txt && pip check
+          pip install -q --no-deps pytest==9.1.1 pluggy==1.6.0 iniconfig==2.3.1 pygments==2.21.0
+      - name: W3's tests
+        run: python -I -m pytest -q -p no:cacheprovider -c /dev/null validation/prereg_v2/test_v2_w3.py
+      - name: Each check's whole path on fabricated inputs (SYNTHETIC, nothing fetched)
+        run: |
+          python -I validation/prereg_v2/w3_loy.py synthetic --out dry/loy
+          python -I validation/prereg_v2/w3_tms.py synthetic --out dry/tms
+
+  loy:
+    # the label v2-w3-loy, or v2-w3-loy-<n> for a second attempt after a technical failure (JOURNAL.md first)
+    if: github.event.action == 'labeled' && (github.event.label.name == 'v2-w3-loy' || startsWith(github.event.label.name, 'v2-w3-loy-'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: One run, one attempt; the branch results/<label> must not exist
+        run: |
+          test "$GITHUB_RUN_ATTEMPT" = 1 || { echo "this step runs once: this is attempt $GITHUB_RUN_ATTEMPT"; exit 1; }
+          label="${{ github.event.label.name }}"; n="${label#v2-w3-loy}"; n="${n#-}"
+          case "$n" in *[!0-9]*) echo "the label must be v2-w3-loy or v2-w3-loy-<n>"; exit 1;; esac
+          if git ls-remote --exit-code "https://github.com/${{ github.repository }}.git" "refs/heads/results/$label" > /dev/null; then
+            echo "results/$label exists: this check has run"; exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.13.16"
+      - name: v1's selection environment
+        run: |
+          python -m pip install -q pip==26.2.1
+          pip install -q --no-deps -r validation/prereg/requirements-select.txt && pip check
+          mkdir -p out work inputs
+          { echo '```'; pip freeze; echo '```'; } > out/environment.md
+      - name: GEO's series matrix of GSE196829
+        run: |
+          curl -fsS --retry 5 -A "metric-autopsy-w3/1.0" -o inputs/series_matrix.txt.gz \
+            "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE196nnn/GSE196829/matrix/GSE196829_series_matrix.txt.gz"
+          sha256sum inputs/series_matrix.txt.gz | tee out/inputs.sha256
+      - name: The final report, streamed and filtered (rows of Y and chromosome 21)
+        timeout-minutes: 240
+        run: |
+          python -I validation/prereg_v2/w3_loy.py fetch-report --out work/kept.tsv.gz
+          cp work/fetch.json work/fetch.log out/
+      - name: The DNA call
+        run: python -I validation/prereg_v2/w3_loy.py dna --rows work/kept.tsv.gz --series inputs/series_matrix.txt.gz --out out/dna
+      - name: OneK1K's male cells (the Census, release 2025-11-08)
+        timeout-minutes: 90
+        run: |
+          python -I validation/prereg_v2/w3_loy.py census --out work/census
+          cp work/census/census.json work/census/census.log work/census/donors.csv out/
+      - name: The analysis and the pass
+        run: |
+          python -I validation/prereg_v2/w3_loy.py analyse --dna out/dna --census work/census --out out/analysis
+          sha256sum work/kept.tsv.gz work/census/cells.csv.gz | tee -a out/inputs.sha256
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: v2-w3-loy-data
+          path: work
+          if-no-files-found: warn
+          retention-days: 90
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: v2-w3-loy
+          path: out
+          if-no-files-found: error
+
+  tms:
+    if: github.event.action == 'labeled' && github.event.label.name == 'v2-w3-tms'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: One run, one attempt; the branch results/v2-w3-tms must not exist
+        run: |
+          test "$GITHUB_RUN_ATTEMPT" = 1 || { echo "this step runs once: this is attempt $GITHUB_RUN_ATTEMPT"; exit 1; }
+          if git ls-remote --exit-code "https://github.com/${{ github.repository }}.git" refs/heads/results/v2-w3-tms > /dev/null; then
+            echo "results/v2-w3-tms exists: this check has run"; exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.13.16"
+      - name: v1's selection environment
+        run: |
+          python -m pip install -q pip==26.2.1
+          pip install -q --no-deps -r validation/prereg/requirements-select.txt && pip check
+          mkdir -p out
+          { echo '```'; pip freeze; echo '```'; } > out/environment.md
+      - name: The TMS collection's obs (the Census, release 2025-11-08; metadata only)
+        timeout-minutes: 60
+        run: python -I validation/prereg_v2/w3_tms.py census --out out/census
+      - name: The analysis and the pass
+        run: python -I validation/prereg_v2/w3_tms.py analyse --counts out/census/obs_counts.csv --out out/analysis
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: v2-w3-tms
+          path: out
+          if-no-files-found: error
+
+  publish:
+    needs: [loy, tms]
+    # only a check that ran to its end publishes: after a technical failure the branch stays absent, so that the
+    # second attempt (recorded in the journal first) runs by the same label, removed and added again
+    if: always() && (needs.loy.result == 'success' || needs.tms.result == 'success')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: repo
+      - name: The check this run ran
+        id: which
+        run: |
+          label="${{ github.event.label.name }}"
+          case "$label" in
+            v2-w3-loy|v2-w3-loy-*) echo "artifact=v2-w3-loy" >> "$GITHUB_OUTPUT"; echo "script=w3_loy" >> "$GITHUB_OUTPUT"; echo "result=${{ needs.loy.result }}" >> "$GITHUB_OUTPUT";;
+            v2-w3-tms) echo "artifact=v2-w3-tms" >> "$GITHUB_OUTPUT"; echo "script=w3_tms" >> "$GITHUB_OUTPUT"; echo "result=${{ needs.tms.result }}" >> "$GITHUB_OUTPUT";;
+            *) echo "no check"; exit 1;;
+          esac
+          echo "name=$label" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ steps.which.outputs.artifact }}
+          path: pub
+      - name: To results/<label>, with SHA256SUMS (a second start finds the branch and stops)
+        run: |
+          name="${{ steps.which.outputs.name }}"
+          branch="results/$name"
+          remote="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code "$remote" "refs/heads/$branch" > /dev/null; then
+            echo "$branch exists: nothing is pushed"; exit 1
+          fi
+          plan=$(git -C repo rev-parse HEAD:validation/prereg_v2/plan_w3.md)
+          script=$(git -C repo rev-parse HEAD:validation/prereg_v2/${{ steps.which.outputs.script }}.py)
+          cd pub
+          {
+            echo "# Validation v2, W3: $name"
+            echo
+            echo "- Workflow run ${{ github.run_id }} of .github/workflows/v2-w3.yml at the pull request's head ${{ github.event.pull_request.head.sha }}; the plan validation/prereg_v2/plan_w3.md (blob $plan), committed before the run; the script (blob $script). The check's job: ${{ steps.which.outputs.result }}."
+            echo "- Data: the CELLxGENE Census, release 2025-11-08 (CC BY 4.0); for v2-w3-loy also GEO GSE196829 (its series matrix and final report; their SHA256 in inputs.sha256 and fetch.json). The large inputs are the run's artifact v2-w3-loy-data, not copied here."
+          } > README.md
+          find . -type f ! -name SHA256SUMS | LC_ALL=C sort | xargs sha256sum > SHA256SUMS
+          git init -q -b "$branch"
+          git config user.name "metric-autopsy validation"
+          git config user.email "validation@users.noreply.github.com"
+          git add -A
+          git commit -qm "Validation v2, W3: $name (workflow run ${{ github.run_id }})"
+          for i in 1 2 3 4 5; do git push "$remote" "HEAD:refs/heads/$branch" && break; sleep $((i * 10)); done
+          test "$(git ls-remote "$remote" "refs/heads/$branch" | cut -f1)" = "$(git rev-parse HEAD)"
