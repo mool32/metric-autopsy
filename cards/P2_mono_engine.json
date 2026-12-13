@@ -1,0 +1,2256 @@
+{
+ "schema": "metric-autopsy/report/v1",
+ "metric": "marker_log1p_cp10k",
+ "verdict": "SUPPORTED (provisional until replicated) [underpowered relative to the SESOI]",
+ "cause": "provisional",
+ "fields": {
+  "metric_validity": {
+   "status": "PASS",
+   "reason": "no nuisance bias; responds to module(1 genes, 1/1.10517 by thinning, frac=1): module(1 genes, 1/1.10517 by thinning, frac=1) injected into none (1.727 probed counts per cell against 1.124 in loy), its values move by -0.08421 against the untouched data (95% CI [-0.08644, -0.08197] over 74 replicates, on the replicates, 50 injections per unit, expected decrease); the replicate-level difference none - loy moves by -0.08421; the injection removes 0.00% of their counts; the probe is a change of 0.1 on the construct's scale (log expression (natural log)), so the SESOI in the metric's units is s_m = +0.08421. Level shift (reported, not failed): extra_dropout -28%, depth_downsample -41% of the effect scale.",
+   "flags": [
+    "LEVEL_SHIFT"
+   ],
+   "detail": {
+    "gate0": "PASS",
+    "level_shifts": {
+     "extra_dropout": -0.2844495286200282,
+     "depth_downsample": -0.41029057991334067
+    },
+    "gate5": null,
+    "gate4": "PASS",
+    "bias_handling": {},
+    "unsized_bias": [],
+    "failed_gate": null
+   }
+  },
+  "design_adequacy": {
+   "status": "ADEQUATE",
+   "reason": "QC parity PASS; correction depth_thinning; nested replicates {'none': 74, 'loy': 26}; MDE 0.1791 vs the SESOI in the metric's units 0.08421 (s_m, GATE 4's response to a change of 0.1 on the construct's scale, 95% CI [+0.08197, +0.08644] over the replicates); the design's floor 0.2313: the SESOI lies below it, so this design cannot show the absence of a change that matters",
+   "flags": [
+    "UNDERPOWERED",
+    "SESOI_BELOW_FLOOR"
+   ],
+   "detail": {
+    "qc": "PASS",
+    "correction": "depth_thinning",
+    "tier": "permutation",
+    "replication": {
+     "kind": "nested",
+     "counts": {
+      "none": 74,
+      "loy": 26
+     },
+     "n_eff": 26
+    },
+    "power": {
+     "mde": 0.17912392320625514,
+     "power": 0.8,
+     "sesoi": 0.08420745782429787,
+     "lambda_": 1.0,
+     "effective_sesoi": 0.08420745782429787,
+     "attenuation": {
+      "model": "observed scale (pre-registered sesoi_scale): no attenuation applied"
+     },
+     "floor": 0.23129237506253048,
+     "floor_power": 0.95,
+     "sesoi_source": "declared",
+     "sesoi_label": "s_m, GATE 4's response to a change of 0.1 on the construct's scale, 95% CI [+0.08197, +0.08644] over the replicates"
+    },
+    "attenuation": {},
+    "equalization": {
+     "strata": [
+      {
+       "stratum": "pooled",
+       "thinned_group": "loy",
+       "n_thinned": 2482,
+       "mean_before": 3842.874294923449,
+       "mean_after": 3706.430780933063,
+       "mean_other": 3706.430780933063,
+       "depth_ratio": 0.9644944113392854,
+       "ks_after": 0.018642849203923395
+      }
+     ],
+     "depth_ratio": 0.9644944113392854,
+     "capture_check": {
+      "raw": {
+       "none": {
+        "depth": 3694.8298331004626,
+        "genes": 1151.9620949289485,
+        "unit": "replicates"
+       },
+       "loy": {
+        "depth": 3810.86749286379,
+        "genes": 1164.9289794614442,
+        "unit": "replicates"
+       },
+       "relative_difference": {
+        "depth": -0.03044914576028135,
+        "genes": -0.011131051558602612
+       }
+      },
+      "equalized": {
+       "none": {
+        "depth": 3694.8298331004626,
+        "genes": 1151.9620949289485,
+        "unit": "replicates"
+       },
+       "loy": {
+        "depth": 3675.529405888953,
+        "genes": 1137.1459713849617,
+        "unit": "replicates"
+       },
+       "relative_difference": {
+        "depth": 0.005251060481406,
+        "genes": 0.013029218690316258
+       }
+      }
+     }
+    },
+    "notes": [],
+    "composite_units": null,
+    "sesoi": {
+     "value": 0.08420745782429787,
+     "source": "s_m",
+     "ci": [
+      0.08197288677205494,
+      0.08644202887654079
+     ],
+     "construct": 0.1,
+     "label": "s_m, GATE 4's response to a change of 0.1 on the construct's scale, 95% CI [+0.08197, +0.08644] over the replicates"
+    }
+   }
+  },
+  "effect": {
+   "status": "DETECTED",
+   "reason": "effect +0.4849 [+0.3586, +0.6112], p=0.000999 (monte-carlo permutation)",
+   "flags": [],
+   "detail": {
+    "cell_level_raw": 0.5047531758110926,
+    "cell_level_corrected": 0.510905875067456,
+    "correction": "depth_thinning",
+    "estimand": "composition",
+    "sesoi": 0.08420745782429787,
+    "alpha": 0.05,
+    "unmeasured": [],
+    "effect": 0.48489482070700746,
+    "raw_effect": 0.47867134245740417,
+    "se": 0.06185838407421453,
+    "df": 30.101428394699557,
+    "t_method": "welch",
+    "ci": [
+     0.358580994681735,
+     0.6112086467322799
+    ],
+    "ci_level": 0.95,
+    "ci_2alpha": [
+     0.37991627166974945,
+     0.5898733697442655
+    ],
+    "p_t": 9.306399872954785e-09,
+    "p_perm": 0.000999000999000999,
+    "perm_method": "monte-carlo",
+    "perm_n": 1000,
+    "perm_mc_se": 0.000999000999000999,
+    "min_attainable_p": 0.000999000999000999,
+    "test": "monte-carlo permutation over replicates (n=1000)",
+    "tier": "permutation",
+    "n_replicates": {
+     "none": 74,
+     "loy": 26
+    },
+    "design_kind": "nested",
+    "raw_detected": true,
+    "p_raw": 0.000999000999000999,
+    "replicate_values": [
+     {
+      "replicate": "689_690",
+      "raw": 1.380059297453781,
+      "corrected": 1.380059297453781,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "686_687",
+      "raw": 0.7741620506916759,
+      "corrected": 0.779796453530747,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "993_994",
+      "raw": 1.10236396228868,
+      "corrected": 1.089728069742867,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "1002_1003",
+      "raw": 1.0386213323598688,
+      "corrected": 1.0423720901413858,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "1032_1033",
+      "raw": 1.478377428263772,
+      "corrected": 1.478377428263772,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "902_903",
+      "raw": 1.4999265192539113,
+      "corrected": 1.4999265192539113,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "912_913",
+      "raw": 0.15117517489333304,
+      "corrected": 0.14963347534552215,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "906_907",
+      "raw": 1.5295647659853902,
+      "corrected": 1.5295647659853902,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "309_310",
+      "raw": 1.3590002156822527,
+      "corrected": 1.3557749300967905,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "920_921",
+      "raw": 1.5874244097967392,
+      "corrected": 1.5874244097967392,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "754_755",
+      "raw": 1.3432642494625338,
+      "corrected": 1.3432642494625338,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "790_791",
+      "raw": 1.1385861193100149,
+      "corrected": 1.1385861193100149,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "669_670",
+      "raw": 1.6197789693623525,
+      "corrected": 1.6197789693623528,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "415_416",
+      "raw": 1.3861917950348759,
+      "corrected": 1.3861917950348759,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "1073_1074",
+      "raw": 1.3677612887834578,
+      "corrected": 1.3677612887834578,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "442_443",
+      "raw": 1.0155443247810352,
+      "corrected": 1.0181092579101756,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "417_418",
+      "raw": 1.2875627518884691,
+      "corrected": 1.2875627518884691,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "387_388",
+      "raw": 0.8622360782443498,
+      "corrected": 0.8484038848801395,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "412_413",
+      "raw": 1.2552510429052928,
+      "corrected": 1.2552510429052928,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "336_337",
+      "raw": 1.2325576184704223,
+      "corrected": 1.2325576184704223,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "678_679",
+      "raw": 1.3095277004275074,
+      "corrected": 1.3095277004275074,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "478_479",
+      "raw": 1.3339169021825172,
+      "corrected": 1.3339169021825172,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "480_481",
+      "raw": 1.0582669542609549,
+      "corrected": 1.0582669542609549,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "483_484",
+      "raw": 1.1769686968437731,
+      "corrected": 1.1769686968437731,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "479_480",
+      "raw": 1.0708970880567221,
+      "corrected": 1.0708970880567221,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "482_483",
+      "raw": 1.0562465021220722,
+      "corrected": 1.0562465021220722,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "534_535",
+      "raw": 1.1353350505521425,
+      "corrected": 1.1353350505521425,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "524_525",
+      "raw": 1.5140336788916207,
+      "corrected": 1.5140336788916207,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "507_508",
+      "raw": 1.2162167943532862,
+      "corrected": 1.2162167943532862,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "536_537",
+      "raw": 1.327500314837847,
+      "corrected": 1.327500314837847,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "511_512",
+      "raw": 0.8252865367531625,
+      "corrected": 0.8165928552733046,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "514_515",
+      "raw": 1.1627263188493704,
+      "corrected": 1.1627263188493704,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "570_571",
+      "raw": 1.2035815035945043,
+      "corrected": 1.2035815035945043,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "469_470",
+      "raw": 0.7827934457924948,
+      "corrected": 0.7791199549281499,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "472_473",
+      "raw": 1.1964470071249877,
+      "corrected": 1.1964470071249877,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "106_106",
+      "raw": 1.3150898379745215,
+      "corrected": 1.3150898379745215,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "603_604",
+      "raw": 1.4956144516093521,
+      "corrected": 1.4956144516093521,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "609_610",
+      "raw": 1.26143113386171,
+      "corrected": 1.26143113386171,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "608_609",
+      "raw": 1.2792726364587006,
+      "corrected": 1.2792726364587006,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "612_613",
+      "raw": 0.7150948186863338,
+      "corrected": 0.7115378943267711,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "577_578",
+      "raw": 0.43857757689120125,
+      "corrected": 0.425739116859084,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "637_638",
+      "raw": 0.7111762534446919,
+      "corrected": 0.7094608026242929,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "622_623",
+      "raw": 1.3735114736965173,
+      "corrected": 1.3735114736965173,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "720_721",
+      "raw": 0.9474329511800643,
+      "corrected": 0.937955310385834,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "721_722",
+      "raw": 0.9651368800696679,
+      "corrected": 0.9539238214844976,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "639_640",
+      "raw": 1.0723665780720826,
+      "corrected": 1.0629709024871272,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "583_584",
+      "raw": 1.4690634211226141,
+      "corrected": 1.4690634211226141,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "590_591",
+      "raw": 1.4423308251190627,
+      "corrected": 1.4423308251190627,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "586_587",
+      "raw": 1.3857399012799638,
+      "corrected": 1.3857399012799638,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "585_586",
+      "raw": 1.3148211074556915,
+      "corrected": 1.3148211074556915,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "634_635",
+      "raw": 1.3798464009381834,
+      "corrected": 1.3798464009381834,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "595_596",
+      "raw": 1.2033626610098445,
+      "corrected": 1.2033626610098445,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "629_630",
+      "raw": 1.5314672267858835,
+      "corrected": 1.5314672267858835,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "591_592",
+      "raw": 1.232365579730938,
+      "corrected": 1.232365579730938,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "592_593",
+      "raw": 0.6090474119747983,
+      "corrected": 0.6046920321944729,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "657_658",
+      "raw": 1.065053188067164,
+      "corrected": 1.0537494726775931,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "346_347",
+      "raw": 1.2521610640945928,
+      "corrected": 1.2521610640945928,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "653_654",
+      "raw": 0.7982106428323246,
+      "corrected": 0.7850212791003702,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "349_350",
+      "raw": 1.3363208602573784,
+      "corrected": 1.3363208602573784,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "113_113",
+      "raw": 1.48984486884101,
+      "corrected": 1.48984486884101,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "632_633",
+      "raw": 1.3784333900694068,
+      "corrected": 1.3784333900694068,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "465_466",
+      "raw": 1.2703114469482262,
+      "corrected": 1.2703114469482262,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "41_41",
+      "raw": 1.542769611803535,
+      "corrected": 1.542769611803535,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "57_57",
+      "raw": 1.4816935412704118,
+      "corrected": 1.4816935412704118,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "58_58",
+      "raw": 1.3305392264374292,
+      "corrected": 1.3305392264374292,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "92_92",
+      "raw": 1.5372271949574374,
+      "corrected": 1.5372271949574374,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "93_93",
+      "raw": 1.3206880155142966,
+      "corrected": 1.3206880155142966,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "89_89",
+      "raw": 1.3217789158695903,
+      "corrected": 1.3217789158695903,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "50_50",
+      "raw": 1.318888223675346,
+      "corrected": 1.318888223675346,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "49_49",
+      "raw": 0.3186716177199527,
+      "corrected": 0.31459429713092407,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "97_97",
+      "raw": 1.1850467890413932,
+      "corrected": 1.1850467890413932,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "61_61",
+      "raw": 1.6442081879613077,
+      "corrected": 1.6442081879613077,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "96_96",
+      "raw": 1.3475981823316348,
+      "corrected": 1.3475981823316348,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "95_95",
+      "raw": 1.3767029566221516,
+      "corrected": 1.3767029566221516,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "64_64",
+      "raw": 1.3730003453175983,
+      "corrected": 1.3730003453175983,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "286_287",
+      "raw": 1.1981076635368382,
+      "corrected": 1.1981076635368382,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "84_84",
+      "raw": 1.2812334804813117,
+      "corrected": 1.2812334804813117,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "87_87",
+      "raw": 1.4530720346287203,
+      "corrected": 1.4530720346287203,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "85_85",
+      "raw": 1.3468285495617986,
+      "corrected": 1.3468285495617986,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "86_86",
+      "raw": 1.3922390432088365,
+      "corrected": 1.3922390432088365,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "70_70",
+      "raw": 1.3833067112792021,
+      "corrected": 1.3833067112792021,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "72_72",
+      "raw": 0.6359497412929248,
+      "corrected": 0.6265948961220594,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "168_169",
+      "raw": 1.5302777160382328,
+      "corrected": 1.5302777160382328,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "973_974",
+      "raw": 0.6350102077792737,
+      "corrected": 0.6295095204685645,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "133_133",
+      "raw": 1.4244824452825182,
+      "corrected": 1.4238955502444717,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "209_210",
+      "raw": 1.304770347972727,
+      "corrected": 1.304770347972727,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "210_211",
+      "raw": 1.2415084494895623,
+      "corrected": 1.2415084494895623,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "219_220",
+      "raw": 0.7658065084534602,
+      "corrected": 0.7529738313817196,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "23_23",
+      "raw": 1.4638935535323108,
+      "corrected": 1.4638935535323108,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "260_261",
+      "raw": 1.3434541609517634,
+      "corrected": 1.3345368933337318,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "258_259",
+      "raw": 1.5284994637908942,
+      "corrected": 1.5284994637908942,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "264_265",
+      "raw": 1.1981260339768838,
+      "corrected": 1.1981260339768838,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "24_24",
+      "raw": 0.806505780827592,
+      "corrected": 0.8052325517386875,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "269_270",
+      "raw": 1.4440189565770232,
+      "corrected": 1.4440189565770232,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "933_934",
+      "raw": 0.9615621860083703,
+      "corrected": 0.9615621860083703,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "932_933",
+      "raw": 1.0241391251532155,
+      "corrected": 1.0241391251532155,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "935_936",
+      "raw": 0.7925538108689849,
+      "corrected": 0.7925538108689849,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "938_939",
+      "raw": 1.043285095299089,
+      "corrected": 1.032715401412785,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "796_797",
+      "raw": 1.4840235705221234,
+      "corrected": 1.4840235705221234,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "799_800",
+      "raw": 1.537377189214912,
+      "corrected": 1.537377189214912,
+      "stratum": null,
+      "group": "none"
+     }
+    ],
+    "estimate_over": "the replicates",
+    "retained": 1.0130015685034603,
+    "effective_sesoi": 0.08420745782429787,
+    "sesoi_source": "declared",
+    "floor": 0.23129237506253048,
+    "tost_equivalent": false,
+    "explained_by_depth": false,
+    "reversed_by_correction": false,
+    "detected_only_after_correction": false,
+    "tost_equivalent_raw": false,
+    "effective_sesoi_raw": 0.08420745782429787,
+    "ci_2alpha_raw": [
+     0.373650467362535,
+     0.5836922175522734
+    ]
+   }
+  },
+  "replication": {
+   "status": "NOT_RUN",
+   "reason": "no independent dataset supplied",
+   "flags": [],
+   "detail": {}
+  }
+ },
+ "gates": [
+  {
+   "gate": 0,
+   "name": "Mathematical independence",
+   "status": "PASS",
+   "message": "no bias; level shift extra_dropout -28%, depth_downsample -41% of the effect scale (no structure to classify it; the effect field equalizes depth between groups) \u2014 reported, not failed",
+   "detail": {
+    "baseline": 1.2029643135578083,
+    "baseline_sd": 0.009047256830912271,
+    "null_center": 1.2025372610618257,
+    "null_sd": 0.00988686541409658,
+    "signal": 0.0004270524959826272,
+    "has_signal": false,
+    "immaterial_signal": false,
+    "scale": 0.5047531758110926,
+    "scale_source": "effect",
+    "effect_scale": 0.5047531758110926,
+    "responses": {
+     "extra_dropout": {
+      "mean_perturbed": 1.0593875106288808,
+      "shift": -0.1435768029289275,
+      "z": 60.386045291682095,
+      "shift_std": -0.2844495286200282,
+      "rel_change": 0.2844495286200282,
+      "classification": "level_shift",
+      "confounded": false
+     },
+     "depth_downsample": {
+      "mean_perturbed": 0.9958688403411747,
+      "shift": -0.20709547321663357,
+      "z": 85.64188243959985,
+      "shift_std": -0.41029057991334067,
+      "rel_change": 0.41029057991334067,
+      "classification": "level_shift",
+      "confounded": false
+     },
+     "library_scale": {
+      "mean_perturbed": 1.2026524521959874,
+      "shift": -0.00031186136182093094,
+      "z": 0.2670055428361793,
+      "shift_std": -0.0006178492315968057,
+      "rel_change": 0.0006178492315968057,
+      "classification": "none",
+      "confounded": false
+     },
+     "gene_subsample": {
+      "mean_perturbed": 1.3179153785838942,
+      "shift": 0.11495106502608587,
+      "z": 27.72271585650782,
+      "shift_std": 0.22773718033842966,
+      "rel_change": 0.22773718033842966,
+      "classification": "none",
+      "confounded": false
+     }
+    },
+    "attenuation": {},
+    "level_shifts": {
+     "extra_dropout": -0.2844495286200282,
+     "depth_downsample": -0.41029057991334067
+    },
+    "tol": 0.25,
+    "z_thresh": 4.0,
+    "null_construction": "depth-matched",
+    "sesoi": 0.08420745782429787,
+    "bias_tolerance": 0.5,
+    "bias_tolerance_abs": 0.04210372891214893,
+    "corrected": [
+     "depth_downsample"
+    ],
+    "bias_handling": {}
+   }
+  },
+  {
+   "gate": 1,
+   "name": "QC parity",
+   "status": "PASS",
+   "message": "no confident QC imbalance in 1 assessable strata (worst point ratio 1.00x; alpha 0.05 Bonferroni)",
+   "detail": {
+    "table": [
+     {
+      "stratum": "pooled",
+      "n_a": 7888,
+      "n_b": 2482,
+      "median_n_genes_a": 1117.0,
+      "median_n_genes_b": 1118.0,
+      "n_genes_ratio": 1.000895255147717,
+      "overlap": 0.9924762531740807,
+      "assessable": true,
+      "ratio_breach": false,
+      "overlap_breach": false,
+      "flagged": false,
+      "log_ratio_ci": [
+       -0.023411121391831453,
+       0.02162141210014425
+      ],
+      "ratio_ci": [
+       0.9768607928382895,
+       1.0218568485921773
+      ],
+      "overlap_upper": 1.0
+     }
+    ],
+    "n_compared": 1,
+    "n_assessable": 1,
+    "worst_ratio": 1.000895255147717,
+    "flagged": [],
+    "thresh": 1.5,
+    "overlap_min": 0.2,
+    "alpha": 0.05,
+    "alpha_per_stratum": 0.05,
+    "min_cells": 10
+   }
+  },
+  {
+   "gate": 2,
+   "name": "Estimand-dependent correction",
+   "status": "PASS",
+   "message": "depth_thinning: raw +0.4787 -> corrected +0.4849",
+   "detail": {
+    "cell_level_raw": 0.5047531758110926,
+    "cell_level_corrected": 0.510905875067456,
+    "correction": "depth_thinning",
+    "estimand": "composition",
+    "sesoi": 0.08420745782429787,
+    "alpha": 0.05,
+    "unmeasured": [],
+    "effect": 0.48489482070700746,
+    "raw_effect": 0.47867134245740417,
+    "se": 0.06185838407421453,
+    "df": 30.101428394699557,
+    "t_method": "welch",
+    "ci": [
+     0.358580994681735,
+     0.6112086467322799
+    ],
+    "ci_level": 0.95,
+    "ci_2alpha": [
+     0.37991627166974945,
+     0.5898733697442655
+    ],
+    "p_t": 9.306399872954785e-09,
+    "p_perm": 0.000999000999000999,
+    "perm_method": "monte-carlo",
+    "perm_n": 1000,
+    "perm_mc_se": 0.000999000999000999,
+    "min_attainable_p": 0.000999000999000999,
+    "test": "monte-carlo permutation over replicates (n=1000)",
+    "tier": "permutation",
+    "n_replicates": {
+     "none": 74,
+     "loy": 26
+    },
+    "design_kind": "nested",
+    "raw_detected": true,
+    "p_raw": 0.000999000999000999,
+    "replicate_values": [
+     {
+      "replicate": "689_690",
+      "raw": 1.380059297453781,
+      "corrected": 1.380059297453781,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "686_687",
+      "raw": 0.7741620506916759,
+      "corrected": 0.779796453530747,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "993_994",
+      "raw": 1.10236396228868,
+      "corrected": 1.089728069742867,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "1002_1003",
+      "raw": 1.0386213323598688,
+      "corrected": 1.0423720901413858,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "1032_1033",
+      "raw": 1.478377428263772,
+      "corrected": 1.478377428263772,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "902_903",
+      "raw": 1.4999265192539113,
+      "corrected": 1.4999265192539113,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "912_913",
+      "raw": 0.15117517489333304,
+      "corrected": 0.14963347534552215,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "906_907",
+      "raw": 1.5295647659853902,
+      "corrected": 1.5295647659853902,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "309_310",
+      "raw": 1.3590002156822527,
+      "corrected": 1.3557749300967905,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "920_921",
+      "raw": 1.5874244097967392,
+      "corrected": 1.5874244097967392,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "754_755",
+      "raw": 1.3432642494625338,
+      "corrected": 1.3432642494625338,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "790_791",
+      "raw": 1.1385861193100149,
+      "corrected": 1.1385861193100149,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "669_670",
+      "raw": 1.6197789693623525,
+      "corrected": 1.6197789693623528,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "415_416",
+      "raw": 1.3861917950348759,
+      "corrected": 1.3861917950348759,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "1073_1074",
+      "raw": 1.3677612887834578,
+      "corrected": 1.3677612887834578,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "442_443",
+      "raw": 1.0155443247810352,
+      "corrected": 1.0181092579101756,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "417_418",
+      "raw": 1.2875627518884691,
+      "corrected": 1.2875627518884691,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "387_388",
+      "raw": 0.8622360782443498,
+      "corrected": 0.8484038848801395,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "412_413",
+      "raw": 1.2552510429052928,
+      "corrected": 1.2552510429052928,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "336_337",
+      "raw": 1.2325576184704223,
+      "corrected": 1.2325576184704223,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "678_679",
+      "raw": 1.3095277004275074,
+      "corrected": 1.3095277004275074,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "478_479",
+      "raw": 1.3339169021825172,
+      "corrected": 1.3339169021825172,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "480_481",
+      "raw": 1.0582669542609549,
+      "corrected": 1.0582669542609549,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "483_484",
+      "raw": 1.1769686968437731,
+      "corrected": 1.1769686968437731,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "479_480",
+      "raw": 1.0708970880567221,
+      "corrected": 1.0708970880567221,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "482_483",
+      "raw": 1.0562465021220722,
+      "corrected": 1.0562465021220722,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "534_535",
+      "raw": 1.1353350505521425,
+      "corrected": 1.1353350505521425,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "524_525",
+      "raw": 1.5140336788916207,
+      "corrected": 1.5140336788916207,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "507_508",
+      "raw": 1.2162167943532862,
+      "corrected": 1.2162167943532862,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "536_537",
+      "raw": 1.327500314837847,
+      "corrected": 1.327500314837847,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "511_512",
+      "raw": 0.8252865367531625,
+      "corrected": 0.8165928552733046,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "514_515",
+      "raw": 1.1627263188493704,
+      "corrected": 1.1627263188493704,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "570_571",
+      "raw": 1.2035815035945043,
+      "corrected": 1.2035815035945043,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "469_470",
+      "raw": 0.7827934457924948,
+      "corrected": 0.7791199549281499,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "472_473",
+      "raw": 1.1964470071249877,
+      "corrected": 1.1964470071249877,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "106_106",
+      "raw": 1.3150898379745215,
+      "corrected": 1.3150898379745215,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "603_604",
+      "raw": 1.4956144516093521,
+      "corrected": 1.4956144516093521,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "609_610",
+      "raw": 1.26143113386171,
+      "corrected": 1.26143113386171,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "608_609",
+      "raw": 1.2792726364587006,
+      "corrected": 1.2792726364587006,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "612_613",
+      "raw": 0.7150948186863338,
+      "corrected": 0.7115378943267711,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "577_578",
+      "raw": 0.43857757689120125,
+      "corrected": 0.425739116859084,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "637_638",
+      "raw": 0.7111762534446919,
+      "corrected": 0.7094608026242929,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "622_623",
+      "raw": 1.3735114736965173,
+      "corrected": 1.3735114736965173,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "720_721",
+      "raw": 0.9474329511800643,
+      "corrected": 0.937955310385834,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "721_722",
+      "raw": 0.9651368800696679,
+      "corrected": 0.9539238214844976,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "639_640",
+      "raw": 1.0723665780720826,
+      "corrected": 1.0629709024871272,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "583_584",
+      "raw": 1.4690634211226141,
+      "corrected": 1.4690634211226141,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "590_591",
+      "raw": 1.4423308251190627,
+      "corrected": 1.4423308251190627,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "586_587",
+      "raw": 1.3857399012799638,
+      "corrected": 1.3857399012799638,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "585_586",
+      "raw": 1.3148211074556915,
+      "corrected": 1.3148211074556915,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "634_635",
+      "raw": 1.3798464009381834,
+      "corrected": 1.3798464009381834,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "595_596",
+      "raw": 1.2033626610098445,
+      "corrected": 1.2033626610098445,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "629_630",
+      "raw": 1.5314672267858835,
+      "corrected": 1.5314672267858835,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "591_592",
+      "raw": 1.232365579730938,
+      "corrected": 1.232365579730938,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "592_593",
+      "raw": 0.6090474119747983,
+      "corrected": 0.6046920321944729,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "657_658",
+      "raw": 1.065053188067164,
+      "corrected": 1.0537494726775931,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "346_347",
+      "raw": 1.2521610640945928,
+      "corrected": 1.2521610640945928,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "653_654",
+      "raw": 0.7982106428323246,
+      "corrected": 0.7850212791003702,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "349_350",
+      "raw": 1.3363208602573784,
+      "corrected": 1.3363208602573784,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "113_113",
+      "raw": 1.48984486884101,
+      "corrected": 1.48984486884101,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "632_633",
+      "raw": 1.3784333900694068,
+      "corrected": 1.3784333900694068,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "465_466",
+      "raw": 1.2703114469482262,
+      "corrected": 1.2703114469482262,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "41_41",
+      "raw": 1.542769611803535,
+      "corrected": 1.542769611803535,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "57_57",
+      "raw": 1.4816935412704118,
+      "corrected": 1.4816935412704118,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "58_58",
+      "raw": 1.3305392264374292,
+      "corrected": 1.3305392264374292,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "92_92",
+      "raw": 1.5372271949574374,
+      "corrected": 1.5372271949574374,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "93_93",
+      "raw": 1.3206880155142966,
+      "corrected": 1.3206880155142966,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "89_89",
+      "raw": 1.3217789158695903,
+      "corrected": 1.3217789158695903,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "50_50",
+      "raw": 1.318888223675346,
+      "corrected": 1.318888223675346,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "49_49",
+      "raw": 0.3186716177199527,
+      "corrected": 0.31459429713092407,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "97_97",
+      "raw": 1.1850467890413932,
+      "corrected": 1.1850467890413932,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "61_61",
+      "raw": 1.6442081879613077,
+      "corrected": 1.6442081879613077,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "96_96",
+      "raw": 1.3475981823316348,
+      "corrected": 1.3475981823316348,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "95_95",
+      "raw": 1.3767029566221516,
+      "corrected": 1.3767029566221516,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "64_64",
+      "raw": 1.3730003453175983,
+      "corrected": 1.3730003453175983,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "286_287",
+      "raw": 1.1981076635368382,
+      "corrected": 1.1981076635368382,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "84_84",
+      "raw": 1.2812334804813117,
+      "corrected": 1.2812334804813117,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "87_87",
+      "raw": 1.4530720346287203,
+      "corrected": 1.4530720346287203,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "85_85",
+      "raw": 1.3468285495617986,
+      "corrected": 1.3468285495617986,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "86_86",
+      "raw": 1.3922390432088365,
+      "corrected": 1.3922390432088365,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "70_70",
+      "raw": 1.3833067112792021,
+      "corrected": 1.3833067112792021,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "72_72",
+      "raw": 0.6359497412929248,
+      "corrected": 0.6265948961220594,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "168_169",
+      "raw": 1.5302777160382328,
+      "corrected": 1.5302777160382328,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "973_974",
+      "raw": 0.6350102077792737,
+      "corrected": 0.6295095204685645,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "133_133",
+      "raw": 1.4244824452825182,
+      "corrected": 1.4238955502444717,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "209_210",
+      "raw": 1.304770347972727,
+      "corrected": 1.304770347972727,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "210_211",
+      "raw": 1.2415084494895623,
+      "corrected": 1.2415084494895623,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "219_220",
+      "raw": 0.7658065084534602,
+      "corrected": 0.7529738313817196,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "23_23",
+      "raw": 1.4638935535323108,
+      "corrected": 1.4638935535323108,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "260_261",
+      "raw": 1.3434541609517634,
+      "corrected": 1.3345368933337318,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "258_259",
+      "raw": 1.5284994637908942,
+      "corrected": 1.5284994637908942,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "264_265",
+      "raw": 1.1981260339768838,
+      "corrected": 1.1981260339768838,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "24_24",
+      "raw": 0.806505780827592,
+      "corrected": 0.8052325517386875,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "269_270",
+      "raw": 1.4440189565770232,
+      "corrected": 1.4440189565770232,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "933_934",
+      "raw": 0.9615621860083703,
+      "corrected": 0.9615621860083703,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "932_933",
+      "raw": 1.0241391251532155,
+      "corrected": 1.0241391251532155,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "935_936",
+      "raw": 0.7925538108689849,
+      "corrected": 0.7925538108689849,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "938_939",
+      "raw": 1.043285095299089,
+      "corrected": 1.032715401412785,
+      "stratum": null,
+      "group": "loy"
+     },
+     {
+      "replicate": "796_797",
+      "raw": 1.4840235705221234,
+      "corrected": 1.4840235705221234,
+      "stratum": null,
+      "group": "none"
+     },
+     {
+      "replicate": "799_800",
+      "raw": 1.537377189214912,
+      "corrected": 1.537377189214912,
+      "stratum": null,
+      "group": "none"
+     }
+    ],
+    "estimate_over": "the replicates",
+    "retained": 1.0130015685034603,
+    "effective_sesoi": 0.08420745782429787,
+    "sesoi_source": "declared",
+    "floor": 0.23129237506253048,
+    "tost_equivalent": false,
+    "explained_by_depth": false,
+    "reversed_by_correction": false,
+    "detected_only_after_correction": false,
+    "tost_equivalent_raw": false,
+    "effective_sesoi_raw": 0.08420745782429787,
+    "ci_2alpha_raw": [
+     0.373650467362535,
+     0.5836922175522734
+    ]
+   }
+  },
+  {
+   "gate": 4,
+   "name": "Construct response (injected signal)",
+   "status": "PASS",
+   "message": "responds to module(1 genes, 1/1.10517 by thinning, frac=1): module(1 genes, 1/1.10517 by thinning, frac=1) injected into none (1.727 probed counts per cell against 1.124 in loy), its values move by -0.08421 against the untouched data (95% CI [-0.08644, -0.08197] over 74 replicates, on the replicates, 50 injections per unit, expected decrease); the replicate-level difference none - loy moves by -0.08421; the injection removes 0.00% of their counts; the probe is a change of 0.1 on the construct's scale (log expression (natural log)), so the SESOI in the metric's units is s_m = +0.08421",
+   "detail": {
+    "injection": "module(1 genes, 1/1.10517 by thinning, frac=1)",
+    "declared_injection": "module(1 genes, 1/2 by thinning, frac=1)",
+    "direction": "decrease",
+    "base": 1.2026524521959874,
+    "reference": "untouched data",
+    "alpha": 0.05,
+    "all_cells": {
+     "mean_response": -0.07650751827699014,
+     "sd_response": 0.0024715563079508564,
+     "n_rep": 200,
+     "ci": [
+      -0.076852148095684,
+      -0.07616288845829627
+     ],
+     "ci_level": 0.95,
+     "signed_lower": 0.07616288845829627,
+     "signed_upper": 0.076852148095684,
+     "z": -437.7726278084791
+    },
+    "construct_change": 0.1,
+    "delta_min": null,
+    "delta_min_declared": null,
+    "mode": "claim statistic",
+    "injected_group": "none",
+    "probed_counts_per_cell": {
+     "none": 1.7272349924059718,
+     "loy": 1.1244417578822452
+    },
+    "tie": false,
+    "replicate_responses": {
+     "689_690": -0.09052937253682598,
+     "1032_1033": -0.09433830091259118,
+     "902_903": -0.08954197540049737,
+     "906_907": -0.09299279090527984,
+     "920_921": -0.09346613892790513,
+     "754_755": -0.08564487527843781,
+     "790_791": -0.06931533310606636,
+     "669_670": -0.09511311894213811,
+     "415_416": -0.08493383268565881,
+     "1073_1074": -0.08241268747801911,
+     "417_418": -0.08508874228939092,
+     "412_413": -0.07895152619665945,
+     "336_337": -0.07367291808024219,
+     "678_679": -0.08324298670178429,
+     "478_479": -0.0810211903958125,
+     "480_481": -0.07932804803685013,
+     "483_484": -0.08402323478914786,
+     "479_480": -0.06276963354401312,
+     "482_483": -0.07419495018224595,
+     "534_535": -0.07784478890048087,
+     "524_525": -0.08813727480566724,
+     "507_508": -0.08462319094350237,
+     "536_537": -0.07734638244906318,
+     "514_515": -0.07365307059977953,
+     "570_571": -0.07448001948470387,
+     "472_473": -0.05951317081525447,
+     "106_106": -0.09327162316357308,
+     "603_604": -0.08090514021086523,
+     "609_610": -0.07741489525389524,
+     "608_609": -0.08041701860391766,
+     "622_623": -0.08848183864384745,
+     "583_584": -0.09328067751120633,
+     "590_591": -0.07816772103753805,
+     "586_587": -0.09170141973972516,
+     "585_586": -0.10289567120045198,
+     "634_635": -0.0905522607572566,
+     "595_596": -0.0872649038257325,
+     "629_630": -0.0901054761709627,
+     "591_592": -0.07850455880258768,
+     "346_347": -0.07830872154808077,
+     "349_350": -0.08665542557757393,
+     "113_113": -0.09765496978448646,
+     "632_633": -0.0897858310557489,
+     "465_466": -0.07956607678352515,
+     "41_41": -0.08966512636675933,
+     "57_57": -0.08914759059206256,
+     "58_58": -0.08987331588908418,
+     "92_92": -0.09387301143581678,
+     "93_93": -0.08241677915642363,
+     "89_89": -0.07578057894155804,
+     "50_50": -0.08554146262642201,
+     "97_97": -0.07451084461575708,
+     "61_61": -0.09645865343066302,
+     "96_96": -0.0804668105805093,
+     "95_95": -0.088853432005089,
+     "64_64": -0.08566978131934462,
+     "286_287": -0.07825435954963718,
+     "84_84": -0.08368053908060853,
+     "87_87": -0.08783822973484778,
+     "85_85": -0.08232413240422531,
+     "86_86": -0.08702890157943699,
+     "70_70": -0.09108315742796519,
+     "168_169": -0.0939510932284379,
+     "209_210": -0.08520712144420856,
+     "210_211": -0.0796510347790844,
+     "23_23": -0.09572608163890937,
+     "258_259": -0.1013773945029773,
+     "264_265": -0.08389236340854761,
+     "269_270": -0.09764806146108068,
+     "933_934": -0.06115594711678012,
+     "932_933": -0.06517482429384462,
+     "935_936": -0.056745003284312895,
+     "796_797": -0.0842706988089611,
+     "799_800": -0.10297176423569496
+    },
+    "statistic_change": -0.08420745782429787,
+    "statistic_ci": [
+     -0.08644202887654079,
+     -0.08197288677205494
+    ],
+    "depth_loss": 4.428747044055402e-05,
+    "n_rep_replicate": 50,
+    "runs": null,
+    "dose": {
+     "kind": "module",
+     "construct_change": 0.1,
+     "scale": "log expression (natural log)",
+     "fold": 1.1051709180756477
+    },
+    "dose_response": [
+     {
+      "construct_change": 0.05,
+      "dose": {
+       "kind": "module",
+       "construct_change": 0.05,
+       "scale": "log expression (natural log)",
+       "fold": 1.0512710963760241
+      },
+      "response": -0.04243583496243566,
+      "ci": [
+       -0.043823189174880546,
+       -0.04104848074999077
+      ],
+      "n_rep": 20
+     },
+     {
+      "construct_change": 0.1,
+      "dose": {
+       "kind": "module",
+       "construct_change": 0.1,
+       "scale": "log expression (natural log)",
+       "fold": 1.1051709180756477
+      },
+      "response": -0.08420745782429787,
+      "ci": [
+       -0.08644202887654079,
+       -0.08197288677205494
+      ],
+      "n_rep": 50
+     },
+     {
+      "construct_change": 0.2,
+      "dose": {
+       "kind": "module",
+       "construct_change": 0.2,
+       "scale": "log expression (natural log)",
+       "fold": 1.2214027581601699
+      },
+      "response": -0.1668516275146047,
+      "ci": [
+       -0.17127591624051947,
+       -0.16242733878868992
+      ],
+      "n_rep": 20
+     }
+    ],
+    "units": {
+     "n": 100,
+     "types": [
+      "all cells"
+     ],
+     "domain": false
+    },
+    "mean_response": -0.08420745782429787,
+    "se": 0.0011212113771841012,
+    "df": 73.0,
+    "n_rep": 74,
+    "ci": [
+     -0.08644202887654079,
+     -0.08197288677205494
+    ],
+    "ci_level": 0.95,
+    "signed_lower": 0.08197288677205494,
+    "signed_upper": 0.08644202887654079,
+    "z": -75.10399870877437,
+    "sesoi_metric": 0.08420745782429787,
+    "sesoi_metric_ci": [
+     0.08197288677205494,
+     0.08644202887654079
+    ],
+    "outcome": "PASS"
+   }
+  }
+ ],
+ "prereg": {
+  "judgment_pending": false,
+  "alpha": 0.05,
+  "power": 0.8,
+  "min_replicates": 3,
+  "signal_direction": "increase",
+  "spikein_prefix": "ERCC-",
+  "positive_control_dose": 2.0,
+  "bias_tolerance": 0.5,
+  "estimand": "composition",
+  "direction": "decrease",
+  "sesoi": 0.1,
+  "claim": "P2_mono",
+  "dataset": "OneK1K",
+  "plan": "validation/practice/plan_p1.md"
+ },
+ "params": {
+  "metric": "marker_log1p_cp10k",
+  "group_col": "group",
+  "groups": [
+   "none",
+   "loy"
+  ],
+  "within": [],
+  "gene_pair": null,
+  "pair_metric": null,
+  "gene_metric": "marker_log1p_cp10k",
+  "pos_pair": null,
+  "neg_pair": null,
+  "replicate_col": "donor",
+  "signal_test": "module(1 genes, 1/2 by thinning, frac=1)",
+  "data2": false,
+  "include_matrix_perturbations": null,
+  "stop_on_first_fail": true,
+  "seed": 0,
+  "n_perm": 1000,
+  "composition": [],
+  "specificity": true,
+  "specificity_pool": null,
+  "claim": {
+   "metric": "marker_log1p_cp10k",
+   "genes": [
+    "RPS4Y1"
+   ],
+   "groups": [
+    "loy",
+    "none"
+   ],
+   "direction": "increase"
+  }
+ },
+ "provenance": {
+  "schema": "metric-autopsy/report/v1",
+  "timestamp_utc": "2026-12-13T10:30:22+00:00",
+  "environment": {
+   "metric_autopsy": "0.4.0.dev0",
+   "python": "3.13.16",
+   "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+   "numpy": "2.5.3",
+   "pandas": "2.3.3",
+   "scipy": "1.18.1",
+   "anndata": "0.13.4"
+  },
+  "data_sha256": "8499fb43ec33532069c59acc3d916f2b082dcbe581563c94009b4f85296f8e91",
+  "data_shape": [
+   10370,
+   61497
+  ],
+  "data2_sha256": null,
+  "prereg_sha256": "6bc22b714a8ff115b65e531d78ab57f12209a63ac69ab92164b85805fed0973d",
+  "claim_id": "919e3964e5cb08a2338682f88ae298c8ed7f6f3131f28074d80fd6a1fd30816b",
+  "log": null
+ },
+ "composition": {},
+ "reference": {},
+ "specificity": {
+  "applicable": true,
+  "statistic": "the donor-level t of the claim's estimate",
+  "data": "uncorrected",
+  "side": "in the claimed direction (decrease from none to loy)",
+  "groups": [
+   "none",
+   "loy"
+  ],
+  "sign": 1.0,
+  "t_claim": 7.735099157973694,
+  "t_claim_signed": 7.735099157973694,
+  "k_requested": 1000,
+  "n_controls": 1000,
+  "in_direction": {
+   "k": 0,
+   "n": 1000,
+   "share": 0.0,
+   "share_ci": [
+    0.0,
+    0.003682083897274424
+   ],
+   "p": 0.000999000999000999,
+   "outcome": "specific"
+  },
+  "absolute": {
+   "k": 0,
+   "n": 1000,
+   "share": 0.0,
+   "share_ci": [
+    0.0,
+    0.003682083897274424
+   ],
+   "p": 0.000999000999000999,
+   "outcome": "specific"
+  },
+  "nearest": [
+   {
+    "genes": [
+     "DDX3Y"
+    ],
+    "t": 7.206712375753728,
+    "t_signed": 7.206712375753728,
+    "at_least_as_far": false
+   },
+   {
+    "genes": [
+     "PTPN12"
+    ],
+    "t": 4.338424041774764,
+    "t_signed": 4.338424041774764,
+    "at_least_as_far": false
+   },
+   {
+    "genes": [
+     "SPN"
+    ],
+    "t": 3.660084332931715,
+    "t_signed": 3.660084332931715,
+    "at_least_as_far": false
+   },
+   {
+    "genes": [
+     "CSF2RA"
+    ],
+    "t": 3.3168186550145466,
+    "t_signed": 3.3168186550145466,
+    "at_least_as_far": false
+   },
+   {
+    "genes": [
+     "NENF"
+    ],
+    "t": 3.0670736926350353,
+    "t_signed": 3.0670736926350353,
+    "at_least_as_far": false
+   },
+   {
+    "genes": [
+     "NAP1L1"
+    ],
+    "t": 3.004763372072753,
+    "t_signed": 3.004763372072753,
+    "at_least_as_far": false
+   },
+   {
+    "genes": [
+     "DOCK8"
+    ],
+    "t": 2.908199290374246,
+    "t_signed": 2.908199290374246,
+    "at_least_as_far": false
+   },
+   {
+    "genes": [
+     "TNFAIP2"
+    ],
+    "t": 2.656956941968197,
+    "t_signed": 2.656956941968197,
+    "at_least_as_far": false
+   },
+   {
+    "genes": [
+     "PDCD6IP"
+    ],
+    "t": 2.6279678762913554,
+    "t_signed": 2.6279678762913554,
+    "at_least_as_far": false
+   },
+   {
+    "genes": [
+     "RGS18"
+    ],
+    "t": 2.511568190828046,
+    "t_signed": 2.511568190828046,
+    "at_least_as_far": false
+   }
+  ],
+  "at_least_as_far": [],
+  "shift": {
+   "median_t": -0.14573364194017574,
+   "ci": [
+    -0.7771931815962438,
+    0.46649777392147845
+   ],
+   "ci_level": 0.95,
+   "p_one_sided": 0.6823176823176823,
+   "method": "monte-carlo",
+   "n_relabelings": 1000,
+   "significant": false,
+   "warning": null
+  },
+  "pool": {
+   "genes": 61497,
+   "same_as_data": true
+  },
+  "tie": {
+   "full": 1.380059297453781,
+   "reduced": 1.380059297453781
+  },
+  "candidates": 21015,
+  "matched": {
+   "RPS4Y1": {
+    "mean": 1.565477338476374,
+    "detection": 0.6427193828351012,
+    "mean_range": [
+     0.16374156219864996,
+     94.39816779170684
+    ],
+    "detection_range": [
+     0.14349083895853423,
+     1.0
+    ]
+   }
+  },
+  "eligible": 2000
+ },
+ "technical": {
+  "groups": [
+   "none",
+   "loy"
+  ],
+  "design": "nested",
+  "source": "data",
+  "alpha": 0.05,
+  "rows": [
+   {
+    "cells": "all cells",
+    "covariate": "counts per cell",
+    "stratum": "all",
+    "first": 3468.1689189189187,
+    "second": 3563.5,
+    "difference": -95.33108108108127,
+    "p": 0.5744255744255744,
+    "method": "monte-carlo",
+    "n_relabelings": 1000,
+    "replicates": {
+     "none": 74,
+     "loy": 26
+    }
+   },
+   {
+    "cells": "all cells",
+    "covariate": "genes per cell",
+    "stratum": "all",
+    "first": 1126.1013513513512,
+    "second": 1134.5576923076924,
+    "difference": -8.456340956341137,
+    "p": 0.8231768231768232,
+    "method": "monte-carlo",
+    "n_relabelings": 1000,
+    "replicates": {
+     "none": 74,
+     "loy": 26
+    }
+   }
+  ],
+  "differs": []
+ },
+ "capture": {
+  "groups": [
+   "none",
+   "loy"
+  ],
+  "rows": [
+   {
+    "cells": "all cells",
+    "genes_raw": -0.011131051558602612,
+    "genes_equal_depth": 0.013029218690316258,
+    "depth_raw": -0.03044914576028135,
+    "depth_equal_depth": 0.005251060481406,
+    "widened": true
+   }
+  ],
+  "widened": true
+ },
+ "differences": "none - loy"
+}

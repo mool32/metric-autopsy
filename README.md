@@ -1,0 +1,4 @@
+# P1: the engine on real cases whose answer is known (results/practice-p1)
+
+- Workflow run 49096610207 of .github/workflows/practice-p1.yml at the pull request's head d012b02a975a0b25e272a6f50c09a69e339f21cc; the plan validation/practice/plan_p1.md (blob 2e40d71838567c442f09c4ba9f0c6775089a20fb), committed before the run; validation/practice/p1.py (blob 346766794682e4cd88465e937c2c24e40d7be065); the engine installed from a worktree of 5a89f989b7c5f971da6b78f06bdeb5452220ca0c. The card jobs: success.
+- cards/: each card's JSON ((a), (b), (d)), the engine's full report and the job's log; report/: the scoring and the plan's reading. Data: the CELLxGENE Census, release 2025-11-08 (CC BY 4.0), OneK1K; W3's DNA call (inputs.txt). The extracted cells are the run's artifact practice-p1-data, not copied here.

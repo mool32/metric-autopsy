@@ -1,0 +1,2135 @@
+{
+ "schema": "metric-autopsy/report/v1",
+ "metric": "norm_pearson",
+ "verdict": "INCONCLUSIVE \u2014 effect -0.1253 [-0.2353, -0.01529] at equal depth, p=0.029 (monte-carlo permutation), but the raw difference -0.09561 is not detected at the replicate level in that direction (p=0.0879): a correction can only remove a conclusion, never create one",
+ "cause": "detected_only_after_correction",
+ "fields": {
+  "metric_validity": {
+   "status": "UNTESTED",
+   "reason": "'depth_downsample' biases the metric (null moves, 0.205); the declared correction removes it between groups \u2014 reported, not failed, but no demonstrated response to signal (GATE 4: response to coupling(RPS4Y1, DDX3Y, strength=0.323611) not established: coupling(RPS4Y1, DDX3Y, strength=0.323611) injected into half2 (2.088 probed counts per cell against 2.017 in half1), its values move by -0.02184 against the sham (95% CI [+nan, +nan] over 37 replicates, on the replicates, 50 injections per unit, expected increase); the replicate-level difference half1 - half2 moves by +0.02184; the probe is a change of 0.1 on the construct's scale (correlation of the pair's log expected expression), so the SESOI in the metric's units is s_m = -0.02184; an interval over the replicates needs at least two replicates with a response in one stratum \u2014 untested, not invalid).",
+   "flags": [
+    "DEPTH_BIAS_CORRECTED"
+   ],
+   "detail": {
+    "gate0": "WARN",
+    "level_shifts": {},
+    "gate5": null,
+    "gate4": "WARN",
+    "bias_handling": {
+     "depth_downsample": "corrected"
+    },
+    "unsized_bias": [],
+    "failed_gate": null
+   }
+  },
+  "design_adequacy": {
+   "status": "ADEQUATE",
+   "reason": "QC parity PASS; correction depth_thinning; nested replicates {'half1': 37, 'half2': 37}; no SESOI in the metric's units: the design's floor 0.2013 is the margin of absence, so absence is confirmed only for effects of at least 0.2013",
+   "flags": [
+    "SESOI_NOT_TRANSLATED"
+   ],
+   "detail": {
+    "qc": "PASS",
+    "correction": "depth_thinning",
+    "tier": "permutation",
+    "replication": {
+     "kind": "nested",
+     "counts": {
+      "half1": 37,
+      "half2": 37
+     },
+     "n_eff": 37
+    },
+    "power": {
+     "mde": 0.15584900372753538,
+     "power": 0.8,
+     "sesoi": null,
+     "lambda_": 1.0,
+     "effective_sesoi": 0.20133322800959477,
+     "attenuation": {
+      "model": "none (no attenuation measured)"
+     },
+     "floor": 0.20133322800959477,
+     "floor_power": 0.95,
+     "sesoi_source": "floor",
+     "sesoi_label": null
+    },
+    "attenuation": {},
+    "equalization": {
+     "strata": [
+      {
+       "stratum": "pooled",
+       "thinned_group": "half2",
+       "n_thinned": 4221,
+       "mean_before": 3806.4674247808575,
+       "mean_after": 3591.2808835560404,
+       "mean_other": 3591.2808835560404,
+       "depth_ratio": 0.9434681773909557,
+       "ks_after": 0.025576404600292507
+      }
+     ],
+     "depth_ratio": 0.9434681773909557,
+     "capture_check": {
+      "raw": {
+       "half1": {
+        "depth": 3573.123456339779,
+        "genes": 1131.6819881840167,
+        "unit": "replicates"
+       },
+       "half2": {
+        "depth": 3816.5362098611477,
+        "genes": 1172.2422016738806,
+        "unit": "replicates"
+       },
+       "relative_difference": {
+        "depth": -0.06377844729795568,
+        "genes": -0.034600540256908174
+       }
+      },
+      "equalized": {
+       "half1": {
+        "depth": 3573.123456339779,
+        "genes": 1131.6819881840167,
+        "unit": "replicates"
+       },
+       "half2": {
+        "depth": 3600.589641660735,
+        "genes": 1127.3767076561116,
+        "unit": "replicates"
+       },
+       "relative_difference": {
+        "depth": -0.00762824649695093,
+        "genes": 0.0038188482152128334
+       }
+      }
+     }
+    },
+    "notes": [
+     "the SESOI 0.1 is on the construct's scale and was not translated into the metric's units (the probe's response was not shown in the injection's direction): the design's floor is the margin of absence; supply a coupling or module probe, or declare the SESOI on the metric's scale (sesoi_scale='observed')"
+    ],
+    "composite_units": null,
+    "sesoi": {
+     "value": null,
+     "source": "not translated",
+     "label": null,
+     "not_translated": true,
+     "note": "the SESOI 0.1 is on the construct's scale and was not translated into the metric's units (the probe's response was not shown in the injection's direction): the design's floor is the margin of absence; supply a coupling or module probe, or declare the SESOI on the metric's scale (sesoi_scale='observed')"
+    }
+   }
+  },
+  "effect": {
+   "status": "INCONCLUSIVE",
+   "reason": "effect -0.1253 [-0.2353, -0.01529] at equal depth, p=0.029 (monte-carlo permutation), but the raw difference -0.09561 is not detected at the replicate level in that direction (p=0.0879): a correction can only remove a conclusion, never create one",
+   "flags": [],
+   "detail": {
+    "cell_level_raw": -0.03047210588787122,
+    "cell_level_corrected": -0.058105032604689064,
+    "correction": "depth_thinning",
+    "estimand": "composition",
+    "sesoi": null,
+    "alpha": 0.05,
+    "unmeasured": [
+     {
+      "replicate": "689_690",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "920_921",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "754_755",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "790_791",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "669_670",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "1073_1074",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "417_418",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "412_413",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "336_337",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "678_679",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "478_479",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "480_481",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "483_484",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "479_480",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "482_483",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "534_535",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "524_525",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "507_508",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "536_537",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "570_571",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "472_473",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "106_106",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "603_604",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "609_610",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "608_609",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "583_584",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "590_591",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "586_587",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "595_596",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "591_592",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "113_113",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "465_466",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "86_86",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "168_169",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "209_210",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "210_211",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "23_23",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "258_259",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "264_265",
+      "raw": null,
+      "corrected": null
+     }
+    ],
+    "effect": -0.12530924950398642,
+    "raw_effect": -0.09560778612723748,
+    "se": 0.05357907886100888,
+    "df": 26.56493158931604,
+    "t_method": "welch",
+    "ci": [
+     -0.23532874578842106,
+     -0.015289753219551783
+    ],
+    "ci_level": 0.95,
+    "ci_2alpha": [
+     -0.21662298122914658,
+     -0.033995517778826256
+    ],
+    "p_t": 0.027130247126037732,
+    "p_perm": 0.028971028971028972,
+    "perm_method": "monte-carlo",
+    "perm_n": 1000,
+    "perm_mc_se": 0.005303933300050895,
+    "min_attainable_p": 0.000999000999000999,
+    "test": "monte-carlo permutation over replicates (n=1000)",
+    "tier": "permutation",
+    "n_replicates": {
+     "half1": 13,
+     "half2": 22
+    },
+    "design_kind": "nested",
+    "raw_detected": false,
+    "p_raw": 0.08791208791208792,
+    "replicate_values": [
+     {
+      "replicate": "689_690",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "1032_1033",
+      "raw": -0.010722258393023057,
+      "corrected": 0.042332867441561714,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "902_903",
+      "raw": 0.2315341742108595,
+      "corrected": 0.2653036274374958,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "906_907",
+      "raw": 0.28192808854388224,
+      "corrected": 0.2628186086888803,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "920_921",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "754_755",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "790_791",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "669_670",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "415_416",
+      "raw": 0.32777980463597145,
+      "corrected": 0.32777980463597145,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "1073_1074",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "417_418",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "412_413",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "336_337",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "678_679",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "478_479",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "480_481",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "483_484",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "479_480",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "482_483",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "534_535",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "524_525",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "507_508",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "536_537",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "514_515",
+      "raw": 0.4086785173559445,
+      "corrected": 0.44708430752391676,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "570_571",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "472_473",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "106_106",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "603_604",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "609_610",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "608_609",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "622_623",
+      "raw": -0.18592531090682435,
+      "corrected": -0.18592531090682435,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "583_584",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "590_591",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "586_587",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "585_586",
+      "raw": 0.1298078293217817,
+      "corrected": 0.16324587116915326,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "634_635",
+      "raw": -0.007061162299553232,
+      "corrected": -0.007061162299553232,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "595_596",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "629_630",
+      "raw": 0.06365041047431051,
+      "corrected": 0.07959776792296787,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "591_592",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "346_347",
+      "raw": 0.3397976155962764,
+      "corrected": 0.4128193565729843,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "349_350",
+      "raw": 0.21871553023358015,
+      "corrected": 0.270473411666414,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "113_113",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "632_633",
+      "raw": 0.021210513424214993,
+      "corrected": 0.03975517036933819,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "465_466",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "41_41",
+      "raw": 0.013941612625861336,
+      "corrected": 0.013941612625861336,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "57_57",
+      "raw": -0.07071654663563318,
+      "corrected": -0.07071654663563318,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "58_58",
+      "raw": 0.29461431667123805,
+      "corrected": 0.29461431667123805,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "92_92",
+      "raw": 0.11156714510940491,
+      "corrected": 0.11156714510940491,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "93_93",
+      "raw": 0.11357985417837224,
+      "corrected": 0.11357985417837224,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "89_89",
+      "raw": 0.037602554749863626,
+      "corrected": 0.041063251549735134,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "50_50",
+      "raw": 0.3631273563643165,
+      "corrected": 0.37263009063001223,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "97_97",
+      "raw": -0.1604768764397716,
+      "corrected": -0.10496651098027514,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "61_61",
+      "raw": 0.11964392354879172,
+      "corrected": 0.1352461892967643,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "96_96",
+      "raw": 0.16234123359872538,
+      "corrected": 0.18058900988399257,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "95_95",
+      "raw": 0.05386225327897856,
+      "corrected": 0.057428247502705185,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "64_64",
+      "raw": -0.0034019932141359523,
+      "corrected": -0.0034019932141359523,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "286_287",
+      "raw": 0.24398971479930984,
+      "corrected": 0.24398971479930984,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "84_84",
+      "raw": -0.014431549483156328,
+      "corrected": 0.07254934097800847,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "87_87",
+      "raw": 0.020865554241254507,
+      "corrected": 0.027758457396089266,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "85_85",
+      "raw": 0.2770347619643257,
+      "corrected": 0.3559694349132806,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "86_86",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "70_70",
+      "raw": 0.1298944863571116,
+      "corrected": 0.1298944863571116,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "168_169",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "209_210",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "210_211",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "23_23",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "258_259",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "264_265",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "269_270",
+      "raw": -0.032438352776673576,
+      "corrected": -0.032438352776673576,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "933_934",
+      "raw": 0.004448028997805282,
+      "corrected": 0.004448028997805282,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "932_933",
+      "raw": 0.44372612857695615,
+      "corrected": 0.45673733462489635,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "935_936",
+      "raw": 0.2185266810930336,
+      "corrected": 0.28584916618963774,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "796_797",
+      "raw": 0.10680628933397666,
+      "corrected": 0.13185260220281442,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "799_800",
+      "raw": 0.3813714205833029,
+      "corrected": 0.35189474348652716,
+      "stratum": null,
+      "group": "half2"
+     }
+    ],
+    "estimate_over": "the replicates",
+    "retained": 1.3106594617432246,
+    "effective_sesoi": 0.20133322800959477,
+    "sesoi_source": "floor",
+    "floor": 0.20133322800959477,
+    "tost_equivalent": false,
+    "explained_by_depth": false,
+    "reversed_by_correction": false,
+    "detected_only_after_correction": true,
+    "tost_equivalent_raw": true,
+    "effective_sesoi_raw": 0.20243908538177943,
+    "ci_2alpha_raw": [
+     -0.18742972680740605,
+     -0.0037858454470689057
+    ]
+   }
+  },
+  "replication": {
+   "status": "NOT_RUN",
+   "reason": "no independent dataset supplied",
+   "flags": [],
+   "detail": {}
+  }
+ },
+ "gates": [
+  {
+   "gate": 0,
+   "name": "Mathematical independence",
+   "status": "WARN",
+   "message": "'depth_downsample' biases the metric (null moves, 0.205); the declared correction removes it between groups \u2014 reported, not failed",
+   "detail": {
+    "baseline": 0.14942322160321844,
+    "baseline_sd": 0.02428162079781327,
+    "null_center": 0.20152748588411526,
+    "null_sd": 0.018322688875981746,
+    "signal": -0.05210426428089682,
+    "has_signal": true,
+    "immaterial_signal": false,
+    "scale": 0.05210426428089682,
+    "scale_source": "signal above null",
+    "effect_scale": 0.03047210588787122,
+    "responses": {
+     "extra_dropout": {
+      "mean_perturbed": 0.15442004339484613,
+      "shift": 0.0049968217916276925,
+      "z": 0.9703888663570229,
+      "shift_std": 0.09590043848790503,
+      "rel_change": 0.09590043848790503,
+      "classification": "none",
+      "confounded": false
+     },
+     "depth_downsample": {
+      "mean_perturbed": 0.3976471742951632,
+      "shift": 0.24822395269194478,
+      "z": 30.949907599864215,
+      "shift_std": 4.763985368908703,
+      "rel_change": 4.763985368908703,
+      "null_perturbed": 0.4064883346887201,
+      "null_shift": 0.20496084880460483,
+      "null_shift_std": 3.9336674576124935,
+      "null_shift_z": 21.87803809766681,
+      "signal": -0.05210426428089682,
+      "signal_perturbed": -0.008841160393556868,
+      "null_construction": "depth-matched",
+      "signal_change": -0.8303179112962097,
+      "bias_kind": "null moves",
+      "bias_size": 0.20496084880460483,
+      "bias_se": 0.00936833768593094,
+      "bias_ci_low": 0.1865989069401802,
+      "handling": "corrected",
+      "classification": "bias",
+      "confounded": false
+     },
+     "library_scale": {
+      "mean_perturbed": 0.1526494432114638,
+      "shift": 0.0032262216082453443,
+      "z": 1.0291819202640706,
+      "shift_std": 0.061918571402383014,
+      "rel_change": 0.061918571402383014,
+      "classification": "none",
+      "confounded": false
+     }
+    },
+    "attenuation": {},
+    "level_shifts": {},
+    "tol": 0.25,
+    "z_thresh": 4.0,
+    "null_construction": "depth-matched",
+    "sesoi": null,
+    "bias_tolerance": 0.5,
+    "bias_tolerance_abs": null,
+    "corrected": [
+     "depth_downsample"
+    ],
+    "bias_handling": {
+     "depth_downsample": "corrected"
+    }
+   }
+  },
+  {
+   "gate": 1,
+   "name": "QC parity",
+   "status": "PASS",
+   "message": "no confident QC imbalance in 1 assessable strata (worst point ratio 1.03x; alpha 0.05 Bonferroni)",
+   "detail": {
+    "table": [
+     {
+      "stratum": "pooled",
+      "n_a": 3667,
+      "n_b": 4221,
+      "median_n_genes_a": 1102.0,
+      "median_n_genes_b": 1131.0,
+      "n_genes_ratio": 1.0263157894736843,
+      "overlap": 0.9976753196435489,
+      "assessable": true,
+      "ratio_breach": false,
+      "overlap_breach": false,
+      "flagged": false,
+      "log_ratio_ci": [
+       -0.04556875291198528,
+       -0.006382219894537772
+      ],
+      "ratio_ci": [
+       0.9554539100751197,
+       0.9936381032123559
+      ],
+      "overlap_upper": 1.0
+     }
+    ],
+    "n_compared": 1,
+    "n_assessable": 1,
+    "worst_ratio": 1.0263157894736843,
+    "flagged": [],
+    "thresh": 1.5,
+    "overlap_min": 0.2,
+    "alpha": 0.05,
+    "alpha_per_stratum": 0.05,
+    "min_cells": 10
+   }
+  },
+  {
+   "gate": 2,
+   "name": "Estimand-dependent correction",
+   "status": "WARN",
+   "message": "depth_thinning: raw -0.09561 -> corrected -0.1253 \u2014 only the corrected effect is detected: a correction can only remove a conclusion, never create one",
+   "detail": {
+    "cell_level_raw": -0.03047210588787122,
+    "cell_level_corrected": -0.058105032604689064,
+    "correction": "depth_thinning",
+    "estimand": "composition",
+    "sesoi": null,
+    "alpha": 0.05,
+    "unmeasured": [
+     {
+      "replicate": "689_690",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "920_921",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "754_755",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "790_791",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "669_670",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "1073_1074",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "417_418",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "412_413",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "336_337",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "678_679",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "478_479",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "480_481",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "483_484",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "479_480",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "482_483",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "534_535",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "524_525",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "507_508",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "536_537",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "570_571",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "472_473",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "106_106",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "603_604",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "609_610",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "608_609",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "583_584",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "590_591",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "586_587",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "595_596",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "591_592",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "113_113",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "465_466",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "86_86",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "168_169",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "209_210",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "210_211",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "23_23",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "258_259",
+      "raw": null,
+      "corrected": null
+     },
+     {
+      "replicate": "264_265",
+      "raw": null,
+      "corrected": null
+     }
+    ],
+    "effect": -0.12530924950398642,
+    "raw_effect": -0.09560778612723748,
+    "se": 0.05357907886100888,
+    "df": 26.56493158931604,
+    "t_method": "welch",
+    "ci": [
+     -0.23532874578842106,
+     -0.015289753219551783
+    ],
+    "ci_level": 0.95,
+    "ci_2alpha": [
+     -0.21662298122914658,
+     -0.033995517778826256
+    ],
+    "p_t": 0.027130247126037732,
+    "p_perm": 0.028971028971028972,
+    "perm_method": "monte-carlo",
+    "perm_n": 1000,
+    "perm_mc_se": 0.005303933300050895,
+    "min_attainable_p": 0.000999000999000999,
+    "test": "monte-carlo permutation over replicates (n=1000)",
+    "tier": "permutation",
+    "n_replicates": {
+     "half1": 13,
+     "half2": 22
+    },
+    "design_kind": "nested",
+    "raw_detected": false,
+    "p_raw": 0.08791208791208792,
+    "replicate_values": [
+     {
+      "replicate": "689_690",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "1032_1033",
+      "raw": -0.010722258393023057,
+      "corrected": 0.042332867441561714,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "902_903",
+      "raw": 0.2315341742108595,
+      "corrected": 0.2653036274374958,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "906_907",
+      "raw": 0.28192808854388224,
+      "corrected": 0.2628186086888803,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "920_921",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "754_755",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "790_791",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "669_670",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "415_416",
+      "raw": 0.32777980463597145,
+      "corrected": 0.32777980463597145,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "1073_1074",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "417_418",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "412_413",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "336_337",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "678_679",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "478_479",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "480_481",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "483_484",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "479_480",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "482_483",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "534_535",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "524_525",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "507_508",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "536_537",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "514_515",
+      "raw": 0.4086785173559445,
+      "corrected": 0.44708430752391676,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "570_571",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "472_473",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "106_106",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "603_604",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "609_610",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "608_609",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "622_623",
+      "raw": -0.18592531090682435,
+      "corrected": -0.18592531090682435,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "583_584",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "590_591",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "586_587",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "585_586",
+      "raw": 0.1298078293217817,
+      "corrected": 0.16324587116915326,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "634_635",
+      "raw": -0.007061162299553232,
+      "corrected": -0.007061162299553232,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "595_596",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "629_630",
+      "raw": 0.06365041047431051,
+      "corrected": 0.07959776792296787,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "591_592",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "346_347",
+      "raw": 0.3397976155962764,
+      "corrected": 0.4128193565729843,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "349_350",
+      "raw": 0.21871553023358015,
+      "corrected": 0.270473411666414,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "113_113",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "632_633",
+      "raw": 0.021210513424214993,
+      "corrected": 0.03975517036933819,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "465_466",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "41_41",
+      "raw": 0.013941612625861336,
+      "corrected": 0.013941612625861336,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "57_57",
+      "raw": -0.07071654663563318,
+      "corrected": -0.07071654663563318,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "58_58",
+      "raw": 0.29461431667123805,
+      "corrected": 0.29461431667123805,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "92_92",
+      "raw": 0.11156714510940491,
+      "corrected": 0.11156714510940491,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "93_93",
+      "raw": 0.11357985417837224,
+      "corrected": 0.11357985417837224,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "89_89",
+      "raw": 0.037602554749863626,
+      "corrected": 0.041063251549735134,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "50_50",
+      "raw": 0.3631273563643165,
+      "corrected": 0.37263009063001223,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "97_97",
+      "raw": -0.1604768764397716,
+      "corrected": -0.10496651098027514,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "61_61",
+      "raw": 0.11964392354879172,
+      "corrected": 0.1352461892967643,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "96_96",
+      "raw": 0.16234123359872538,
+      "corrected": 0.18058900988399257,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "95_95",
+      "raw": 0.05386225327897856,
+      "corrected": 0.057428247502705185,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "64_64",
+      "raw": -0.0034019932141359523,
+      "corrected": -0.0034019932141359523,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "286_287",
+      "raw": 0.24398971479930984,
+      "corrected": 0.24398971479930984,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "84_84",
+      "raw": -0.014431549483156328,
+      "corrected": 0.07254934097800847,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "87_87",
+      "raw": 0.020865554241254507,
+      "corrected": 0.027758457396089266,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "85_85",
+      "raw": 0.2770347619643257,
+      "corrected": 0.3559694349132806,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "86_86",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "70_70",
+      "raw": 0.1298944863571116,
+      "corrected": 0.1298944863571116,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "168_169",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "209_210",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "210_211",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "23_23",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "258_259",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "264_265",
+      "raw": null,
+      "corrected": null,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "269_270",
+      "raw": -0.032438352776673576,
+      "corrected": -0.032438352776673576,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "933_934",
+      "raw": 0.004448028997805282,
+      "corrected": 0.004448028997805282,
+      "stratum": null,
+      "group": "half1"
+     },
+     {
+      "replicate": "932_933",
+      "raw": 0.44372612857695615,
+      "corrected": 0.45673733462489635,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "935_936",
+      "raw": 0.2185266810930336,
+      "corrected": 0.28584916618963774,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "796_797",
+      "raw": 0.10680628933397666,
+      "corrected": 0.13185260220281442,
+      "stratum": null,
+      "group": "half2"
+     },
+     {
+      "replicate": "799_800",
+      "raw": 0.3813714205833029,
+      "corrected": 0.35189474348652716,
+      "stratum": null,
+      "group": "half2"
+     }
+    ],
+    "estimate_over": "the replicates",
+    "retained": 1.3106594617432246,
+    "effective_sesoi": 0.20133322800959477,
+    "sesoi_source": "floor",
+    "floor": 0.20133322800959477,
+    "tost_equivalent": false,
+    "explained_by_depth": false,
+    "reversed_by_correction": false,
+    "detected_only_after_correction": true,
+    "tost_equivalent_raw": true,
+    "effective_sesoi_raw": 0.20243908538177943,
+    "ci_2alpha_raw": [
+     -0.18742972680740605,
+     -0.0037858454470689057
+    ]
+   }
+  },
+  {
+   "gate": 3,
+   "name": "Raw visibility",
+   "status": "JUDGMENT",
+   "message": "zero-fractions comparable (0.81 vs 0.80) \u2014 inspect the scatter for real coupling",
+   "detail": {
+    "group_a": {
+     "n": 3667,
+     "zero_frac": 0.8050177256613035
+    },
+    "group_b": {
+     "n": 4221,
+     "zero_frac": 0.7964937218668562
+    },
+    "dropout_gap": 0.008524003794447288,
+    "scatter": "omitted"
+   }
+  },
+  {
+   "gate": 4,
+   "name": "Construct response (injected signal)",
+   "status": "WARN",
+   "message": "response to coupling(RPS4Y1, DDX3Y, strength=0.323611) not established: coupling(RPS4Y1, DDX3Y, strength=0.323611) injected into half2 (2.088 probed counts per cell against 2.017 in half1), its values move by -0.02184 against the sham (95% CI [+nan, +nan] over 37 replicates, on the replicates, 50 injections per unit, expected increase); the replicate-level difference half1 - half2 moves by +0.02184; the probe is a change of 0.1 on the construct's scale (correlation of the pair's log expected expression), so the SESOI in the metric's units is s_m = -0.02184; an interval over the replicates needs at least two replicates with a response in one stratum \u2014 untested, not invalid",
+   "detail": {
+    "injection": "coupling(RPS4Y1, DDX3Y, strength=0.323611)",
+    "declared_injection": "coupling(RPS4Y1, DDX3Y, strength=1)",
+    "direction": "increase",
+    "base": 0.1526494432114638,
+    "reference": "sham",
+    "alpha": 0.05,
+    "all_cells": {
+     "mean_response": -0.0025705166249347633,
+     "sd_response": 0.04375586468922011,
+     "n_rep": 200,
+     "ci": [
+      -0.008671763708049523,
+      0.0035307304581799963
+     ],
+     "ci_level": 0.95,
+     "signed_lower": -0.008671763708049523,
+     "signed_upper": 0.0035307304581799963,
+     "z": -0.830805081583465
+    },
+    "construct_change": 0.1,
+    "delta_min": null,
+    "delta_min_declared": null,
+    "mode": "claim statistic",
+    "injected_group": "half2",
+    "probed_counts_per_cell": {
+     "half1": 2.0174782079415343,
+     "half2": 2.087514706313906
+    },
+    "tie": false,
+    "replicate_responses": {
+     "902_903": -0.021842272461803033
+    },
+    "statistic_change": 0.021842272461803033,
+    "statistic_ci": [
+     null,
+     null
+    ],
+    "depth_loss": null,
+    "n_rep_replicate": 50,
+    "runs": null,
+    "dose": {
+     "kind": "coupling",
+     "construct_change": 0.1,
+     "scale": "correlation of the pair's log expected expression",
+     "strength": 0.3236105357573946,
+     "added_variance": 0.026506872901331184,
+     "var_a": 0.09450210416049172,
+     "var_b": 0.5541230341247925,
+     "floored": []
+    },
+    "dose_response": [
+     {
+      "construct_change": 0.05,
+      "dose": {
+       "kind": "coupling",
+       "construct_change": 0.05,
+       "scale": "correlation of the pair's log expected expression",
+       "strength": 0.2211314071012408,
+       "added_variance": 0.01229772764455411,
+       "var_a": 0.09450210416049172,
+       "var_b": 0.5541230341247925,
+       "floored": []
+      },
+      "response": 0.07440387448508849,
+      "ci": [
+       null,
+       null
+      ],
+      "n_rep": 20
+     },
+     {
+      "construct_change": 0.1,
+      "dose": {
+       "kind": "coupling",
+       "construct_change": 0.1,
+       "scale": "correlation of the pair's log expected expression",
+       "strength": 0.3236105357573946,
+       "added_variance": 0.026506872901331184,
+       "var_a": 0.09450210416049172,
+       "var_b": 0.5541230341247925,
+       "floored": []
+      },
+      "response": -0.021842272461803033,
+      "ci": [
+       null,
+       null
+      ],
+      "n_rep": 50
+     },
+     {
+      "construct_change": 0.2,
+      "dose": {
+       "kind": "coupling",
+       "construct_change": 0.2,
+       "scale": "correlation of the pair's log expected expression",
+       "strength": 0.4919377583298884,
+       "added_variance": 0.06213924954554817,
+       "var_a": 0.09450210416049172,
+       "var_b": 0.5541230341247925,
+       "floored": []
+      },
+      "response": 0.012441928018027789,
+      "ci": [
+       null,
+       null
+      ],
+      "n_rep": 20
+     }
+    ],
+    "units": {
+     "n": 74,
+     "types": [
+      "all cells"
+     ],
+     "domain": false
+    },
+    "mean_response": -0.021842272461803033,
+    "se": 0.0,
+    "df": null,
+    "n_rep": 37,
+    "ci": [
+     null,
+     null
+    ],
+    "ci_level": 0.95,
+    "signed_lower": null,
+    "signed_upper": null,
+    "z": null,
+    "sesoi_metric": null,
+    "sesoi_metric_ci": [
+     null,
+     null
+    ],
+    "outcome": "UNTESTED"
+   }
+  }
+ ],
+ "prereg": {
+  "judgment_pending": false,
+  "alpha": 0.05,
+  "power": 0.8,
+  "min_replicates": 3,
+  "signal_direction": "increase",
+  "spikein_prefix": "ERCC-",
+  "positive_control_dose": 2.0,
+  "bias_tolerance": 0.5,
+  "estimand": "composition",
+  "direction": "increase",
+  "sesoi": 0.1,
+  "claim": "N1_s1_P1b",
+  "dataset": "OneK1K",
+  "plan": "validation/practice/plan_p1.md"
+ },
+ "params": {
+  "metric": "norm_pearson",
+  "group_col": "group",
+  "groups": [
+   "half1",
+   "half2"
+  ],
+  "within": [],
+  "gene_pair": [
+   "RPS4Y1",
+   "DDX3Y"
+  ],
+  "pair_metric": "norm_pearson",
+  "gene_metric": null,
+  "pos_pair": null,
+  "neg_pair": null,
+  "replicate_col": "donor",
+  "signal_test": "coupling(RPS4Y1, DDX3Y, strength=1)",
+  "data2": false,
+  "include_matrix_perturbations": null,
+  "stop_on_first_fail": true,
+  "seed": 0,
+  "n_perm": 1000,
+  "composition": [],
+  "specificity": true,
+  "specificity_pool": null,
+  "claim": {
+   "metric": "norm_pearson",
+   "genes": [
+    "RPS4Y1",
+    "DDX3Y"
+   ],
+   "groups": [
+    "half1",
+    "half2"
+   ],
+   "direction": "increase"
+  }
+ },
+ "provenance": {
+  "schema": "metric-autopsy/report/v1",
+  "timestamp_utc": "2026-12-13T10:21:19+00:00",
+  "environment": {
+   "metric_autopsy": "0.4.0.dev0",
+   "python": "3.13.16",
+   "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+   "numpy": "2.5.3",
+   "pandas": "2.3.3",
+   "scipy": "1.18.1",
+   "anndata": "0.13.4"
+  },
+  "data_sha256": "4d031b103c6c78eb3f40e08dd9a43bbf8f1081a4b9ca9ddc80016e96c238f35e",
+  "data_shape": [
+   7888,
+   61497
+  ],
+  "data2_sha256": null,
+  "prereg_sha256": "36d225730f4b10704334bd9cb160d93cb4103c62269cb29547a03841981bd41c",
+  "claim_id": "e2f41a4acd2b7a9261b6e95a7b28d3e66f45be033794857ed113cf1013c292c4",
+  "log": null
+ },
+ "composition": {},
+ "reference": {
+  "measure": "norm_pearson (the engine's)",
+  "genes": [
+   "RPS4Y1",
+   "DDX3Y"
+  ],
+  "groups": [
+   "half1",
+   "half2"
+  ],
+  "data": "uncorrected",
+  "over": "the replicates",
+  "rows": [
+   {
+    "stratum": "all",
+    "metric": {
+     "difference": -0.09560778612723748,
+     "p": 0.09490509490509491,
+     "tier": "permutation",
+     "n": {
+      "half1": 13,
+      "half2": 22
+     }
+    },
+    "reference": {
+     "difference": -0.09560778612723748,
+     "p": 0.09490509490509491,
+     "tier": "permutation",
+     "n": {
+      "half1": 13,
+      "half2": 22
+     }
+    }
+   }
+  ]
+ },
+ "specificity": {
+  "applicable": true,
+  "error": "the metric on a unit's reduced data (None) differs from the metric on its cells (None): it reads more than its genes and the cells' totals",
+  "tie": {
+   "full": null,
+   "reduced": null
+  }
+ },
+ "technical": {
+  "groups": [
+   "half1",
+   "half2"
+  ],
+  "design": "nested",
+  "source": "data",
+  "alpha": 0.05,
+  "rows": [
+   {
+    "cells": "all cells",
+    "covariate": "counts per cell",
+    "stratum": "all",
+    "first": 3353.662162162162,
+    "second": 3582.675675675676,
+    "difference": -229.01351351351377,
+    "p": 0.16183816183816183,
+    "method": "monte-carlo",
+    "n_relabelings": 1000,
+    "replicates": {
+     "half1": 37,
+     "half2": 37
+    }
+   },
+   {
+    "cells": "all cells",
+    "covariate": "genes per cell",
+    "stratum": "all",
+    "first": 1105.8648648648648,
+    "second": 1146.337837837838,
+    "difference": -40.47297297297314,
+    "p": 0.2627372627372627,
+    "method": "monte-carlo",
+    "n_relabelings": 1000,
+    "replicates": {
+     "half1": 37,
+     "half2": 37
+    }
+   }
+  ],
+  "differs": []
+ },
+ "capture": {
+  "groups": [
+   "half1",
+   "half2"
+  ],
+  "rows": [
+   {
+    "cells": "all cells",
+    "genes_raw": -0.034600540256908174,
+    "genes_equal_depth": 0.0038188482152128334,
+    "depth_raw": -0.06377844729795568,
+    "depth_equal_depth": -0.00762824649695093,
+    "widened": false
+   }
+  ],
+  "widened": false
+ },
+ "differences": "half1 - half2"
+}
