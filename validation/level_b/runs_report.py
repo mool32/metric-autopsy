@@ -87,6 +87,7 @@ def report(results: Path, claims: Path, list_json: Path | None = None) -> dict:
         origin = dict(every=L["origin_fails"]["every"], some=L["origin_fails"]["some"],
                       source_not_named=L["source_not_named"]["every"], genes_missing=L["genes_missing"]["every"])
     exch = controls_exchange(ctl)
+    exch_resolved = controls_exchange(ctl, resolved=True)
     tally = lambda xs: dict(sorted(Counter(xs).items()))  # noqa: E731
     run_ok = [x for x in claims_out if not x.get("error")]
     neg = [r for r in ctl if not r.get("error") and r.get("truth") == "null"]
@@ -99,19 +100,34 @@ def report(results: Path, claims: Path, list_json: Path | None = None) -> dict:
                                    and x["b_conclusion"] != "supports"],
                    negatives_effect_b=sum(r["b"]["call"] in ("effect", "against") for r in neg),
                    negatives_effect_d=sum(r["d"]["call"] in ("effect", "against") for r in neg),
+                   negatives_effect_d_resolved=sum(resolved_call(r["d"]) in ("effect", "against") for r in neg),
+                   judgment_held_claims=[x["claim"] for x in run_ok if (x["d"] or {}).get("cause") == "judgment_pending"],
+                   judgment_held_controls=[r.get("claim") for r in ctl if not r.get("error")
+                                           and (r.get("d") or {}).get("cause") == "judgment_pending"],
                    negatives=len(neg))
     return dict(plan="validation/level_b/plan_runs.md", summary=summary, claims=claims_out, not_run=table["not_run"],
                 count_b=count_b, count_origin=origin,
                 first_question=dict(papers=n_papers, changed=n_changed,
                                     share=(n_changed / n_papers) if n_papers else None, threshold=THRESHOLD,
                                     min_papers=MIN_PAPERS, judged=n_papers >= MIN_PAPERS, per_paper=first),
-                controls=exch, controls_rows=ctl, pi="not estimable: no independent verdict was found (S4)")
+                controls=exch, controls_resolved=exch_resolved, controls_rows=ctl,
+                pi="not estimable: no independent verdict was found (S4)")
 
 
-def controls_exchange(ctl: list) -> dict:
+def resolved_call(d: dict | None) -> str:
+    """(d)'s call with the judgment gates resolved (``judgment_pending`` False, as validation v1's panel ran the
+    engine; runs.py left them pending, the engine's default): a detected effect held at INCONCLUSIVE by that default
+    alone (cause ``judgment_pending``) is SUPPORTED's call, "effect"; every other call as run (J38)."""
+    d = d or {}
+    if d.get("cause") == "judgment_pending":
+        return "effect"
+    return d.get("call") if d.get("call") in E.CALLS else "none"
+
+
+def controls_exchange(ctl: list, resolved: bool = False) -> dict:
     """r, l, r1 and pi*_real of (d) against (b) on the controls (`exchange.exchange`): a negative control's truth is
     null, the positive's an effect above the SESOI; every metric taken as at risk (a real control's metric cannot be
-    judged apart)."""
+    judged apart). `resolved`: (d)'s calls with the judgment gates resolved (`resolved_call`)."""
     ok = [r for r in ctl if not r.get("error") and (r.get("b") or {}).get("call") and (r.get("d") or {}).get("call")]
     failed = [r.get("claim") for r in ctl if r not in ok]
     if not ok:
@@ -120,7 +136,8 @@ def controls_exchange(ctl: list) -> dict:
     if not any(t.data == "effect" for t in truths) or not any(t.data == "null" for t in truths):
         return dict(rows=len(ok), failed=failed, note="the exchange needs negative and positive controls")
     calls_b = [r["b"]["call"] if r["b"]["call"] in E.CALLS else "none" for r in ok]
-    calls_d = [r["d"]["call"] if r["d"]["call"] in E.CALLS else "none" for r in ok]
+    calls_d = [resolved_call(r["d"]) if resolved else (r["d"]["call"] if r["d"]["call"] in E.CALLS else "none")
+               for r in ok]
     res = E.exchange(calls_b, calls_d, truths, [r["dataset"] for r in ok], rng=np.random.default_rng(SEED))
     return dict(res, rows=len(ok), failed=failed,
                 wrong_b=sum(E.wrong(c, t) for c, t in zip(calls_b, truths)),
@@ -167,6 +184,12 @@ def markdown(R: dict) -> str:
                 f"({', '.join(sm['a_effect_b_not']) or 'none'})",
                 f"- the negative controls: an effect claimed by (b) on {sm['negatives_effect_b']} of {sm['negatives']}, "
                 f"by (d) on {sm['negatives_effect_d']}"]
+        if "negatives_effect_d_resolved" in sm:
+            out += [f"- **the judgment gates:** runs.py left them pending (the engine's default; validation v1 resolved "
+                    f"them): a detected effect is then INCONCLUSIVE (judgment_pending), not SUPPORTED — on "
+                    f"{len(sm['judgment_held_claims'])} claims and {len(sm['judgment_held_controls'])} controls; with "
+                    f"them resolved (d) claims an effect on {sm['negatives_effect_d_resolved']} of {sm['negatives']} "
+                    f"negative controls (J38)"]
     cb = R["count_b"]
     out += ["", "## 12.3's two counts", "",
             f"- **The test over donors does not support the claim or cannot run:** {cb['claims']} of {cb['of']} "
@@ -188,6 +211,11 @@ def markdown(R: dict) -> str:
         out.append(f"- r {ex['r']:.3f}, r1 {ex['r1']:.3f}, l {ex['l']:.3f}; pi*_real {ex['pi_star']:.3f} "
                    f"(intervals over cards {ex['ci_cards']}, over the {ex['clusters']} control datasets {ex['ci_clusters']})")
         out.append(f"- false conclusions: (b) {ex['wrong_b']}, (d) {ex['wrong_d']} of {ex['rows']} control claims")
+        er = R.get("controls_resolved") or {}
+        if "pi_star" in er:
+            out.append(f"- **with the judgment gates resolved** (as validation v1 ran the engine; J38): r {er['r']:.3f}, "
+                       f"r1 {er['r1']:.3f}, l {er['l']:.3f}; pi*_real {er['pi_star']:.3f}; false conclusions: (b) "
+                       f"{er['wrong_b']}, (d) {er['wrong_d']} of {er['rows']} control claims")
     else:
         out.append(f"- {ex.get('note')}")
     out += [f"- pi: {R['pi']}", ""]

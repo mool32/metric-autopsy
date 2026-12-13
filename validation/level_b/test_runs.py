@@ -163,6 +163,17 @@ def test_the_report_from_fabricated_results(tmp_path):
     assert ex["r"] == 0.25 and ex["l"] == 1.0 and ex["wrong_b"] == 1 and ex["wrong_d"] == 0
     md = RR.markdown(R)
     assert "| P1:1 | pair | effect | effect (supports) | X (y) | yes |" in md and "not judged" in md
+    # the judgment gates: a detection held at INCONCLUSIVE by the default (cause judgment_pending) is an effect when
+    # they are resolved (J38); the as-run reading is unchanged
+    assert RR.resolved_call(dict(call="none", cause="judgment_pending")) == "effect"
+    assert RR.resolved_call(dict(call="against", cause="opposite_direction")) == "against"
+    ctl[1]["d"] = dict(call="none", verdict="INCONCLUSIVE", cause="judgment_pending")
+    (res / "controls" / "results.json").write_text(json.dumps(dict(results=ctl)))
+    R2 = RR.report(res, tmp_path / "claims.json")
+    assert R2["controls"]["wrong_d"] == 0 and R2["controls_resolved"]["wrong_d"] == 1
+    assert R2["summary"]["negatives_effect_d"] == 0 and R2["summary"]["negatives_effect_d_resolved"] == 1
+    assert R2["summary"]["judgment_held_controls"] == ["N1:1"]
+    assert "with the judgment gates resolved" in RR.markdown(R2)
 
 
 def test_a_dataset_run_end_to_end_on_fabricated_files(tmp_path):

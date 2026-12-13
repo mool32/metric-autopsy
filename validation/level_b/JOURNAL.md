@@ -749,3 +749,17 @@ step "(b) and (d) on S6's controls" stopped at its 330-minute limit on 2026-11-3
 its publish job then wrote `results/level-b-runs-2` (9e74fd6, 56 files: the engine's reports of N1's 26 claims and
 N2's first 25, the lists of claims and inputs, its README and SHA256SUMS; no N3, no K1, no results file). Not used: the controls' results are the third
 attempt's (`results/level-b-runs-3` at 1a6017a). Recorded on the pull request the same day.
+
+## J38 — 2026-12-13: the judgment gates were left pending in the runs; the controls' exchange read with them resolved
+
+Found while planning the practical check P1 (`validation/practice/JOURNAL.md`): `runs.py` called `run_autopsy`
+without `judgment_pending`, so the engine kept its default — the judgment gates 4 and 7 pending — under which a
+detected effect is INCONCLUSIVE (cause `judgment_pending`), never SUPPORTED. Validation v1's panel resolved them
+(`judgment_pending=False`, as a user does after the skill's step 3). Neither `plan_runs.md` nor the runs' report said
+so. On the 30 claims no verdict rests on it (no claim's cause is `judgment_pending`). On the controls 5 negative
+claims were held there, each one where (b) claims the effect: with the judgment gates resolved the engine claims an
+effect on 13 of the 78 negative controls, not 8, and the exchange reads r 0.090, not 0.154 — the engine removes 7 of
+(b)'s 20 false conclusions there, not 12 (false conclusions over the 79 control claims: (b) 21, (d) 14, not 9).
+`runs_report.py` now prints both readings (`resolved_call`, tested); the report regenerated from the same results
+branches differs from J36's only by those two lines (`runs_report/report.md`, `report.log`). The reports to the owner
+of 2026-11-30 and 2026-12-12 gave the as-run numbers (12 removed, none added); the correction goes to the owner.
