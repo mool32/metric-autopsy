@@ -36,6 +36,10 @@ The engine is the tag's (`src/` unchanged since 5a89f98).
   `w3_report.py`, `.github/workflows/v2-w3.yml`; the journal `validation/prereg_v2/JOURNAL.md`): loss of Y
   in OneK1K called from DNA (GEO's final report streamed and filtered) is an anchor in CD14-positive
   monocytes only; the Tabula Muris Senis FACS and droplet data share 11 mice (`validation/prereg_v2/w3/`).
+- `validation/practice/` (P1, 2026-12-13): the engine on real cases whose answer is known (OneK1K with W3's DNA
+  call: loss of Y and sex markers, a coupling claim, random halves as nulls), against the tests over cells and
+  donors; the plan before the run, one run, the report by script. Level B's `runs_report.py` reads the
+  controls with the judgment gates resolved too (J38: the runs had left them pending).
 - Level B (`validation/plans/level_b_protocol.md`, section 12, the owner's amendment of 2026-11-10, before
   any run): claims about named sets are kept, judged with the set's probe and `set_norm_pearson`, each
   result printed with two caveats (the path is not covered by validation v1; the definition's check

@@ -414,6 +414,16 @@ def report(results_dir: Path, out: Path) -> dict:
         md.append(f"| {r['id']} | {r['truth']} | {r['type']} | {r['metric']} | {dn} | {r['a']}{'' if r['a_ok'] else ' ✗'}"
                   f" | {r['b']}{'' if r['b_ok'] else ' ✗'} | {str(r['d_verdict']).split(' — ')[0]} ({r['d_cause']})"
                   f"{'' if r['d_ok'] else ' ✗'} |")
+    md += ["", "## Each card's numbers", "",
+           "| Card | (a) est, p | (b) est, margin, tier | (d) the engine's verdict in full |", "|---|---|---|---|"]
+    by = {r["card"]["id"]: r for r in results}
+    num = lambda v: "-" if v is None else (f"{v:.4g}" if isinstance(v, (int, float)) else str(v))  # noqa: E731
+    for cid in sorted(by):
+        r = by[cid]
+        a, b, d = r.get("a") or {}, r.get("b") or {}, r.get("d") or {}
+        verdict = str(d.get("verdict", "-")).replace("|", "/")
+        md.append(f"| {cid} | {num(a.get('est'))}, {num(a.get('p'))} | {num(b.get('est'))}, {num(b.get('margin'))}, "
+                  f"{b.get('tier', '-')} | {verdict} |")
     (out / "report.md").write_text("\n".join(md) + "\n")
     (out / "report.json").write_text(json.dumps(sc, indent=1, default=str))
     return sc

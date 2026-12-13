@@ -19,3 +19,30 @@ detected by construction. P1 resolves them (`judgment_pending=False`), as valida
 user does after the skill's step 3 — here the cause of each positive is known (loss of Y, sex), which is what the
 judgment gates ask for. The report gives, beside each verdict, what the default would have made of it (a SUPPORTED is
 INCONCLUSIVE then). Found here: level B's runs were affected on 5 negative controls (level B's `JOURNAL.md`, J38).
+
+## P1-3 — 2026-12-13: the run and its outcome (`p1/report.md`, by `p1.py report` from `results/practice-p1`)
+
+**The run** (label `practice-p1`, workflow run 49096610207 at d012b02; `results/practice-p1` at ac5aad3, every file as its
+SHA256SUMS): one attempt, every job succeeded. The extraction: CD14-positive monocytes 23,860 cells of 244 donors (26
+men with loss of Y, 74 without, 16 between, 128 women), NK cells 49,792 of 322 men (65, 257), naive CD4 T cells 54,474
+of 322 men (63, 259); 61,497 genes. The committed report is the run's, regenerated from its card files by the same
+script with one section added (each card's numbers).
+
+**The plan's reading: no.** The engine detects 4 of the 6 positives (it needed 5), does not detect the blind metric
+(P1b: UNIDENTIFIABLE, `norm_pearson` unmeasured on 63 of 100 donors), and makes 0 false detections on the 18 nulls.
+(b), the test over donors: 5 of 6, P1b none, 2 false detections; (a), over cells: 6 of 6, 10 false detections.
+- **Detected:** loss of Y lowers RPS4Y1's mean in monocytes (+0.48 on log1p CP10k, groups[0] − groups[1]) and NK cells
+  (+0.21); XIST higher in women (−0.61) and RPS4Y1 higher in men (+1.13) — each SUPPORTED (provisional).
+- **Missed, P2_cd4** (naive CD4 T cells, where loss of Y is rarer than in the blood as a whole): effect +0.067 [−0.012,
+  +0.146], p 0.076 — INCONCLUSIVE; (b) does not detect it either.
+- **Missed, P1a** (loss of Y and the coupling, `mi_3bin`): NOT SUPPORTED by GATE 0 — library scale biases `mi_3bin` by
+  0.0033 against a tolerance of 0.00044 (half the metric's response to GATE 4's probe, 0.00089), while the effect is
+  −0.027. The same refusal falls on all three null splits of `mi_3bin`, where (b) claims an effect on one (−0.0098):
+  the metric's depth bias makes differences between random halves, so the refusal protects; but the tolerance comes
+  from the probe's response, which barely moves `mi_3bin` (a co-reduction by thinning) where loss of Y moves it
+  strongly (co-absence) — v2's caveat of circularity, met on real data.
+- **The nulls:** the engine says NO DETECTABLE EFFECT on 9, INCONCLUSIVE on 6 (one of them a difference detected only
+  after the depth correction, which change 6 does not let stand), NOT SUPPORTED (GATE 0) on 3. (b)'s two false
+  detections: `mi_3bin` on split 1, and XIST on one split of the women (−0.050, where the engine has p 0.053).
+- **The judgment gates:** with the engine's default (pending) every SUPPORTED above is INCONCLUSIVE: a user who skips
+  the skill's step 3 gets no SUPPORTED at all (P1-2).
