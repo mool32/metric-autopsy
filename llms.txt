@@ -1,19 +1,27 @@
 # metric-autopsy
 
 > A metric-agnostic gate system that red-teams a computed single-cell RNA-seq metric to
-> separate biological signal from QC, technical, and mathematical artifacts. Ships as a
-> Claude Code skill, a pip package, and an MCP server. The design principle: invert the
+> separate biological signal from QC, technical, and mathematical artifacts. It shipped as a
+> Claude Code skill, a pip package, and an MCP server. Its design principle was to invert the
 > default from "compute → believe" to "state your commitments → red-team → then believe."
+> **Concluded on 2026-12-21; the engine is frozen at 0.4.0.** On real data it was specific but
+> rarely decisive; FINDINGS.md is the final report.
 
-You pass a black-box `metric(data) -> float` and your factorial `obs` column names; eight
-gates probe the data and the metric's response to controlled perturbations, stopping at the
-first blocking failure. Six gates run automatically; GATE 4 and GATE 7 are judgment gates a
-human/agent resolves.
+You pass a black-box `metric(data) -> float`, your factorial `obs` column names, the
+biological replicate column and a pre-registration (estimand, SESOI). Eight gates probe the
+data and the metric's response to controlled perturbations; one rule (`report.decide`) turns
+four fields — metric validity, design adequacy, effect (replicate-level, at equal depth or
+spike-in capture), replication — into the verdict. GATE 4 (alternative explanations) and
+GATE 7 (effect size) are judgment a human/agent resolves. v0.3.0-prereg passed the
+pre-registered blind validation v1, within its scope only (FINDINGS.md section 7); do not call a
+verdict validated outside that scope.
 
 ## Start here
-- [README.md](README.md): pitch, quickstart, the reference `--demo` failure, install.
+- [FINDINGS.md](FINDINGS.md): what the project found, the lessons, what is worth reusing.
+- [README.md](README.md): status, the findings in short, the reusable parts, install.
 - [AGENTS.md](AGENTS.md): how an AI agent should drive the tool (three entry points, the one rule).
 - [SKILL.md](SKILL.md): the Claude Code skill protocol (elicit pre-reg → run gates → autopsy).
+- [WRAPUP.md](WRAPUP.md): how the project was wrapped up — what was kept, what was removed.
 
 ## The gates (reference)
 - [references/gates.md](references/gates.md): full definition and rationale of every gate; the methods source.
@@ -25,13 +33,19 @@ human/agent resolves.
 
 ## Code (source of truth)
 - [src/metric_autopsy/gates.py](src/metric_autopsy/gates.py): the gates as functions.
-- [src/metric_autopsy/qc.py](src/metric_autopsy/qc.py): factorial QC parity + n_genes matching.
+- [src/metric_autopsy/qc.py](src/metric_autopsy/qc.py): factorial QC parity (+ legacy n_genes matching).
+- [src/metric_autopsy/effect.py](src/metric_autopsy/effect.py): estimand-dependent correction, replicate-level effect, graded rule, power.
+- [src/metric_autopsy/equalize.py](src/metric_autopsy/equalize.py): thinning to equal depth / spike-in capture.
+- [src/metric_autopsy/stats.py](src/metric_autopsy/stats.py): t and permutation tests, TOST, MDE.
+- [src/metric_autopsy/injected_signal.py](src/metric_autopsy/injected_signal.py): injected construct changes for GATE 4.
+- [src/metric_autopsy/provenance.py](src/metric_autopsy/provenance.py): hashes, versions, run log.
 - [src/metric_autopsy/metrics.py](src/metric_autopsy/metrics.py): reference metrics.
-- [src/metric_autopsy/report.py](src/metric_autopsy/report.py): run_autopsy orchestration + verdict.
+- [src/metric_autopsy/report.py](src/metric_autopsy/report.py): run_autopsy orchestration, the four fields, `decide`.
 
-## Worked example
-- [examples/mi_coupling_tms/README.md](examples/mi_coupling_tms/README.md): the MI-coupling autopsy (0/N).
-- [examples/mi_coupling_tms/notebook.ipynb](examples/mi_coupling_tms/notebook.ipynb): executed notebook with figures.
-
-## Paper
-- [paper/manuscript.md](paper/manuscript.md): the preprint methods/tool write-up.
+## The record
+- [validation/README.md](validation/README.md): every study — its question, its documents, its raw results, what was removed.
+- [validation/probes/README.md](validation/probes/README.md): exploratory dev set — what the probes found, before/after.
+- [validation/prereg/v1.md](validation/prereg/v1.md): the pre-registered validation v1.
+- [validation/practice/p1/report.md](validation/practice/p1/report.md): P1, real cases with known answers.
+- [validation/level_b/runs_report/report.md](validation/level_b/runs_report/report.md): published claims.
+- [validation/flagship_audit/REPORT.md](validation/flagship_audit/REPORT.md): audit of the preprint's real-data run.
