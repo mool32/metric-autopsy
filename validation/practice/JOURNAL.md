@@ -46,3 +46,10 @@ script with one section added (each card's numbers).
   detections: `mi_3bin` on split 1, and XIST on one split of the women (−0.050, where the engine has p 0.053).
 - **The judgment gates:** with the engine's default (pending) every SUPPORTED above is INCONCLUSIVE: a user who skips
   the skill's step 3 gets no SUPPORTED at all (P1-2).
+
+## P1-4 — 2026-12-21: after the run, at the wrap-up — `p1.py` accepts the engine 0.4.0
+
+The wrap-up renamed the frozen engine 0.4.0. Its code is 5a89f98's, the engine of the tag `v0.4.0.dev0`, and only
+the version string changed (`WRAPUP.md`). `p1.py` refused any engine but `0.4.0.dev0`, so after the rename it
+stopped, and `test_two_cards_end_to_end_with_the_engine` was skipped in CI. Both now accept `0.4.0.dev0` and
+`0.4.0`. The recorded run (P1-3) used `0.4.0.dev0`, and nothing in its outcome changes.

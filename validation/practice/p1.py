@@ -34,6 +34,8 @@ import exchange as E  # noqa: E402
 RELEASE = "2025-11-08"
 DATASET = "3faad104-2ab8-4434-816d-474d8d2641db"
 ENGINE_VERSION = "0.4.0.dev0"
+# The wrap-up (2026-12-21) named the same engine 0.4.0 and changed only its version string (WRAPUP.md; JOURNAL P1-4).
+ENGINE_VERSIONS = (ENGINE_VERSION, "0.4.0")
 TYPES = {"mono": "CD14-positive monocyte", "nk": "natural killer cell",
          "cd4": "naive thymus-derived CD4-positive, alpha-beta T cell"}
 MIN_CELLS, CAP = 50, 200
@@ -248,8 +250,8 @@ def marker_log1p_cp10k(data, *, genes) -> float:
 
 def engine_module():
     import metric_autopsy as m
-    if m.__version__ != ENGINE_VERSION:
-        raise SystemExit(f"the engine is {m.__version__}, not {ENGINE_VERSION}")
+    if m.__version__ not in ENGINE_VERSIONS:
+        raise SystemExit(f"the engine is {m.__version__}, not one of {', '.join(ENGINE_VERSIONS)}")
     return m
 
 

@@ -94,7 +94,7 @@ def test_the_scoring_and_the_report(tmp_path):
 
 def test_two_cards_end_to_end_with_the_engine(tmp_path):
     m = pytest.importorskip("metric_autopsy")
-    if m.__version__ != P.ENGINE_VERSION:
+    if m.__version__ not in P.ENGINE_VERSIONS:
         pytest.skip("another engine")
     P.synthetic_data(tmp_path / "data", n_genes=60, cells=60)
     X, obs, names = P.load_type(tmp_path / "data", "mono")

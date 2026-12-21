@@ -21,6 +21,8 @@ decisive (`FINDINGS.md`). The engine is the tag `v0.4.0.dev0`'s (5a89f98); only 
   `SKILL.md`, `llms.txt` and `references/gates.md` now carry the concluded status and the frozen version.
 - `pyproject.toml`: version 0.4.0, "Development Status :: 7 - Inactive". `CITATION.cff`: version 0.4.0.
 - CI runs P1's tests (`validation/practice/`) in its full job, since their own workflow was removed.
+- `validation/practice/p1.py` and its end-to-end test accept the engine 0.4.0 as well as 0.4.0.dev0. The two are
+  the same code; without this change the test was skipped in CI (`validation/practice/JOURNAL.md`, P1-4).
 
 ### Removed (all at the archive commit c8586bc)
 - `paper/` (the superseded v0.1.1 manuscript and the paused v0.3 draft), `examples/mi_coupling_tms/`,
