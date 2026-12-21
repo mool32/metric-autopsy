@@ -5,6 +5,31 @@ All notable changes to `metric-autopsy` are documented here. Format follows
 [SemVer](https://semver.org/). Downstream papers should cite a fixed version for
 comparability.
 
+## 0.4.0 — the final version (2026-12-21)
+
+The project concluded on the owner's decision of 2026-12-21: on real data the gate system was specific but rarely
+decisive (`FINDINGS.md`). The engine is the tag `v0.4.0.dev0`'s (5a89f98); only the version string changes.
+
+### Added
+- `FINDINGS.md`: the final report. It sets out what the project found, the lessons for such a tool, and what is worth
+  reusing, each number from a script already in the repository.
+- `WRAPUP.md`: the plan of the wrap-up, committed before any removal: what stays, what goes, who publishes.
+- `validation/README.md`: the index of the record, and `validation/REMOVED.txt`, the 436 removed files.
+
+### Changed
+- `README.md` rewritten for the end of the project; `PROJECT.md` reduced to the final status card. `AGENTS.md`,
+  `SKILL.md`, `llms.txt` and `references/gates.md` now carry the concluded status and the frozen version.
+- `pyproject.toml`: version 0.4.0, "Development Status :: 7 - Inactive". `CITATION.cff`: version 0.4.0.
+- CI runs P1's tests (`validation/practice/`) in its full job, since their own workflow was removed.
+
+### Removed (all at the archive commit c8586bc)
+- `paper/` (the superseded v0.1.1 manuscript and the paused v0.3 draft), `examples/mi_coupling_tms/`,
+  `RELEASE_NOTES_v0.3.0.md` and `DATASETS.md`.
+- Twenty one-off workflows. Every run is recorded with its `results/*` branch.
+- The six pilot runs on real data (`validation/exploratory/real_pilot*`).
+- Level B's intermediate records and code (329 files).
+- The flagship audit's scripts. They need the removed `examples/`, and the tag `v0.3.0-prereg` keeps them.
+
 ## After the tag `v0.4.0.dev0` (not part of it)
 
 The engine is the tag's (`src/` unchanged since 5a89f98).

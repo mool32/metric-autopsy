@@ -16,8 +16,10 @@ the metric through a gauntlet of gates, each designed to catch one way a metric 
 biology, and to report the verdict the engine decides from four fields — metric validity,
 design adequacy, effect, replication — with the numbers behind each.
 
-> **Status: validated only within the scope of the pre-registered validation v1** (README,
-> Status: scRNA-seq counts; `norm_pearson` on a gene pair, on the 8 most correlated pairs per
+> **Status: the project is concluded (2026-12-21) and the engine frozen at 0.4.0.** On real data it
+> was specific but rarely decisive (`FINDINGS.md`); say so when you report a verdict.
+> **Validated only within the scope of the pre-registered validation v1** (`FINDINGS.md`,
+> section 7: scRNA-seq counts; `norm_pearson` on a gene pair, on the 8 most correlated pairs per
 > expression level; background B1, and B2 only for the null N7 and the anchor R1; the artifacts N2, N3 and N8, without a test of the correction of depth). Even there the
 > pass excludes only gross excesses of false SUPPORTED on the pairs where the metric works. Do
 > not call a verdict validated outside that scope. Inside it, cite the error

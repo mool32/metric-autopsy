@@ -1,10 +1,11 @@
 # The Gates — full definitions
 
 *Progressive-disclosure reference for the `metric-autopsy` skill. Loaded on demand;
-the thin protocol lives in `../SKILL.md`. This file describes the engine in this checkout
-(v0.3.0.dev0, frozen as the tag `v0.3.0-prereg`, which passed the pre-registered validation v1
-within its scope only). The preprint's methods (`paper/manuscript.md`) still describe v0.1.1; a
-new manuscript on v0.3 is planned.*
+the thin protocol lives in `../SKILL.md`. This file describes the engine in this checkout:
+0.4.0, the final version, frozen when the project concluded on 2026-12-21 (`../FINDINGS.md`). Its
+predecessor, the tag `v0.3.0-prereg`, passed the pre-registered validation v1 within its scope
+only. The preprint's manuscripts, which describe v0.1.1, were removed at the wrap-up and stay at
+the archive commit c8586bc.*
 
 The gates are **metric-agnostic**. You supply a callable `metric(data) -> float` and the
 names of your factorial `obs` columns; the gates treat the metric as a black box and probe
