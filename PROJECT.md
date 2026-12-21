@@ -47,8 +47,8 @@ turns that checklist into runnable behavior.
 - Details and sources: `FINDINGS.md`.
 
 ## Open (the owner)
-- [ ] Merge to `main`: PR #3 retargeted to `main` and merged; #1 and #2 closed as included (`WRAPUP.md`, step 2).
-- [ ] Release `v0.4.0` from `main`, which Zenodo archives (step 3).
+- Approved by the owner on 2026-12-21 («Слить и выпустить»): PR #3 merged onto `main`, #1 and #2 closed as
+  included, and the release `v0.4.0` from `main`, which Zenodo archives (`WRAPUP.md`, steps 2 and 3).
 - [ ] Archive the GitHub repository, optional (step 4).
 - [ ] Delete the `claude/*` branches after the merge; keep `results/*` and `prereg/*` (step 5).
 - [ ] Portfolio entry.

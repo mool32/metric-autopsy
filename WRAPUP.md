@@ -68,9 +68,9 @@ About 436 of the 637 files go, and about 11 of the 16 MB.
 
 | Step | Who | Status |
 |---|---|---|
-| 1. The cleaned tree on `claude/v0.4`, with CI green | this session | done: the commit after 18edbf2 (the plan) |
-| 2. Onto `main`: PR #3 retargeted to `main`, since its branch holds every commit of #1 and #2, and merged with a merge commit; #1 and #2 closed as included | the owner, or this session on the owner's word | open |
-| 3. The final release `v0.4.0` from `main`. A GitHub release makes Zenodo archive it under the concept DOI 10.5281/zenodo.21195679. This session's git proxy refuses tag pushes (HTTP 403), but the release can be made in GitHub's interface | the owner | open |
+| 1. The cleaned tree on `claude/v0.4`, with CI green | this session | done: f628a32 and 962934f, CI green |
+| 2. Onto `main`: PR #3 retargeted to `main`, since its branch holds every commit of #1 and #2, and merged with a merge commit; #1 and #2 closed as included | the owner, or this session on the owner's word | approved by the owner on 2026-12-21 («Слить и выпустить») |
+| 3. The final release `v0.4.0` from `main`. A GitHub release makes Zenodo archive it under the concept DOI 10.5281/zenodo.21195679. This session's git proxy refuses tag pushes (HTTP 403), but the release can be made in GitHub's interface | the owner | approved by the owner on 2026-12-21 («Слить и выпустить») |
 | 4. The repository archived (read-only) after the release | the owner, optional | open |
 | 5. The branches. After the merge, delete `claude/confident-cori-sjeisb`, `claude/real-pilot` and `claude/v0.4`. Keep the 37 `results/*` branches and the two `prereg/*` branches (`prereg/panel-v1` and its dry run's): they are the raw record that the kept documents cite | the owner | open |
 | 6. A preprint built from `FINDINGS.md` | the owner, optional | not planned |
